@@ -2096,7 +2096,7 @@
                   </td>
                   <td>
                     <div class="cart-actions-cell">
-                      ${hasLink && !link.includes('good-soil.onrender.com') && !link.includes('localhost') ? `<a href="${link}" target="_blank" rel="noopener" class="btn-store-redirect" title="Open official product page">🔗 Visit Store</a>` : `<button class="btn-action-pill" style="font-size:0.75rem; padding:0.35rem 0.65rem;" onclick="openModal('${k.id}')">Info</button>`}
+                      ${!isInternalCatalogueLink(link) ? `<a href="${link}" target="_blank" rel="noopener" class="btn-store-redirect" title="Open official product page">🔗 Visit Store</a>` : `<button class="btn-action-pill" style="font-size:0.75rem; padding:0.35rem 0.65rem;" onclick="openModal('${k.id}')">Info</button>`}
                       <button class="btn-remove-item" onclick="toggleCartItem('${k.id}')" title="Remove from list">🗑️</button>
                     </div>
                   </td>
@@ -2106,6 +2106,10 @@
           </tbody>
         </table>
       `;
+    }
+
+    function isInternalCatalogueLink(url) {
+      return !url || url === '#' || url.includes('onrender.com') || url.includes('catalogue.goodsoilmakers.com') || url.includes('localhost');
     }
 
     function openModal(kitId) {
@@ -2156,8 +2160,8 @@
               <span style="font-size: 1.1rem;">📦</span>
               <span><strong>Institutional Bundle Module:</strong> This module is included inside the <strong>${bundleInfo}</strong>. Schools procure the institutional master bundle rather than a standalone retail box.</span>
             </div>
-            ${hasLink && !link.includes('good-soil.onrender.com') && !link.includes('localhost') ? `<a href="${link}" target="_blank" rel="noopener" class="btn-primary-link" style="background:#d97706; border-color:#f59e0b;">🔗 View Master Bundle on ${kit.vendor} Store</a>` : ''}
-          ` : ((!link || link === '#' || link.includes('good-soil.onrender.com') || link.includes('localhost') || kit.vendor === 'Good Soil') ? `
+            ${!isInternalCatalogueLink(link) ? `<a href="${link}" target="_blank" rel="noopener" class="btn-primary-link" style="background:#d97706; border-color:#f59e0b;">🔗 View Master Bundle on ${kit.vendor} Store</a>` : ''}
+          ` : ((isInternalCatalogueLink(link) || kit.vendor === 'Good Soil') ? `
             <div style="background: rgba(167, 139, 250, 0.08); border: 1px solid rgba(167, 139, 250, 0.3); color: #c4b5fd; font-size: 0.82rem; padding: 0.75rem 1rem; border-radius: 10px; display: flex; align-items: center; gap: 8px; flex: 1;">
               <span style="font-size: 1.1rem;">🛠️</span>
               <span><strong>Good Soil Kit:</strong> Internal studio kit assembled from individual components &amp; materials for curriculum labs (no retail link / direct store).</span>

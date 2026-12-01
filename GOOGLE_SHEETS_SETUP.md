@@ -36,7 +36,7 @@ Every submission on the Good Soil website (Weekend Class Bookings, Workshop Enqu
 ---
 
 ### Step 4: Add to Vercel (Done!)
-1. Go to your [Vercel Dashboard](https://vercel.com) > Select your **Good Soil** project.
+1. Go to your [Vercel Dashboard](https://vercel.com) > Select your **Good Soil Makers** project.
 2. Go to **Settings** > **Environment Variables**.
 3. Add a new variable:
    * **Key:** `GOOGLE_SHEET_WEBHOOK_URL`
