@@ -988,6 +988,11 @@
       };
     }
 
+    const heroInlineVid = document.getElementById('hero-inline-video');
+    if (heroInlineVid && !heroInlineVid.paused) {
+      try { heroInlineVid.pause(); } catch (e) { }
+    }
+
     const t = title || 'Good Soil Makers Hands-On Workshop Reel';
     const c = caption || 'Filmed live on location at Good Soil Makers Centre, New Delhi';
     const vertical = typeof isVertical === 'boolean' ? isVertical : Boolean(videoSrc && (videoSrc.includes('reel') || videoSrc.includes('vertical')));
@@ -999,7 +1004,7 @@
     let mediaHTML = '';
     if (videoSrc && (videoSrc.endsWith('.mp4') || videoSrc.endsWith('.webm') || videoSrc.endsWith('.mov'))) {
       mediaHTML = `
-        <video id="goodsoil-active-video" controls autoplay playsinline preload="metadata" poster="${escapeHtml(poster)}" style="width: 100%; height: 100%; object-fit: contain; background: #000000;" onerror="this.style.display='none'; document.getElementById('goodsoil-video-fallback').style.display='flex';">
+        <video id="goodsoil-active-video" controls autoplay playsinline preload="auto" style="width: 100%; height: 100%; object-fit: contain; background: #000000;" onerror="this.style.display='none'; document.getElementById('goodsoil-video-fallback').style.display='flex';">
           <source src="${escapeHtml(videoSrc)}" type="video/mp4" onerror="var v=document.getElementById('goodsoil-active-video'); if(v) v.style.display='none'; var fb=document.getElementById('goodsoil-video-fallback'); if(fb) fb.style.display='flex';">
         </video>
         <div id="goodsoil-video-fallback" style="display: none; position: relative; width: 100%; height: 100%; align-items: center; justify-content: center; background: #1C1B18;">
@@ -1065,6 +1070,10 @@
       }
       modal.style.display = 'none';
       document.body.style.overflow = '';
+    }
+    const heroInlineVid = document.getElementById('hero-inline-video');
+    if (heroInlineVid) {
+      heroInlineVid.play().catch(() => { });
     }
   }
 
@@ -2532,6 +2541,10 @@
 
     // Home page
     if (!p || p === 'index.html') {
+      const heroInlineVid = document.getElementById('hero-inline-video');
+      if (heroInlineVid) {
+        heroInlineVid.play().catch(() => { });
+      }
       ensureKitsLoaded(() => {
         if (typeof window.renderHomepageKitPreview === 'function') {
           window.renderHomepageKitPreview();
