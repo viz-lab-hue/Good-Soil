@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,44 +9,152 @@
   <meta name="application-name" content="Good Soil Makers">
   <meta name="apple-mobile-web-app-title" content="Good Soil Makers">
   <meta property="og:title" content="Good Soil Makers — Hands-On STEM, Arts &amp; Skills">
-  <meta property="og:description" content="No textbooks. Real kits, real tools, real projects. The wholesome hands-on school for curious young minds.">
+  <meta property="og:description"
+    content="No textbooks. Real kits, real tools, real projects. The wholesome hands-on school for curious young minds.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/hero-workshop.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <title>Good Soil Makers — Hands-On STEM, Arts &amp; Skills</title>
-  <meta name="description" content="Good Soil Makers is a wholesome hands-on STEM, arts and skills school for kids aged 7–14+. Aeromodelling, robotics, DIY STEM kits, electronics and tools in New Delhi.">
+  <meta name="description"
+    content="Good Soil Makers is a wholesome hands-on STEM, arts and skills school for kids aged 7–14+. Aeromodelling, robotics, DIY STEM kits, electronics and tools in New Delhi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+    rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
       overflow-x: hidden !important;
       width: 100% !important;
       max-width: 100vw !important;
       position: relative !important;
     }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: #FFFFFF; font-family: 'DM Sans', sans-serif; color: #1C1B18; -webkit-font-smoothing: antialiased; }
-    a { color: #1F6B44; text-decoration: none; transition: color 0.2s ease; }
-    a:hover { color: #174F33; }
-    .ph { background-color: #E7EDE3; background-image: repeating-linear-gradient(135deg, rgba(31,107,68,.07) 0 12px, transparent 12px 24px); }
-    .ph2 { background-color: #FBE9C2; background-image: repeating-linear-gradient(135deg, rgba(138,75,42,.08) 0 12px, transparent 12px 24px); }
-    .tile { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
-    .tile:hover { transform: translateY(-4px) rotate(0deg) !important; box-shadow: 0 16px 32px rgba(28,27,24,0.12); }
-    .card { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(28,27,24,0.08); }
-    .bob { animation: bob 5s ease-in-out infinite; }
-    .bob2 { animation: bob 6.5s ease-in-out infinite reverse; }
-    .spin { animation: spin 18s linear infinite; }
-    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .bob, .bob2, .spin { animation: none; } .tile { transition: none; } }
-    .hero-img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; border-radius: 32px; opacity: 0.88; }
-    #enquiry, #partner, #tracks, #moments, #industry { scroll-margin-top: 88px; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      color: #1C1B18;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #1F6B44;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: #174F33;
+    }
+
+    .ph {
+      background-color: #E7EDE3;
+      background-image: repeating-linear-gradient(135deg, rgba(31, 107, 68, .07) 0 12px, transparent 12px 24px);
+    }
+
+    .ph2 {
+      background-color: #FBE9C2;
+      background-image: repeating-linear-gradient(135deg, rgba(138, 75, 42, .08) 0 12px, transparent 12px 24px);
+    }
+
+    .tile {
+      transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 16px 32px rgba(28, 27, 24, 0.12);
+    }
+
+    .card {
+      transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(28, 27, 24, 0.08);
+    }
+
+    .bob {
+      animation: bob 5s ease-in-out infinite;
+    }
+
+    .bob2 {
+      animation: bob 6.5s ease-in-out infinite reverse;
+    }
+
+    .spin {
+      animation: spin 18s linear infinite;
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+
+      50% {
+        transform: translateY(-14px) rotate(4deg);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .bob,
+      .bob2,
+      .spin {
+        animation: none;
+      }
+
+      .tile {
+        transition: none;
+      }
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 32px;
+      opacity: 0.88;
+    }
+
+    #enquiry,
+    #partner,
+    #tracks,
+    #moments,
+    #industry {
+      scroll-margin-top: 88px;
+    }
 
     /* Modern horizontal slider / carousel with arrows on either side */
-    .slider-container { position: relative; width: 100%; }
+    .slider-container {
+      position: relative;
+      width: 100%;
+    }
+
     .slider-track {
       display: flex;
       gap: 20px;
@@ -57,14 +166,20 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
-    .slider-track::-webkit-scrollbar { display: none; }
+
+    .slider-track::-webkit-scrollbar {
+      display: none;
+    }
+
     .slider-card {
       flex: 0 0 340px;
       scroll-snap-align: start;
     }
+
     .slider-arrow {
       position: absolute;
-      top: 125px; /* precisely centered on the 214px card images */
+      top: 125px;
+      /* precisely centered on the 214px card images */
       transform: translateY(-50%);
       width: 48px;
       height: 48px;
@@ -77,60 +192,75 @@
       justify-content: center;
       cursor: pointer;
       z-index: 15;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
       transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
       padding: 0;
     }
+
     .slider-arrow svg {
       display: block;
       width: 22px;
       height: 22px;
       pointer-events: none;
     }
+
     .slider-arrow:hover {
       background: #1F6B44;
       color: #FFFFFF;
       border-color: #1F6B44;
       transform: translateY(-50%) scale(1.1);
-      box-shadow: 0 6px 20px rgba(31,107,68,0.28);
+      box-shadow: 0 6px 20px rgba(31, 107, 68, 0.28);
     }
-    .slider-arrow:active { transform: translateY(-50%) scale(0.92); }
-    .slider-arrow-left { left: -20px; }
-    .slider-arrow-right { right: -20px; }
+
+    .slider-arrow:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    .slider-arrow-left {
+      left: -20px;
+    }
+
+    .slider-arrow-right {
+      right: -20px;
+    }
 
     .slider-arrow.dark {
       border-color: #55524A;
       background: #2A2925;
       color: #FFFFFF;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
+
     .slider-arrow.dark:hover {
       background: #F5B82E;
       color: #1C1B18;
       border-color: #F5B82E;
-      box-shadow: 0 6px 20px rgba(245,184,46,0.35);
+      box-shadow: 0 6px 20px rgba(245, 184, 46, 0.35);
     }
 
     /* Mobile simplifications: cleaner tabs, concise text, zero horizontal scroll */
     @media (max-width: 768px) {
+
       /* Prevent iOS Safari auto-zoom on input focus */
-      input, select, textarea {
+      input,
+      select,
+      textarea {
         font-size: 16px !important;
       }
-      /* Safe padding for bottom navigation bar */
+
+      html,
       body {
-        padding-bottom: calc(68px + env(safe-area-inset-bottom, 10px)) !important;
-      }
-      html, body {
         overflow-x: hidden !important;
         width: 100% !important;
         max-width: 100vw !important;
         position: relative !important;
       }
+
       * {
         max-width: 100%;
         box-sizing: border-box;
       }
+
       [style*="flex: 1 1"],
       [style*="flex: 1.3 1"],
       [style*="flex: 1 1 auto"] {
@@ -138,47 +268,89 @@
         max-width: 100% !important;
         min-width: 0 !important;
       }
-      h1 { font-size: clamp(32px, 8vw, 44px) !important; }
+
+      h1 {
+        font-size: clamp(32px, 8vw, 44px) !important;
+      }
+
       .slider-container {
         overflow: hidden !important;
         width: 100% !important;
         max-width: 100% !important;
       }
+
       .slider-card {
         flex: 0 0 calc(100vw - 44px) !important;
         max-width: calc(100vw - 44px) !important;
         min-width: 0 !important;
       }
+
       .slider-arrow {
         width: 40px;
         height: 40px;
         top: 110px;
-        background: rgba(255,255,255,0.96);
+        background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(8px);
-        box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
       }
+
       .slider-arrow svg {
         width: 18px;
         height: 18px;
       }
-      .slider-arrow-left { left: 4px !important; }
-      .slider-arrow-right { right: 4px !important; }
-      .slider-arrow.dark {
-        background: rgba(42,41,37,0.96);
+
+      .slider-arrow-left {
+        left: 4px !important;
       }
-      .hero-badge-left { left: 8px !important; font-size: 14px !important; padding: 6px 12px !important; }
-      .hero-badge-right { right: 8px !important; font-size: 14px !important; padding: 6px 12px !important; }
-      .nav-auth-btn .auth-btn-label { display: none !important; }
-      .hide-mobile { display: none !important; }
-      .hero-section { padding: 20px 14px 22px !important; gap: 24px !important; }
-      .mobile-compact { padding: 32px 14px !important; }
-      .mobile-title { font-size: clamp(24px, 6vw, 34px) !important; }
+
+      .slider-arrow-right {
+        right: 4px !important;
+      }
+
+      .slider-arrow.dark {
+        background: rgba(42, 41, 37, 0.96);
+      }
+
+      .hero-badge-left {
+        left: 8px !important;
+        font-size: 14px !important;
+        padding: 6px 12px !important;
+      }
+
+      .hero-badge-right {
+        right: 8px !important;
+        font-size: 14px !important;
+        padding: 6px 12px !important;
+      }
+
+      .nav-auth-btn .auth-btn-label {
+        display: none !important;
+      }
+
+      .hide-mobile {
+        display: none !important;
+      }
+
+      .hero-section {
+        padding: 20px 14px 22px !important;
+        gap: 24px !important;
+      }
+
+      .mobile-compact {
+        padding: 32px 14px !important;
+      }
+
+      .mobile-title {
+        font-size: clamp(24px, 6vw, 34px) !important;
+      }
+
       .hero-cta-group {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
         gap: 8px !important;
         width: 100% !important;
       }
+
       .hero-cta-primary,
       .hero-cta-secondary {
         padding: 13px 8px !important;
@@ -192,28 +364,56 @@
         box-sizing: border-box !important;
       }
     }
-  
+
     /* Floating Ambient Media Stickers & Pulse Animation */
     @keyframes floatGentle1 {
-      0%, 100% { transform: translateY(0) rotate(-4deg); }
-      50% { transform: translateY(-10px) rotate(-2deg); }
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(-2deg);
+      }
     }
+
     @keyframes floatGentle2 {
-      0%, 100% { transform: translateY(0) rotate(5deg); }
-      50% { transform: translateY(-12px) rotate(3deg); }
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(5deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(3deg);
+      }
     }
+
     @keyframes pulseLive {
-      0% { transform: scale(0.9); opacity: 0.8; }
-      50% { transform: scale(1.3); opacity: 1; }
-      100% { transform: scale(0.9); opacity: 0.8; }
+      0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.3);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
     }
+
     .hero-cinematic-card {
       position: relative;
       aspect-ratio: 16 / 10.5;
       border-radius: 30px;
       overflow: hidden;
       background: #1C1B18;
-      box-shadow: 0 18px 46px rgba(28,27,24,0.16);
+      box-shadow: 0 18px 46px rgba(28, 27, 24, 0.16);
       border: 1px solid #ECEAE3;
       cursor: pointer;
       display: flex;
@@ -221,21 +421,26 @@
       justify-content: center;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .hero-cinematic-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 24px 54px rgba(31,107,68,0.22);
+      box-shadow: 0 24px 54px rgba(31, 107, 68, 0.22);
     }
+
     .hero-cinematic-card:hover img {
       transform: scale(1.03);
     }
+
     .hero-cinematic-card:hover .hero-play-btn {
       transform: scale(1.1);
       background: #F5B82E;
-      box-shadow: 0 10px 30px rgba(245,184,46,0.45);
+      box-shadow: 0 10px 30px rgba(245, 184, 46, 0.45);
     }
+
     .hero-cinematic-card:active {
       transform: scale(0.985);
     }
+
     .reel-card {
       flex: 0 0 190px;
       aspect-ratio: 9 / 16;
@@ -244,14 +449,16 @@
       overflow: hidden;
       cursor: pointer;
       background: #1C1B18;
-      box-shadow: 0 8px 24px rgba(28,27,24,0.1);
+      box-shadow: 0 8px 24px rgba(28, 27, 24, 0.1);
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       scroll-snap-align: start;
     }
+
     .reel-card:hover {
       transform: translateY(-6px) scale(1.03);
-      box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
     }
+
     .reel-pulse-dot {
       width: 8px;
       height: 8px;
@@ -260,6 +467,7 @@
       display: inline-block;
       animation: pulseLive 1.8s ease-in-out infinite;
     }
+
     .mobile-reel-pill {
       display: none;
       align-items: center;
@@ -271,7 +479,7 @@
       border-radius: 999px;
       font: 700 13px 'DM Sans', sans-serif;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
       margin-top: 4px;
       width: fit-content;
     }
@@ -281,787 +489,1246 @@
         padding: 32px 18px 20px !important;
         gap: 28px !important;
       }
-      #workshop-reels > div {
+
+      #workshop-reels>div {
         padding: 28px 18px 18px !important;
         gap: 16px !important;
       }
+
       .hero-media-col {
         margin-top: 10px !important;
         padding: 4px !important;
       }
+
       .hero-cinematic-card {
         border-radius: 24px !important;
         aspect-ratio: 16 / 11 !important;
       }
+
       .hero-badge-left {
         top: -8px !important;
         left: 8px !important;
         font-size: 13px !important;
         padding: 5px 13px !important;
       }
+
       .hero-badge-right {
         bottom: -8px !important;
         right: 8px !important;
         font-size: 13px !important;
         padding: 5px 13px !important;
       }
+
       .reel-card {
         flex: 0 0 150px !important;
       }
+
       .mobile-reel-pill {
         display: inline-flex !important;
       }
     }
-
   </style>
 </head>
+
 <body>
-<div style="font-family: 'DM Sans', sans-serif; color: #1C1B18; background: #FFFFFF; min-height: 100vh">
+  <div style="font-family: 'DM Sans', sans-serif; color: #1C1B18; background: #FFFFFF; min-height: 100vh">
 
-<!-- NAV -->
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); border-bottom: 1px solid #ECEAE3">
-<nav style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1C1B18">
-<svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1F6B44"></circle><path d="M17 26V15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path><path d="M17 17c0-4 3-7 7-7 0 4-3 7-7 7Z" fill="#F5B82E"></path><path d="M17 20c0-3.5-2.6-6-6-6 0 3.5 2.6 6 6 6Z" fill="#FFFFFF"></path></svg>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.02em">Good Soil Makers</span>
-</a>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-weight: 500; font-size: 15px">
-<a href="classes.html" style="color: #1C1B18; text-decoration: none; padding: 10px 0">Classes &amp; Camps</a>
-<a href="shop.html" style="color: #1C1B18; text-decoration: none; padding: 10px 0">Kit Shop</a>
-<a href="curriculum.html" style="color: #1C1B18; text-decoration: none; padding: 10px 0">Curriculum</a>
-</div>
-<div style="display: flex; align-items: center; gap: 12px">
-<button type="button" onclick="openCartDrawer(this)" aria-label="Open cart" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #DAD7CE; display: flex; align-items: center; justify-content: center; color: #1C1B18; background: #FFFFFF; cursor: pointer; position: relative; transition: border-color 0.2s;">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 10.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
-<span id="nav-cart-badge" data-cart-counter style="position: absolute; top: -4px; right: -4px; background: #F5B82E; color: #1C1B18; border-radius: 999px; padding: 2px 7px; font-size: 11px; font-weight: 800;">0</span>
-</button>
-<button type="button" id="nav-auth-btn" class="nav-auth-btn" onclick="openAuthModal(this)" aria-label="Sign in" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DAD7CE; display: inline-flex; align-items: center; gap: 8px; color: #1C1B18; background: #FFFFFF; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; transition: all 0.2s;">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-<span class="auth-btn-label">Log in</span>
-</button>
-<a href="classes.html#book" style="background: #1C1B18; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; font-size: 15px">Book a class</a>
-</div>
-</nav>
-</header>
+    <!-- NAV -->
+    <header
+      style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); border-bottom: 1px solid #ECEAE3">
+      <nav
+        style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+        <a href="index.html"
+          style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1C1B18">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <circle cx="17" cy="17" r="16" fill="#1F6B44"></circle>
+            <path d="M17 26V15" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M17 17c0-4 3-7 7-7 0 4-3 7-7 7Z" fill="#F5B82E"></path>
+            <path d="M17 20c0-3.5-2.6-6-6-6 0 3.5 2.6 6 6 6Z" fill="#FFFFFF"></path>
+          </svg>
+          <span
+            style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.02em">Good
+            Soil Makers</span>
+        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-weight: 500; font-size: 15px">
+          <a href="classes.html" style="color: #1C1B18; text-decoration: none; padding: 10px 0">Classes &amp; Camps</a>
+          <a href="shop.html" style="color: #1C1B18; text-decoration: none; padding: 10px 0">Kit Shop</a>
+          <a href="curriculum.html" style="color: #1C1B18; text-decoration: none; padding: 10px 0">Curriculum</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button type="button" onclick="openCartDrawer(this)" aria-label="Open cart"
+            style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #DAD7CE; display: flex; align-items: center; justify-content: center; color: #1C1B18; background: #FFFFFF; cursor: pointer; position: relative; transition: border-color 0.2s;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7h14l-1.5 10.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5Z"></path>
+              <path d="M9 7a3 3 0 0 1 6 0"></path>
+            </svg>
+            <span id="nav-cart-badge" data-cart-counter
+              style="position: absolute; top: -4px; right: -4px; background: #F5B82E; color: #1C1B18; border-radius: 999px; padding: 2px 7px; font-size: 11px; font-weight: 800;">0</span>
+          </button>
+          <button type="button" id="nav-auth-btn" class="nav-auth-btn" onclick="openAuthModal(this)"
+            aria-label="Sign in"
+            style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DAD7CE; display: inline-flex; align-items: center; gap: 8px; color: #1C1B18; background: #FFFFFF; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; transition: all 0.2s;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="auth-btn-label">Log in</span>
+          </button>
+          <a href="classes.html#book"
+            style="background: #1C1B18; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; font-size: 15px">Book
+            a class</a>
+        </div>
+      </nav>
+    </header>
 
-<main id="page-content" class="page-content-wrapper">
+    <main id="page-content" class="page-content-wrapper">
 
 
-<!-- HERO -->
-<section class="hero-section" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 36px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #FFF4D6; color: #6B3A1F; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px">No textbooks. Just kits, tools &amp; imagination.</div>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.035em">Sow a seed.<br>Watch it grow <span style="color: #1F6B44">a hundredfold.</span></h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #4A4740; max-width: 36ch">Hands-on STEM &amp; maker workshops for ages 7–14+. Kids build aeromodels, robots and circuits — and take every build home.</p>
-<div class="hero-cta-group" style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="classes.html" class="hero-cta-primary" style="background: #1F6B44; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 999px; font-size: 16px">Find a weekend class</a>
-<a href="shop.html" class="hero-cta-secondary" style="background: #FFFFFF; color: #1C1B18; text-decoration: none; font-weight: 700; padding: 15px 25px; border-radius: 999px; font-size: 16px; border: 1.5px solid #1C1B18">Shop STEM kits</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #55524A; padding-top: 8px">
-<span>Ages 7–14+</span><span>·</span><span>Weekend classes</span><span>·</span><span>2 &amp; 5-day holiday camps</span>
-</div>
-<!-- Founding-cohort trust chips -->
-<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;">
-  <span style="display: inline-flex; align-items: center; gap: 6px; background: #F2F5EF; color: #1C1B18; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">📵 100% Screen-Free</span>
-  <span style="display: inline-flex; align-items: center; gap: 6px; background: #F2F5EF; color: #1C1B18; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">📦 Take Builds Home</span>
-  <span style="display: inline-flex; align-items: center; gap: 6px; background: #F2F5EF; color: #1C1B18; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">👥 Max 8 Kids/Batch</span>
-</div>
-</div>
-<div class="hero-media-col" style="flex: 1 1 520px; min-width: 0; position: relative; max-width: 580px; margin: 0 auto; width: 100%;">
-  
-  <!-- Single Cinematic Hero Video Card -->
-  <div class="hero-cinematic-card" onclick="openVideoModal('videos/hero-reel.mp4', 'Good Soil Makers Workshop Reel', 'Live workshop footage filmed on location at Delhi Centre', false, 'images/hero-workshop.jpg')" role="button" tabindex="0" aria-label="Play Good Soil Makers workshop video reel" style="position: relative; aspect-ratio: 16 / 10.5; border-radius: 30px; overflow: hidden; background: #1C1B18; box-shadow: 0 18px 46px rgba(28,27,24,0.16); border: 1px solid #ECEAE3; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-    
-    <!-- Hero Image Background -->
-    <img src="images/hero-workshop.jpg" alt="Children building kits at Good Soil Makers workshop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
-    
-    <!-- Cinematic Gradient Overlay -->
-    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,24,0.38) 0%, rgba(28,27,24,0.06) 45%, rgba(28,27,24,0.76) 100%); pointer-events: none;"></div>
+      <!-- HERO -->
+      <section class="hero-section"
+        style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 36px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+        <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+          <div
+            style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #FFF4D6; color: #6B3A1F; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px">
+            No textbooks. Just kits, tools &amp; imagination.</div>
+          <h1
+            style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.035em">
+            Sow a seed.<br>Watch it grow <span style="color: #1F6B44">a hundredfold.</span></h1>
+          <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #4A4740; max-width: 36ch">Hands-on STEM &amp;
+            maker workshops for ages 7–14+. Kids build aeromodels, robots and circuits — and take every build home.</p>
+          <div class="hero-cta-group" style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a href="classes.html" class="hero-cta-primary"
+              style="background: #1F6B44; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 999px; font-size: 16px">Find
+              a weekend class</a>
+            <a href="shop.html" class="hero-cta-secondary"
+              style="background: #FFFFFF; color: #1C1B18; text-decoration: none; font-weight: 700; padding: 15px 25px; border-radius: 999px; font-size: 16px; border: 1.5px solid #1C1B18">Shop
+              STEM kits</a>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #55524A; padding-top: 8px">
+            <span>Ages 7–14+</span><span>·</span><span>Weekend classes</span><span>·</span><span>2 &amp; 5-day holiday
+              camps</span>
+          </div>
+          <!-- Founding-cohort trust chips -->
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px;">
+            <span
+              style="display: inline-flex; align-items: center; gap: 6px; background: #F2F5EF; color: #1C1B18; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">📵
+              100% Screen-Free</span>
+            <span
+              style="display: inline-flex; align-items: center; gap: 6px; background: #F2F5EF; color: #1C1B18; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">📦
+              Take Builds Home</span>
+            <span
+              style="display: inline-flex; align-items: center; gap: 6px; background: #F2F5EF; color: #1C1B18; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">👥
+              Max 8 Kids/Batch</span>
+          </div>
+        </div>
+        <div class="hero-media-col"
+          style="flex: 1 1 520px; min-width: 0; position: relative; max-width: 580px; margin: 0 auto; width: 100%;">
 
-    <!-- Live Badge (Top-Left) -->
-    <div style="position: absolute; top: 16px; left: 16px; background: rgba(28,27,24,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 2;">
-      <span class="reel-pulse-dot" style="background: #25D366; width: 8px; height: 8px; border-radius: 50%;"></span>
-      <span>RECORDED LIVE IN LAB · DELHI NCR</span>
-    </div>
+          <!-- Single Cinematic Hero Video Card -->
+          <div class="hero-cinematic-card"
+            onclick="openVideoModal('videos/hero-reel.mp4', 'Good Soil Makers Workshop Reel', 'Live workshop footage filmed on location at Delhi Centre', false, 'images/hero-workshop.jpg')"
+            role="button" tabindex="0" aria-label="Play Good Soil Makers workshop video reel"
+            style="position: relative; aspect-ratio: 16 / 10.5; border-radius: 30px; overflow: hidden; background: #1C1B18; box-shadow: 0 18px 46px rgba(28,27,24,0.16); border: 1px solid #ECEAE3; cursor: pointer; display: flex; align-items: center; justify-content: center;">
 
-    <!-- Center Play Action -->
-    <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-      <div class="hero-play-btn" style="width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(0,0,0,0.3); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="#1C1B18" style="transform: translateX(2px);"><path d="M8 5.5v13l11-6.5Z"></path></svg>
+            <!-- Hero Image Background -->
+            <img src="images/hero-workshop.jpg" alt="Children building kits at Good Soil Makers workshop"
+              style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
+
+            <!-- Cinematic Gradient Overlay -->
+            <div
+              style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,24,0.38) 0%, rgba(28,27,24,0.06) 45%, rgba(28,27,24,0.76) 100%); pointer-events: none;">
+            </div>
+
+            <!-- Live Badge (Top-Left) -->
+            <div
+              style="position: absolute; top: 16px; left: 16px; background: rgba(28,27,24,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 2;">
+              <span class="reel-pulse-dot"
+                style="background: #25D366; width: 8px; height: 8px; border-radius: 50%;"></span>
+              <span>RECORDED LIVE IN LAB · DELHI NCR</span>
+            </div>
+
+            <!-- Center Play Action -->
+            <div
+              style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <div class="hero-play-btn"
+                style="width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(0,0,0,0.3); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#1C1B18" style="transform: translateX(2px);">
+                  <path d="M8 5.5v13l11-6.5Z"></path>
+                </svg>
+              </div>
+              <div
+                style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #FFFFFF; text-shadow: 0 2px 6px rgba(0,0,0,0.7); display: flex; align-items: center; gap: 6px;">
+                <span>Watch workshop reel</span>
+                <span style="opacity: 0.75;">·</span>
+                <span style="color: #F5B82E; font-weight: 800;">0:55 min</span>
+              </div>
+            </div>
+
+            <!-- Bottom Metadata Bar (Inside Card) -->
+            <div
+              style="position: absolute; bottom: 14px; left: 16px; right: 16px; z-index: 2; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.92); font-size: 12px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.6);">
+              <span>Aeromodelling, Robotics &amp; Tools</span>
+              <span
+                style="background: rgba(255,255,255,0.22); backdrop-filter: blur(4px); padding: 3px 10px; border-radius: 999px; font-size: 11px;">Ages
+                7–14+</span>
+            </div>
+          </div>
+
+          <!-- The Two Signature Good Soil Tilted Badges (Cleanly Framing Outside Corners) -->
+          <div class="hero-badge-left"
+            style="position: absolute; top: -14px; left: -14px; background: #F5B82E; color: #1C1B18; font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; padding: 7px 16px; border-radius: 999px; transform: rotate(-5deg); z-index: 5; box-shadow: 0 4px 14px rgba(245,184,46,0.35); pointer-events: none;">
+            Build it. Fly it.
+          </div>
+          <div class="hero-badge-right"
+            style="position: absolute; bottom: -14px; right: -14px; background: #8A4B2A; color: #FFFFFF; font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; padding: 7px 16px; border-radius: 999px; transform: rotate(5deg); z-index: 5; box-shadow: 0 4px 14px rgba(138,75,42,0.35); pointer-events: none;">
+            Take it home.
+          </div>
+
+        </div>
+      </section>
+
+      <!-- WORKSHOP IN MOTION (VERTICAL SMARTPHONE REELS CAROUSEL) -->
+      <section id="workshop-reels" class="mobile-compact"
+        style="background: #F8FAF7; border-top: 1px solid #ECEAE3; border-bottom: 1px solid #ECEAE3;">
+        <div
+          style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 20px; display: flex; flex-direction: column; gap: 20px;">
+          <div
+            style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px;">
+              <div
+                style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B44;">
+                <span class="reel-pulse-dot"></span> Recorded Live in Lab
+              </div>
+              <h2 class="mobile-title"
+                style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.03em; line-height: 1.05;">
+                Workshop in motion: Real clips from our centre.
+              </h2>
+              <p style="margin: 0; font-size: 16px; color: #55524A; line-height: 1.5;">
+                Recorded live during weekend classes &amp; holiday camps. Tap any reel to watch the build in action.
+              </p>
+            </div>
+            <div
+              style="font-size: 13px; font-weight: 700; color: #8A4B2A; background: #FFF4D6; padding: 6px 14px; border-radius: 999px;">
+              Smartphone recordings · Ages 7–14+
+            </div>
+          </div>
+
+          <div class="slider-container">
+            <button type="button" class="slider-arrow slider-arrow-left" onclick="slideCarousel('reels-slider', -1)"
+              aria-label="Previous reel" style="top: 50%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <div id="reels-slider" class="slider-track" style="padding-bottom: 16px;">
+
+              <!-- Reel 1: Workshop Highlight -->
+              <div class="reel-card"
+                onclick="openVideoModal('videos/reel-1.mp4', 'Good Soil Makers Camp Reel', 'Kids building, creating & flying gliders at Good Soil Makers', true, 'images/child-glider.jpg')"
+                role="button" tabindex="0" title="Watch Workshop Highlights Reel">
+                <img src="images/child-glider.jpg" alt="Child testing glider" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+                <div
+                  style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);">
+                </div>
+                <div
+                  style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
+                  <span class="reel-pulse-dot"></span> 0:35
+                </div>
+                <div
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18">
+                    <path d="M8 5.5v13l11-6.5Z" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
+                  <div
+                    style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">
+                    Aeromodelling &amp; STEM</div>
+                  <div
+                    style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">
+                    Workshop Highlights</div>
+                </div>
+              </div>
+
+              <!-- Reel 2: Rover Navigation -->
+              <div class="reel-card"
+                onclick="openVideoModal('videos/reel-2.mp4', 'Robot Rover Obstacle Run', 'Dual-motor ultrasonic rover speed test recorded in Delhi Lab', true, 'images/stem-kit-robot-rover.jpg')"
+                role="button" tabindex="0" title="Watch Rover Obstacle Reel">
+                <img src="images/stem-kit-robot-rover.jpg" alt="Rover assembly" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+                <div
+                  style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);">
+                </div>
+                <div
+                  style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
+                  <span class="reel-pulse-dot" style="background: #25D366;"></span> 0:24
+                </div>
+                <div
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18">
+                    <path d="M8 5.5v13l11-6.5Z" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
+                  <div
+                    style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">
+                    Robotics</div>
+                  <div
+                    style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">
+                    Rover Obstacle Dodging</div>
+                </div>
+              </div>
+
+              <!-- Reel 3: Drone Netting Practice -->
+              <div class="reel-card"
+                onclick="openVideoModal('videos/reel-3.mp4', 'Quadcopter Flight Netting', 'Live micro quadcopter drills recorded inside workshop net', true, 'images/drone-demo-day.jpg')"
+                role="button" tabindex="0" title="Watch Drone Flight Reel">
+                <img src="images/drone-demo-day.jpg" alt="Drone demo" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+                <div
+                  style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);">
+                </div>
+                <div
+                  style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
+                  <span class="reel-pulse-dot"></span> 0:18
+                </div>
+                <div
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18">
+                    <path d="M8 5.5v13l11-6.5Z" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
+                  <div
+                    style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">
+                    Drones</div>
+                  <div
+                    style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">
+                    Drone Flight Netting</div>
+                </div>
+              </div>
+
+              <!-- Reel 4: Breadboard Wiring -->
+              <div class="reel-card"
+                onclick="openVideoModal('videos/reel-4.mp4', 'Breadboard Circuit & Light Sensor', 'Testing automated light-activated buzzer circuit', true, 'images/stem-kit-breadboard-circuit.jpg')"
+                role="button" tabindex="0" title="Watch Electronics Reel">
+                <img src="images/stem-kit-breadboard-circuit.jpg" alt="Girl with breadboard" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+                <div
+                  style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);">
+                </div>
+                <div
+                  style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
+                  <span class="reel-pulse-dot" style="background: #25D366;"></span> 0:15
+                </div>
+                <div
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18">
+                    <path d="M8 5.5v13l11-6.5Z" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
+                  <div
+                    style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">
+                    Electronics</div>
+                  <div
+                    style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">
+                    Circuit Light Sensor Test</div>
+                </div>
+              </div>
+
+              <!-- Reel 5: Showcase Pitch -->
+              <div class="reel-card"
+                onclick="openVideoModal('videos/reel-5.mp4', 'Young Maker Showcase Pitch', '7-year-old presenting self-built prototype to parents', true, 'images/stem-expo-showcase.jpg')"
+                role="button" tabindex="0" title="Watch Showcase Pitch Reel">
+                <img src="images/stem-expo-showcase.jpg" alt="Showcase day" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+                <div
+                  style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);">
+                </div>
+                <div
+                  style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
+                  <span class="reel-pulse-dot"></span> 0:30
+                </div>
+                <div
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18">
+                    <path d="M8 5.5v13l11-6.5Z" />
+                  </svg>
+                </div>
+                <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
+                  <div
+                    style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">
+                    Passion Project</div>
+                  <div
+                    style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">
+                    Showcase Pitch Day</div>
+                </div>
+              </div>
+
+            </div>
+
+            <button type="button" class="slider-arrow slider-arrow-right" onclick="slideCarousel('reels-slider', 1)"
+              aria-label="Next reel" style="top: 50%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- MARQUEE STRIP -->
+      <div style="background: #1C1B18; color: #FFFFFF; overflow: hidden">
+        <div
+          style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px">
+          <span>Aeromodelling</span><span style="color: #F5B82E">✦</span><span>Robotics</span><span
+            style="color: #F5B82E">✦</span><span>DIY STEM kits</span><span style="color: #F5B82E">✦</span><span>Arts
+            &amp; crafts</span><span style="color: #F5B82E">✦</span><span>Tools &amp; skills</span>
+        </div>
       </div>
-      <div style="font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #FFFFFF; text-shadow: 0 2px 6px rgba(0,0,0,0.7); display: flex; align-items: center; gap: 6px;">
-        <span>Watch workshop reel</span>
-        <span style="opacity: 0.75;">·</span>
-        <span style="color: #F5B82E; font-weight: 800;">0:55 min</span>
-      </div>
-    </div>
 
-    <!-- Bottom Metadata Bar (Inside Card) -->
-    <div style="position: absolute; bottom: 14px; left: 16px; right: 16px; z-index: 2; display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.92); font-size: 12px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.6);">
-      <span>Aeromodelling, Robotics &amp; Tools</span>
-      <span style="background: rgba(255,255,255,0.22); backdrop-filter: blur(4px); padding: 3px 10px; border-radius: 999px; font-size: 11px;">Ages 7–14+</span>
-    </div>
-  </div>
-
-  <!-- The Two Signature Good Soil Tilted Badges (Cleanly Framing Outside Corners) -->
-  <div class="hero-badge-left" style="position: absolute; top: -14px; left: -14px; background: #F5B82E; color: #1C1B18; font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; padding: 7px 16px; border-radius: 999px; transform: rotate(-5deg); z-index: 5; box-shadow: 0 4px 14px rgba(245,184,46,0.35); pointer-events: none;">
-    Build it. Fly it.
-  </div>
-  <div class="hero-badge-right" style="position: absolute; bottom: -14px; right: -14px; background: #8A4B2A; color: #FFFFFF; font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; padding: 7px 16px; border-radius: 999px; transform: rotate(5deg); z-index: 5; box-shadow: 0 4px 14px rgba(138,75,42,0.35); pointer-events: none;">
-    Take it home.
-  </div>
-
-</div>
-</section>
-
-<!-- WORKSHOP IN MOTION (VERTICAL SMARTPHONE REELS CAROUSEL) -->
-<section id="workshop-reels" class="mobile-compact" style="background: #F8FAF7; border-top: 1px solid #ECEAE3; border-bottom: 1px solid #ECEAE3;">
-<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 20px; display: flex; flex-direction: column; gap: 20px;">
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
-    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px;">
-      <div style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B44;">
-        <span class="reel-pulse-dot"></span> Recorded Live in Lab
-      </div>
-      <h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.03em; line-height: 1.05;">
-        Workshop in motion: Real clips from our centre.
-      </h2>
-      <p style="margin: 0; font-size: 16px; color: #55524A; line-height: 1.5;">
-        Recorded live during weekend classes &amp; holiday camps. Tap any reel to watch the build in action.
-      </p>
-    </div>
-    <div style="font-size: 13px; font-weight: 700; color: #8A4B2A; background: #FFF4D6; padding: 6px 14px; border-radius: 999px;">
-      Smartphone recordings · Ages 7–14+
-    </div>
-  </div>
-
-  <div class="slider-container">
-    <button type="button" class="slider-arrow slider-arrow-left" onclick="slideCarousel('reels-slider', -1)" aria-label="Previous reel" style="top: 50%;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
-    </button>
-
-    <div id="reels-slider" class="slider-track" style="padding-bottom: 16px;">
-
-      <!-- Reel 1: Workshop Highlight -->
-      <div class="reel-card" onclick="openVideoModal('videos/reel-1.mp4', 'Good Soil Makers Camp Reel', 'Kids building, creating & flying gliders at Good Soil Makers', true, 'images/child-glider.jpg')" role="button" tabindex="0" title="Watch Workshop Highlights Reel">
-        <img src="images/child-glider.jpg" alt="Child testing glider" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);"></div>
-        <div style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
-          <span class="reel-pulse-dot"></span> 0:35
+      <!-- WHY WHOLESOME (PARENTS) -->
+      <section class="mobile-compact"
+        style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 24px; display: flex; flex-direction: column; gap: 32px">
+        <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+          <div
+            style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">
+            For parents</div>
+          <h2 class="mobile-title"
+            style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">
+            One wholesome package. Not another tuition class.</h2>
+          <p style="margin: 0; font-size: 17px; color: #4A4740; line-height: 1.55">Real science, engineering, and
+            craftsmanship — without textbook memorization.</p>
         </div>
-        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18"><path d="M8 5.5v13l11-6.5Z"/></svg>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div
+            style="flex: 1 1 320px; border: 1.5px dashed #BDB8AC; border-radius: 28px; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 12px">
+            <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.06em; color: #8E8A7F">THE USUAL WAY</span>
+            <ul
+              style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #6E6A60">
+              <li style="text-decoration: line-through">Read chapters &amp; memorise diagrams</li>
+              <li style="text-decoration: line-through">Subjects taught in rigid silos</li>
+              <li style="text-decoration: line-through">Forgotten after exam day</li>
+            </ul>
+          </div>
+          <div
+            style="flex: 1.3 1 380px; background: #1F6B44; color: #FFFFFF; border-radius: 28px; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px">
+            <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.06em; color: #F5B82E">THE GOOD SOIL MAKERS
+              WAY</span>
+            <ul
+              style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 17px">
+              <li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24"
+                  fill="none" stroke="#F5B82E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7"></path>
+                </svg>Build it, fly it, fix it with real kits</li>
+              <li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24"
+                  fill="none" stroke="#F5B82E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7"></path>
+                </svg>STEM, arts &amp; real tools combined</li>
+              <li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24"
+                  fill="none" stroke="#F5B82E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7"></path>
+                </svg>Remembered because they made it themselves</li>
+            </ul>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
+              <span
+                style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Problem-solving</span>
+              <span
+                style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Confidence</span>
+              <span
+                style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Creativity</span>
+              <span
+                style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Screen-free</span>
+            </div>
+          </div>
         </div>
-        <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
-          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">Aeromodelling &amp; STEM</div>
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">Workshop Highlights</div>
+      </section>
+
+      <!-- TRACKS SLIDER (Six ways to get your hands dirty) -->
+      <section id="tracks" class="mobile-compact"
+        style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
+            <div
+              style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">
+              What we make</div>
+            <h2 class="mobile-title"
+              style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">
+              Six ways to get your hands dirty</h2>
+            <p style="margin: 0; font-size: 16px; color: #55524A; line-height: 1.5">Six hands-on maker tracks for ages
+              7–14+.</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <a href="curriculum.html" style="font-weight: 700; font-size: 14px; text-decoration: none;">Full curriculum
+              &rarr;</a>
+          </div>
         </div>
-      </div>
 
-      <!-- Reel 2: Rover Navigation -->
-      <div class="reel-card" onclick="openVideoModal('videos/reel-2.mp4', 'Robot Rover Obstacle Run', 'Dual-motor ultrasonic rover speed test recorded in Delhi Lab', true, 'images/stem-kit-robot-rover.jpg')" role="button" tabindex="0" title="Watch Rover Obstacle Reel">
-        <img src="images/stem-kit-robot-rover.jpg" alt="Rover assembly" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);"></div>
-        <div style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
-          <span class="reel-pulse-dot" style="background: #25D366;"></span> 0:24
+        <div class="slider-container">
+          <button type="button" class="slider-arrow slider-arrow-left" onclick="slideCarousel('tracks-slider', -1)"
+            aria-label="Previous track">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div id="tracks-slider" class="slider-track">
+
+            <a href="curriculum.html" class="card slider-card"
+              style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/stem-kit-balsa-glider.jpg" alt="Child assembling a balsa glider kit" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
+                <h3
+                  style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">
+                  Aeromodelling &amp; drones</h3>
+                <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Gliders, rubber planes and
+                  quadcopters.</p>
+                <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track
+                  &rarr;</span>
+              </div>
+            </a>
+
+            <a href="curriculum.html" class="card slider-card"
+              style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/stem-kit-robot-rover.jpg" alt="Kids building educational robot rover" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
+                <h3
+                  style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">
+                  Robotics</h3>
+                <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Gearmotors, sensors and
+                  autonomous rovers.</p>
+                <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track
+                  &rarr;</span>
+              </div>
+            </a>
+
+            <a href="curriculum.html" class="card slider-card"
+              style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/stem-kit-breadboard-circuit.jpg" alt="Girl testing battery breadboard circuit"
+                  loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
+                <h3
+                  style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">
+                  DIY STEM kits</h3>
+                <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Safe breadboards, mechanics and
+                  circuit logic.</p>
+                <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track
+                  &rarr;</span>
+              </div>
+            </a>
+
+            <a href="curriculum.html" class="card slider-card"
+              style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/arts-crafts.jpg" alt="Arts and crafts maker studio" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
+                <h3
+                  style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">
+                  Arts &amp; crafts</h3>
+                <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Aerofoil shaping, clay modeling
+                  and studio craft.</p>
+                <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track
+                  &rarr;</span>
+              </div>
+            </a>
+
+            <a href="curriculum.html" class="card slider-card"
+              style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/tools-workshop.jpg" alt="Real workshop tools and craftsmanship skills" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
+                <h3
+                  style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">
+                  Tools &amp; skills</h3>
+                <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Safe sawing, wiring, soldering
+                  and measuring.</p>
+                <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track
+                  &rarr;</span>
+              </div>
+            </a>
+
+            <a href="curriculum.html" class="card slider-card"
+              style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/coding-ai-lab.jpg" alt="Block coding and playful AI lab" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
+                <h3
+                  style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">
+                  Coding &amp; a little AI</h3>
+                <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Visual block coding paired with
+                  physical builds.</p>
+                <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track
+                  &rarr;</span>
+              </div>
+            </a>
+
+          </div>
+          <button type="button" class="slider-arrow slider-arrow-right" onclick="slideCarousel('tracks-slider', 1)"
+            aria-label="Next track">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
-        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18"><path d="M8 5.5v13l11-6.5Z"/></svg>
+      </section>
+
+      <!-- FORMATS (How you join) -->
+      <section style="background: #1C1B18; color: #FFFFFF">
+        <div class="mobile-compact"
+          style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
+            <div
+              style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #F5B82E">
+              How you join</div>
+            <h2 class="mobile-title"
+              style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">
+              Every weekend, or every holiday</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+            <div
+              style="background: #2A2925; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span
+                  style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; color: #F5B82E">∞</span><span
+                  style="font-size: 12px; font-weight: 700; border: 1px solid #55524A; padding: 5px 12px; border-radius: 999px">Year-round</span>
+              </div>
+              <h3
+                style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; letter-spacing: -0.02em">
+                Weekend classes</h3>
+              <p style="margin: 0; color: #CFCBC0; font-size: 15px; line-height: 1.5">Weekly hands-on builds with
+                individual take-home kits. Every Sat &amp; Sun.</p>
+              <a href="classes.html"
+                style="margin-top: auto; background: #FFFFFF; color: #1C1B18; text-decoration: none; text-align: center; font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: 14px">See
+                weekend batches &rarr;</a>
+            </div>
+            <div
+              style="background: #2A2925; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span
+                  style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; color: #F5B82E">2</span><span
+                  style="font-size: 12px; font-weight: 700; border: 1px solid #55524A; padding: 5px 12px; border-radius: 999px">Short
+                  breaks</span></div>
+              <h3
+                style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; letter-spacing: -0.02em">
+                2-day workshops</h3>
+              <p style="margin: 0; color: #CFCBC0; font-size: 15px; line-height: 1.5">Deep dive build from scratch over
+                long weekends &amp; holidays.</p>
+              <a href="classes.html"
+                style="margin-top: auto; background: #FFFFFF; color: #1C1B18; text-decoration: none; text-align: center; font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: 14px">See
+                upcoming dates &rarr;</a>
+            </div>
+            <div
+              style="background: #F5B82E; color: #1C1B18; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span
+                  style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">5</span><span
+                  style="font-size: 12px; font-weight: 700; border: 1px solid #1C1B18; padding: 5px 12px; border-radius: 999px">Camp</span>
+              </div>
+              <h3
+                style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; letter-spacing: -0.02em">
+                5-day camps</h3>
+              <p style="margin: 0; color: #3A2A10; font-size: 15px; line-height: 1.5">Full-week immersive camp across
+                all tracks with family showcase.</p>
+              <a href="classes.html"
+                style="margin-top: auto; background: #1C1B18; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: 14px">Reserve
+                a camp seat &rarr;</a>
+            </div>
+          </div>
         </div>
-        <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
-          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">Robotics</div>
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">Rover Obstacle Dodging</div>
+      </section>
+
+      <!-- WORKSHOP MOMENTS SLIDER (Replaces static gallery) -->
+      <section id="moments" class="mobile-compact"
+        style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
+            <div
+              style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">
+              From the workshop floor</div>
+            <h2 class="mobile-title"
+              style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">
+              Real builds. Messy hands. Proud faces.</h2>
+            <p style="margin: 0; font-size: 16px; color: #55524A; line-height: 1.5">Slide through live action snapshots
+              from our Delhi maker labs &amp; camps.</p>
+          </div>
         </div>
-      </div>
 
-      <!-- Reel 3: Drone Netting Practice -->
-      <div class="reel-card" onclick="openVideoModal('videos/reel-3.mp4', 'Quadcopter Flight Netting', 'Live micro quadcopter drills recorded inside workshop net', true, 'images/drone-demo-day.jpg')" role="button" tabindex="0" title="Watch Drone Flight Reel">
-        <img src="images/drone-demo-day.jpg" alt="Drone demo" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);"></div>
-        <div style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
-          <span class="reel-pulse-dot"></span> 0:18
+        <div class="slider-container">
+          <button type="button" class="slider-arrow slider-arrow-left" onclick="slideCarousel('moments-slider', -1)"
+            aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div id="moments-slider" class="slider-track">
+
+            <div class="card slider-card"
+              style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/child-glider.jpg" alt="Child building glider in workshop" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 6px;">
+                <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Glider
+                  Flight Trials</h3>
+                <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Students test lift and balance
+                  on balsa gliders before launching outdoors.</p>
+              </div>
+            </div>
+
+            <div class="card slider-card"
+              style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/stem-kit-robot-rover.jpg" alt="Boy assembling STEM robot rover kit" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 6px;">
+                <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Rover
+                  Chassis Assembly</h3>
+                <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Hands-on wiring of gearmotors,
+                  wheels and ultrasonic obstacle sensors.</p>
+              </div>
+            </div>
+
+            <div class="card slider-card"
+              style="display: flex; flex-direction: column; gap: 12px; background: #1C1B18; color: #FFFFFF; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #2A2925;">
+                <img src="images/stem-kit-mini-drone.jpg" alt="Child assembling quadcopter mini drone kit"
+                  loading="lazy" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.92;">
+                <button type="button" aria-label="Play featured video"
+                  style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; border: 0; background: #F5B82E; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 0 10px rgba(245,184,46,0.25);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C1B18" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5Z"></path>
+                  </svg>
+                </button>
+              </div>
+              <div style="padding: 2px 6px 6px;">
+                <h3
+                  style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; color: #FFFFFF;">
+                  Drone Flight Lab</h3>
+                <p style="margin: 0; color: #CFCBC0; font-size: 13px; line-height: 1.45;">Live drone piloting drills
+                  inside safe workshop netting zones.</p>
+              </div>
+            </div>
+
+            <div class="card slider-card"
+              style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/stem-kit-breadboard-circuit.jpg" alt="Girl testing breadboard circuit kit"
+                  loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 6px;">
+                <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Sensors
+                  &amp; Breadboarding</h3>
+                <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Safe low-voltage circuits,
+                  light sensors, buzzers and smart controllers.</p>
+              </div>
+            </div>
+
+            <div class="card slider-card"
+              style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/arts-crafts.jpg" alt="Art and craft maker table" loading="lazy"
+                  style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 6px;">
+                <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Craft
+                  Studio &amp; Finishes</h3>
+                <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Paint, aerofoil shaping, clay
+                  modeling and precision balsa trimming.</p>
+              </div>
+            </div>
+
+            <div class="card slider-card"
+              style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
+              <div
+                style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
+                <img src="images/stem-kit-balsa-glider.jpg" alt="Student adjusting balsa model aircraft kit"
+                  loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <div style="padding: 2px 6px 6px;">
+                <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Passion
+                  Project Pitch</h3>
+                <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Young makers proudly
+                  demonstrate working builds to parents and mentors.</p>
+              </div>
+            </div>
+
+          </div>
+          <button type="button" class="slider-arrow slider-arrow-right" onclick="slideCarousel('moments-slider', 1)"
+            aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
-        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18"><path d="M8 5.5v13l11-6.5Z"/></svg>
+      </section>
+
+      <!-- WHERE WE COME FROM (Compact Trust Strip) -->
+      <section style="background: #FFF4D6; border-top: 1px solid #EADBBA; border-bottom: 1px solid #EADBBA;">
+        <div class="mobile-compact"
+          style="max-width: 1280px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+          <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+            <span
+              style="font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">Planted
+              on Experience</span>
+            <h3
+              style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; line-height: 1.15">
+              Grown from 10+ years of aeromodelling workshops.</h3>
+            <p style="margin: 0; font-size: 15px; color: #5A4A30; line-height: 1.5">Born out of Airmodelcrafts (AMC)
+              &mdash; widened to robotics, electronics, arts and real tools for 2026.</p>
+          </div>
+          <div style="flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: #4A3A20">
+            <div style="background: rgba(255,255,255,0.75); border-radius: 16px; padding: 12px 18px; flex: 1 1 160px">
+              <div style="font-weight: 800; color: #8A4B2A; margin-bottom: 2px">10+ Years</div>
+              <div style="font-size: 13px; color: #5A4A30">Teaching in Delhi NCR schools &amp; clubs</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.75); border-radius: 16px; padding: 12px 18px; flex: 1 1 160px">
+              <div style="font-weight: 800; color: #1F6B44; margin-bottom: 2px">Complete Track</div>
+              <div style="font-size: 13px; color: #5A4A30">Kits, flight labs, tools &amp; mini-AI</div>
+            </div>
+          </div>
         </div>
-        <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
-          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">Drones</div>
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">Drone Flight Netting</div>
+      </section>
+
+      <!-- INVENT YOUR OWN -->
+      <section class="mobile-compact"
+        style="max-width: 1280px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+        <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div
+            style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B44">
+            The Passion Project</div>
+          <h2 class="mobile-title"
+            style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.03em; line-height: 1.05">
+            They don't just follow instructions. They invent.</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4740">Students spot a real challenge,
+            prototype their own solution, and pitch on Showcase Day.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <span
+              style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Notice</span>
+            <span
+              style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Imagine</span>
+            <span
+              style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Design</span>
+            <span
+              style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Build
+              &amp; test</span>
+            <span
+              style="background: #F5B82E; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 14px">Pitch</span>
+          </div>
+          <a href="curriculum.html" style="font-weight: 700; font-size: 15px; padding: 6px 0">See the capstone module
+            &rarr;</a>
         </div>
-      </div>
-
-      <!-- Reel 4: Breadboard Wiring -->
-      <div class="reel-card" onclick="openVideoModal('videos/reel-4.mp4', 'Breadboard Circuit & Light Sensor', 'Testing automated light-activated buzzer circuit', true, 'images/stem-kit-breadboard-circuit.jpg')" role="button" tabindex="0" title="Watch Electronics Reel">
-        <img src="images/stem-kit-breadboard-circuit.jpg" alt="Girl with breadboard" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);"></div>
-        <div style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
-          <span class="reel-pulse-dot" style="background: #25D366;"></span> 0:15
+        <div
+          style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div class="tile"
+            style="background: #F2F5EF; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 800; color: #1F6B44; letter-spacing: 0.06em">IDEA
+              EXAMPLE</span><span
+              style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Self-watering
+              plant</span></div>
+          <div class="tile"
+            style="background: #1F6B44; color: #FFFFFF; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">IDEA
+              EXAMPLE</span><span
+              style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Seed ball
+              dropper drone</span></div>
+          <div class="tile"
+            style="background: #FFF4D6; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 800; color: #8A4B2A; letter-spacing: 0.06em">IDEA
+              EXAMPLE</span><span
+              style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Toy sorter
+              rover</span></div>
+          <div class="tile"
+            style="background: #1C1B18; color: #FFFFFF; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 11px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">YOUR CHILD'S
+              IDEA</span><span
+              style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Custom Eco
+              Invention</span></div>
         </div>
-        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18"><path d="M8 5.5v13l11-6.5Z"/></svg>
+      </section>
+
+      <!-- INDUSTRY DAYS SLIDER -->
+      <section id="industry" style="background: #1C1B18; color: #FFFFFF">
+        <div class="mobile-compact"
+          style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+          <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
+              <div
+                style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #F5B82E">
+                Industry Days</div>
+              <h2 class="mobile-title"
+                style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">
+                Real engineers. Real drones. Right here at our centre.</h2>
+              <p style="margin: 0; font-size: 16px; color: #CFCBC0; line-height: 1.55">Guest aerospace engineers and
+                roboticists demo working technology and mentor young creators.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <a href="#enquiry"
+                style="background: #F5B82E; color: #1C1B18; text-decoration: none; font-weight: 800; padding: 13px 22px; border-radius: 999px; font-size: 14px">Get
+                Details &rarr;</a>
+            </div>
+          </div>
+
+          <div class="slider-container">
+            <button type="button" class="slider-arrow slider-arrow-left dark"
+              onclick="slideCarousel('industry-slider', -1)" aria-label="Previous demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <div id="industry-slider" class="slider-track">
+
+              <div class="tile card slider-card"
+                style="background: #2A2925; border: 1px solid #3A3832; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+                <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #1C1B18">
+                  <img src="images/drone-demo-day.jpg" alt="Live drone flight demo with engineer" loading="lazy"
+                    style="width: 100%; height: 100%; object-fit: cover; display: block">
+                </div>
+                <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 12px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">DRONES</span>
+                  <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">Live
+                    flight demo</span>
+                  <span style="color: #CFCBC0; font-size: 14px">Upcoming Demo · Weekend Session</span>
+                </div>
+              </div>
+
+              <div class="tile card slider-card"
+                style="background: #2A2925; border: 1px solid #3A3832; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+                <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #1C1B18">
+                  <img src="images/robotics-demo-day.jpg" alt="Meet a working robot and teardown demo" loading="lazy"
+                    style="width: 100%; height: 100%; object-fit: cover; display: block">
+                </div>
+                <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px">
+                  <span
+                    style="font-size: 12px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">ROBOTICS</span>
+                  <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">Meet a
+                    working robot</span>
+                  <span style="color: #CFCBC0; font-size: 14px">Upcoming Demo · Weekend Session</span>
+                </div>
+              </div>
+
+              <div class="tile card slider-card"
+                style="background: #2A2925; border: 1px solid #3A3832; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+                <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #1C1B18">
+                  <img src="images/ai-app-demo-day.jpg" alt="Build a cool AI app with software engineer" loading="lazy"
+                    style="width: 100%; height: 100%; object-fit: cover; display: block">
+                </div>
+                <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 12px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">AI</span>
+                  <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">Build
+                    a cool AI app</span>
+                  <span style="color: #CFCBC0; font-size: 14px">Upcoming Demo · Weekend Session</span>
+                </div>
+              </div>
+
+            </div>
+            <button type="button" class="slider-arrow slider-arrow-right dark"
+              onclick="slideCarousel('industry-slider', 1)" aria-label="Next demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="partner"
+            style="border-top: 1px solid #3A3832; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span
+                style="font-size: 13px; color: #8E8A7F; font-weight: 700">PARTNERS</span><span
+                style="color: #7A766D; font-size: 14px; font-style: italic">Partner announcements coming soon</span>
+            </div>
+            <a href="#enquiry" style="color: #F5B82E; font-weight: 700; padding: 6px 0; font-size: 14px">Build drones or
+              robots? Demo at Good Soil Makers &rarr;</a>
+          </div>
         </div>
-        <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
-          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">Electronics</div>
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">Circuit Light Sensor Test</div>
+      </section>
+
+      <!-- SHOP SHOWCASE -->
+      <section id="kits" class="mobile-tight-section" style="background: #F2F5EF">
+        <div
+          style="max-width: 1280px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 22px">
+          <div
+            style="background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 28px; padding: clamp(18px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.03)">
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+              <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <div class="desktop-only-block"
+                  style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #FFF4D6; color: #8A4B2A; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px">
+                  Good Soil Makers Kits &middot; Curated All-Brand Directory
+                </div>
+                <h2
+                  style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(24px, 3.5vw, 40px); letter-spacing: -0.03em; line-height: 1.08">
+                  Vetted STEM &amp; Robotics Kits.
+                </h2>
+                <p
+                  style="margin: 0; font-size: clamp(13.5px, 1.8vw, 15.5px); color: #4A4740; line-height: 1.5; max-width: 58ch">
+                  <strong>389 STEM, robotics &amp; drone kits</strong> across 14 Indian brands.<span
+                    class="desktop-only-inline"> For now, clicking any kit explicitly redirects you to the main vendor
+                    website while we set up Good Soil Makers direct checkout.</span>
+                </p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <a href="shop.html"
+                  style="background: #1F6B44; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 999px; font-size: 13.5px; box-shadow: 0 4px 14px rgba(31,107,68,0.25); white-space: nowrap">Browse
+                  All 389 Kits &rarr;</a>
+                <a class="desktop-only-block" href="classes.html#book"
+                  style="background: #FFFFFF; color: #1C1B18; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 999px; font-size: 13.5px; border: 1.5px solid #1C1B18; white-space: nowrap">Book
+                  a class &rarr;</a>
+              </div>
+            </div>
+
+            <!-- EXPLICIT REDIRECT STRIP -->
+            <div
+              style="background: #FFFBEB; border: 1px solid #F5D061; border-radius: 14px; padding: 9px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: #55524A">
+              <span
+                style="background: #F5B82E; color: #1C1B18; font-weight: 800; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase">↗
+                Partner Redirect</span>
+              <span>Buys open the <strong>official brand website</strong>.<span class="desktop-only-inline"> Direct Good
+                  Soil Makers warehouse shipping is coming soon.</span></span>
+            </div>
+
+            <!-- FEATURED KIT PREVIEW GRID (4 KITS, 2-col on mobile) -->
+            <div id="home-kits-preview">
+              <!-- Populated cleanly from kits_data.js -->
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Reel 5: Showcase Pitch -->
-      <div class="reel-card" onclick="openVideoModal('videos/reel-5.mp4', 'Young Maker Showcase Pitch', '7-year-old presenting self-built prototype to parents', true, 'images/stem-expo-showcase.jpg')" role="button" tabindex="0" title="Watch Showcase Pitch Reel">
-        <img src="images/stem-expo-showcase.jpg" alt="Showcase day" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);"></div>
-        <div style="position: absolute; top: 12px; left: 12px; background: rgba(28,27,24,0.85); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: flex; align-items: center; gap: 5px;">
-          <span class="reel-pulse-dot"></span> 0:30
+      <!-- WORKSHOP ENQUIRY FORM -->
+      <section id="enquiry" class="mobile-compact" style="background: #FFFFFF">
+        <div
+          style="max-width: 1280px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+          <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px">
+            <div
+              style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B44">
+              Enquire Now</div>
+            <h2 class="mobile-title"
+              style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.05">
+              Questions? Let's connect.</h2>
+            <p style="margin: 0; font-size: 16px; color: #4A4740; line-height: 1.6">Drop your details below or chat
+              directly on WhatsApp. We reply within 24 hours.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+              <a href="https://wa.me/918050312758?text=Hi%20Good%20Soil%20Makers%2C%20I%27d%20like%20to%20know%20more%20about%20your%20workshops"
+                target="_blank"
+                style="display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 999px; font-size: 14px"><svg
+                  width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                  <path
+                    d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.584-1.212A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.684-6.05-1.854l-.422-.3-2.956.782.814-2.888-.328-.468A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
+                </svg>WhatsApp us</a>
+              <a href="mailto:info@goodsoilmakers.com"
+                style="display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #1C1B18; color: #1C1B18; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 999px; font-size: 14px">✉
+                info@goodsoilmakers.com</a>
+            </div>
+          </div>
+          <div
+            style="flex: 1 1 420px; background: #F8FAF7; border: 1.5px solid #E1E8DE; border-radius: 26px; padding: clamp(24px, 3.5vw, 38px)">
+            <form id="workshop-enquiry-form" onsubmit="handleWorkshopEnquiry(event)"
+              style="display: flex; flex-direction: column; gap: 16px">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+                <div style="display: flex; flex-direction: column; gap: 5px">
+                  <label style="font-weight: 700; font-size: 13px; color: #1C1B18">Parent / Contact Name *</label>
+                  <input type="text" name="name" required placeholder="Full name"
+                    style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 14px; font: 15px 'DM Sans', sans-serif; background: #FFFFFF">
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 5px">
+                  <label style="font-weight: 700; font-size: 13px; color: #1C1B18">WhatsApp / Phone *</label>
+                  <input type="tel" name="phone" required placeholder="+91 98765 43210"
+                    style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 14px; font: 15px 'DM Sans', sans-serif; background: #FFFFFF">
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 5px">
+                <label style="font-weight: 700; font-size: 13px; color: #1C1B18">Email</label>
+                <input type="email" name="email" placeholder="you@example.com"
+                  style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 14px; font: 15px 'DM Sans', sans-serif; background: #FFFFFF">
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+                <div style="display: flex; flex-direction: column; gap: 5px">
+                  <label style="font-weight: 700; font-size: 13px; color: #1C1B18">Student Age Group</label>
+                  <select name="age"
+                    style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 12px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; color: #1C1B18; cursor: pointer">
+                    <option value="">Select age group</option>
+                    <option value="junior">Junior (7 – 10 yrs)</option>
+                    <option value="senior">Senior (10 – 14+ yrs)</option>
+                    <option value="both">Both / Not sure</option>
+                  </select>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 5px">
+                  <label style="font-weight: 700; font-size: 13px; color: #1C1B18">I am a…</label>
+                  <select name="role"
+                    style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 12px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; color: #1C1B18; cursor: pointer">
+                    <option value="">Select</option>
+                    <option value="parent">Parent</option>
+                    <option value="school">School / Institution</option>
+                    <option value="educator">Educator / Tutor</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 5px">
+                <label style="font-weight: 700; font-size: 13px; color: #1C1B18">What are you interested in?</label>
+                <select name="interest"
+                  style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 12px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; color: #1C1B18; cursor: pointer">
+                  <option value="">Select</option>
+                  <option value="weekend-classes">Weekend Batch Classes</option>
+                  <option value="holiday-camp">Holiday Camps</option>
+                  <option value="school-workshop">School Workshop / Assembly</option>
+                  <option value="curriculum">Curriculum / Teaching Material</option>
+                  <option value="industry-day">Industry Day / Demo Visit</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 5px">
+                <label style="font-weight: 700; font-size: 13px; color: #1C1B18">Message (optional)</label>
+                <textarea name="message" rows="2" placeholder="Anything specific you'd like to know…"
+                  style="border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 12px 14px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; resize: vertical"></textarea>
+              </div>
+              <button type="submit"
+                style="min-height: 48px; border-radius: 999px; border: 0; background: #1F6B44; color: #FFFFFF; font: 800 15px 'DM Sans', sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(31,107,68,0.25); transition: transform 0.15s ease"
+                onmouseover="this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.transform='translateY(0)'">Submit Enquiry &rarr;</button>
+              <p style="margin: 0; font-size: 13px; color: #8E8A7F; text-align: center">We'll respond via WhatsApp or
+                email within 24 hours.</p>
+            </form>
+            <div id="enquiry-success"
+              style="display: none; background: #1F6B44; color: #FFFFFF; padding: 24px 22px; border-radius: 20px; text-align: center;">
+              <div style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">🎉 Enquiry Logged!</div>
+              <p style="margin: 0 0 16px; font-size: 14px; color: #DCEBE2; line-height: 1.5;">We saved your details and
+                prepared your WhatsApp message.</p>
+              <a id="enquiry-wa-link" href="#" target="_blank"
+                style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 24px; border-radius: 999px; box-shadow: 0 4px 14px rgba(37,211,102,0.4);">
+                <span>💬 Open in WhatsApp &rarr;</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(245,184,46,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1C1B18"><path d="M8 5.5v13l11-6.5Z"/></svg>
+      </section>
+
+      <!-- CURRICULUM CTA -->
+      <section style="max-width: 1280px; margin: 0 auto; padding: 72px 24px">
+        <div
+          style="background: #1F6B44; color: #FFFFFF; border-radius: 32px; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+          <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 12px">
+            <h2 class="mobile-title"
+              style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.03em; line-height: 1.05">
+              Educators &amp; Parents: Download our curriculum.</h2>
+            <p style="margin: 0; font-size: 16px; color: #DCEBE2; line-height: 1.55">Visual slide decks, kit manifests,
+              and lesson plans for ages 7 to 14+.</p>
+          </div>
+          <a href="curriculum.html"
+            style="background: #F5B82E; color: #1C1B18; text-decoration: none; font-weight: 800; padding: 15px 28px; border-radius: 999px; font-size: 15px; white-space: nowrap">Download
+            modules</a>
         </div>
-        <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; color: #FFFFFF;">
-          <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #F5B82E; letter-spacing: 0.05em; margin-bottom: 2px;">Passion Project</div>
-          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.2;">Showcase Pitch Day</div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer style="background: #1C1B18; color: #E8E5DC">
+        <div
+          style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 36px; display: flex; flex-direction: column; gap: 40px">
+          <div style="display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between">
+            <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+              <span
+                style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px; color: #FFFFFF; letter-spacing: -0.03em">Good
+                Soil Makers</span>
+              <p style="margin: 0; color: #B8B4A9; font-size: 15px; line-height: 1.6; max-width: 36ch">Hands-on STEM,
+                arts &amp; skills education. Planted by the team behind 10+ years of aeromodelling workshops.</p>
+              <form style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+                <label for="nl" style="width: 100%; font-size: 13px; font-weight: 700; color: #FFFFFF">Get new camp
+                  dates first</label>
+                <input id="nl" type="email" placeholder="Parent's email"
+                  style="flex: 1 1 180px; min-height: 46px; border-radius: 999px; border: 1px solid #55524A; background: #2A2925; color: #FFFFFF; padding: 0 16px; font: 14px 'DM Sans', sans-serif">
+                <button type="submit"
+                  style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0; background: #F5B82E; color: #1C1B18; font: 700 14px 'DM Sans', sans-serif; cursor: pointer">Subscribe</button>
+              </form>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; font-size: 14px">
+              <div style="display: flex; flex-direction: column; gap: 10px"><span
+                  style="font-weight: 700; color: #FFFFFF">Learn</span><a href="classes.html"
+                  style="color: #B8B4A9; text-decoration: none">Weekend classes</a><a href="classes.html"
+                  style="color: #B8B4A9; text-decoration: none">Holiday camps</a><a href="curriculum.html"
+                  style="color: #B8B4A9; text-decoration: none">Curriculum</a></div>
+              <div style="display: flex; flex-direction: column; gap: 10px"><span
+                  style="font-weight: 700; color: #FFFFFF">Shop</span><a href="shop.html"
+                  style="color: #B8B4A9; text-decoration: none">All kits</a><a href="shop.html"
+                  style="color: #B8B4A9; text-decoration: none">Class kits</a><a href="shop.html"
+                  style="color: #B8B4A9; text-decoration: none">Gift a kit</a></div>
+              <div style="display: flex; flex-direction: column; gap: 10px"><span
+                  style="font-weight: 700; color: #FFFFFF">Say hello</span><span style="color: #B8B4A9">+91 80503
+                  12758</span><span style="color: #B8B4A9">info@goodsoilmakers.com</span><span
+                  style="color: #B8B4A9">New Delhi, India</span></div>
+            </div>
+          </div>
+          <div
+            style="border-top: 1px solid #3A3832; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8E8A7F">
+            <span>&copy; 2026 Good Soil Makers. All rights reserved.</span><span>Instagram &bull; YouTube &bull;
+              WhatsApp</span></div>
         </div>
-      </div>
+      </footer>
+    </main>
 
-    </div>
 
-    <button type="button" class="slider-arrow slider-arrow-right" onclick="slideCarousel('reels-slider', 1)" aria-label="Next reel" style="top: 50%;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
   </div>
-</div>
-</section>
 
-
-
-<!-- MARQUEE STRIP -->
-<div style="background: #1C1B18; color: #FFFFFF; overflow: hidden">
-<div style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px">
-<span>Aeromodelling</span><span style="color: #F5B82E">✦</span><span>Robotics</span><span style="color: #F5B82E">✦</span><span>DIY STEM kits</span><span style="color: #F5B82E">✦</span><span>Arts &amp; crafts</span><span style="color: #F5B82E">✦</span><span>Tools &amp; skills</span>
-</div>
-</div>
-
-<!-- WHY WHOLESOME (PARENTS) -->
-<section class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">For parents</div>
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">One wholesome package. Not another tuition class.</h2>
-<p style="margin: 0; font-size: 17px; color: #4A4740; line-height: 1.55">Real science, engineering, and craftsmanship — without textbook memorization.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 320px; border: 1.5px dashed #BDB8AC; border-radius: 28px; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 12px">
-<span style="font-weight: 800; font-size: 13px; letter-spacing: 0.06em; color: #8E8A7F">THE USUAL WAY</span>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #6E6A60">
-<li style="text-decoration: line-through">Read chapters &amp; memorise diagrams</li>
-<li style="text-decoration: line-through">Subjects taught in rigid silos</li>
-<li style="text-decoration: line-through">Forgotten after exam day</li>
-</ul>
-</div>
-<div style="flex: 1.3 1 380px; background: #1F6B44; color: #FFFFFF; border-radius: 28px; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px">
-<span style="font-weight: 800; font-size: 13px; letter-spacing: 0.06em; color: #F5B82E">THE GOOD SOIL MAKERS WAY</span>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 17px">
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Build it, fly it, fix it with real kits</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>STEM, arts &amp; real tools combined</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Remembered because they made it themselves</li>
-</ul>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
-<span style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Problem-solving</span>
-<span style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Confidence</span>
-<span style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Creativity</span>
-<span style="background: #174F33; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700">Screen-free</span>
-</div>
-</div>
-</div>
-</section>
-
-<!-- TRACKS SLIDER (Six ways to get your hands dirty) -->
-<section id="tracks" class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">What we make</div>
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">Six ways to get your hands dirty</h2>
-<p style="margin: 0; font-size: 16px; color: #55524A; line-height: 1.5">Six hands-on maker tracks for ages 7–14+.</p>
-</div>
-<div style="display: flex; align-items: center; gap: 10px">
-<a href="curriculum.html" style="font-weight: 700; font-size: 14px; text-decoration: none;">Full curriculum &rarr;</a>
-</div>
-</div>
-
-<div class="slider-container">
-<button type="button" class="slider-arrow slider-arrow-left" onclick="slideCarousel('tracks-slider', -1)" aria-label="Previous track">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
-</button>
-<div id="tracks-slider" class="slider-track">
-
-<a href="curriculum.html" class="card slider-card" style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/stem-kit-balsa-glider.jpg" alt="Child assembling a balsa glider kit" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">Aeromodelling &amp; drones</h3>
-    <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Gliders, rubber planes and quadcopters.</p>
-    <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track &rarr;</span>
-  </div>
-</a>
-
-<a href="curriculum.html" class="card slider-card" style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/stem-kit-robot-rover.jpg" alt="Kids building educational robot rover" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">Robotics</h3>
-    <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Gearmotors, sensors and autonomous rovers.</p>
-    <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track &rarr;</span>
-  </div>
-</a>
-
-<a href="curriculum.html" class="card slider-card" style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/stem-kit-breadboard-circuit.jpg" alt="Girl testing battery breadboard circuit" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">DIY STEM kits</h3>
-    <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Safe breadboards, mechanics and circuit logic.</p>
-    <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track &rarr;</span>
-  </div>
-</a>
-
-<a href="curriculum.html" class="card slider-card" style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/arts-crafts.jpg" alt="Arts and crafts maker studio" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">Arts &amp; crafts</h3>
-    <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Aerofoil shaping, clay modeling and studio craft.</p>
-    <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track &rarr;</span>
-  </div>
-</a>
-
-<a href="curriculum.html" class="card slider-card" style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/tools-workshop.jpg" alt="Real workshop tools and craftsmanship skills" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">Tools &amp; skills</h3>
-    <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Safe sawing, wiring, soldering and measuring.</p>
-    <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track &rarr;</span>
-  </div>
-</a>
-
-<a href="curriculum.html" class="card slider-card" style="text-decoration: none; color: #1C1B18; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/coding-ai-lab.jpg" alt="Block coding and playful AI lab" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 8px; display: flex; flex-direction: column; gap: 6px;">
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.02em">Coding &amp; a little AI</h3>
-    <p style="margin: 0; color: #55524A; font-size: 14px; line-height: 1.5">Visual block coding paired with physical builds.</p>
-    <span style="font-weight: 700; font-size: 13px; color: #1F6B44; padding-top: 4px;">Explore track &rarr;</span>
-  </div>
-</a>
-
-</div>
-<button type="button" class="slider-arrow slider-arrow-right" onclick="slideCarousel('tracks-slider', 1)" aria-label="Next track">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-</button>
-</div>
-</section>
-
-<!-- FORMATS (How you join) -->
-<section style="background: #1C1B18; color: #FFFFFF">
-<div class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #F5B82E">How you join</div>
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">Every weekend, or every holiday</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
-<div style="background: #2A2925; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; color: #F5B82E">∞</span><span style="font-size: 12px; font-weight: 700; border: 1px solid #55524A; padding: 5px 12px; border-radius: 999px">Year-round</span></div>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; letter-spacing: -0.02em">Weekend classes</h3>
-<p style="margin: 0; color: #CFCBC0; font-size: 15px; line-height: 1.5">Weekly hands-on builds with individual take-home kits. Every Sat &amp; Sun.</p>
-<a href="classes.html" style="margin-top: auto; background: #FFFFFF; color: #1C1B18; text-decoration: none; text-align: center; font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: 14px">See weekend batches &rarr;</a>
-</div>
-<div style="background: #2A2925; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; color: #F5B82E">2</span><span style="font-size: 12px; font-weight: 700; border: 1px solid #55524A; padding: 5px 12px; border-radius: 999px">Short breaks</span></div>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; letter-spacing: -0.02em">2-day workshops</h3>
-<p style="margin: 0; color: #CFCBC0; font-size: 15px; line-height: 1.5">Deep dive build from scratch over long weekends &amp; holidays.</p>
-<a href="classes.html" style="margin-top: auto; background: #FFFFFF; color: #1C1B18; text-decoration: none; text-align: center; font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: 14px">See upcoming dates &rarr;</a>
-</div>
-<div style="background: #F5B82E; color: #1C1B18; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">5</span><span style="font-size: 12px; font-weight: 700; border: 1px solid #1C1B18; padding: 5px 12px; border-radius: 999px">Camp</span></div>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; letter-spacing: -0.02em">5-day camps</h3>
-<p style="margin: 0; color: #3A2A10; font-size: 15px; line-height: 1.5">Full-week immersive camp across all tracks with family showcase.</p>
-<a href="classes.html" style="margin-top: auto; background: #1C1B18; color: #FFFFFF; text-decoration: none; text-align: center; font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: 14px">Reserve a camp seat &rarr;</a>
-</div>
-</div>
-</div>
-</section>
-
-<!-- WORKSHOP MOMENTS SLIDER (Replaces static gallery) -->
-<section id="moments" class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">From the workshop floor</div>
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">Real builds. Messy hands. Proud faces.</h2>
-<p style="margin: 0; font-size: 16px; color: #55524A; line-height: 1.5">Slide through live action snapshots from our Delhi maker labs &amp; camps.</p>
-</div>
-</div>
-
-<div class="slider-container">
-<button type="button" class="slider-arrow slider-arrow-left" onclick="slideCarousel('moments-slider', -1)" aria-label="Previous photo">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
-</button>
-<div id="moments-slider" class="slider-track">
-
-<div class="card slider-card" style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/child-glider.jpg" alt="Child building glider in workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 6px;">
-    <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Glider Flight Trials</h3>
-    <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Students test lift and balance on balsa gliders before launching outdoors.</p>
-  </div>
-</div>
-
-<div class="card slider-card" style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/stem-kit-robot-rover.jpg" alt="Boy assembling STEM robot rover kit" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 6px;">
-    <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Rover Chassis Assembly</h3>
-    <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Hands-on wiring of gearmotors, wheels and ultrasonic obstacle sensors.</p>
-  </div>
-</div>
-
-<div class="card slider-card" style="display: flex; flex-direction: column; gap: 12px; background: #1C1B18; color: #FFFFFF; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #2A2925;">
-    <img src="images/stem-kit-mini-drone.jpg" alt="Child assembling quadcopter mini drone kit" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.92;">
-    <button type="button" aria-label="Play featured video" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; border: 0; background: #F5B82E; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 0 10px rgba(245,184,46,0.25);">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="#1C1B18" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"></path></svg>
-    </button>
-  </div>
-  <div style="padding: 2px 6px 6px;">
-    <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; color: #FFFFFF;">Drone Flight Lab</h3>
-    <p style="margin: 0; color: #CFCBC0; font-size: 13px; line-height: 1.45;">Live drone piloting drills inside safe workshop netting zones.</p>
-  </div>
-</div>
-
-<div class="card slider-card" style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/stem-kit-breadboard-circuit.jpg" alt="Girl testing breadboard circuit kit" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 6px;">
-    <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Sensors &amp; Breadboarding</h3>
-    <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Safe low-voltage circuits, light sensors, buzzers and smart controllers.</p>
-  </div>
-</div>
-
-<div class="card slider-card" style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/arts-crafts.jpg" alt="Art and craft maker table" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 6px;">
-    <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Craft Studio &amp; Finishes</h3>
-    <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Paint, aerofoil shaping, clay modeling and precision balsa trimming.</p>
-  </div>
-</div>
-
-<div class="card slider-card" style="display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 26px; padding: 14px;">
-  <div style="aspect-ratio: 16 / 11; border-radius: 18px; position: relative; overflow: hidden; background: #F2F5EF;">
-    <img src="images/stem-kit-balsa-glider.jpg" alt="Student adjusting balsa model aircraft kit" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
-  </div>
-  <div style="padding: 2px 6px 6px;">
-    <h3 style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px;">Passion Project Pitch</h3>
-    <p style="margin: 0; color: #55524A; font-size: 13px; line-height: 1.45;">Young makers proudly demonstrate working builds to parents and mentors.</p>
-  </div>
-</div>
-
-</div>
-<button type="button" class="slider-arrow slider-arrow-right" onclick="slideCarousel('moments-slider', 1)" aria-label="Next photo">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-</button>
-</div>
-</section>
-
-<!-- WHERE WE COME FROM (Compact Trust Strip) -->
-<section style="background: #FFF4D6; border-top: 1px solid #EADBBA; border-bottom: 1px solid #EADBBA;">
-<div class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4B2A">Planted on Experience</span>
-<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.02em; line-height: 1.15">Grown from 10+ years of aeromodelling workshops.</h3>
-<p style="margin: 0; font-size: 15px; color: #5A4A30; line-height: 1.5">Born out of Airmodelcrafts (AMC) &mdash; widened to robotics, electronics, arts and real tools for 2026.</p>
-</div>
-<div style="flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: #4A3A20">
-<div style="background: rgba(255,255,255,0.75); border-radius: 16px; padding: 12px 18px; flex: 1 1 160px">
-  <div style="font-weight: 800; color: #8A4B2A; margin-bottom: 2px">10+ Years</div>
-  <div style="font-size: 13px; color: #5A4A30">Teaching in Delhi NCR schools &amp; clubs</div>
-</div>
-<div style="background: rgba(255,255,255,0.75); border-radius: 16px; padding: 12px 18px; flex: 1 1 160px">
-  <div style="font-weight: 800; color: #1F6B44; margin-bottom: 2px">Complete Track</div>
-  <div style="font-size: 13px; color: #5A4A30">Kits, flight labs, tools &amp; mini-AI</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- INVENT YOUR OWN -->
-<section class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B44">The Passion Project</div>
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.03em; line-height: 1.05">They don't just follow instructions. They invent.</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4740">Students spot a real challenge, prototype their own solution, and pitch on Showcase Day.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Notice</span>
-<span style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Imagine</span>
-<span style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Design</span>
-<span style="border: 1.5px solid #1C1B18; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px">Build &amp; test</span>
-<span style="background: #F5B82E; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 14px">Pitch</span>
-</div>
-<a href="curriculum.html" style="font-weight: 700; font-size: 15px; padding: 6px 0">See the capstone module &rarr;</a>
-</div>
-<div style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<div class="tile" style="background: #F2F5EF; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 800; color: #1F6B44; letter-spacing: 0.06em">IDEA EXAMPLE</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Self-watering plant</span></div>
-<div class="tile" style="background: #1F6B44; color: #FFFFFF; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">IDEA EXAMPLE</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Seed ball dropper drone</span></div>
-<div class="tile" style="background: #FFF4D6; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 800; color: #8A4B2A; letter-spacing: 0.06em">IDEA EXAMPLE</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Toy sorter rover</span></div>
-<div class="tile" style="background: #1C1B18; color: #FFFFFF; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">YOUR CHILD'S IDEA</span><span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">Custom Eco Invention</span></div>
-</div>
-</section>
-
-<!-- INDUSTRY DAYS SLIDER -->
-<section id="industry" style="background: #1C1B18; color: #FFFFFF">
-<div class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #F5B82E">Industry Days</div>
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 50px); letter-spacing: -0.03em; line-height: 1.05">Real engineers. Real drones. Right here at our centre.</h2>
-<p style="margin: 0; font-size: 16px; color: #CFCBC0; line-height: 1.55">Guest aerospace engineers and roboticists demo working technology and mentor young creators.</p>
-</div>
-<div style="display: flex; align-items: center; gap: 12px">
-<a href="#enquiry" style="background: #F5B82E; color: #1C1B18; text-decoration: none; font-weight: 800; padding: 13px 22px; border-radius: 999px; font-size: 14px">Get Details &rarr;</a>
-</div>
-</div>
-
-<div class="slider-container">
-<button type="button" class="slider-arrow slider-arrow-left dark" onclick="slideCarousel('industry-slider', -1)" aria-label="Previous demo">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
-</button>
-<div id="industry-slider" class="slider-track">
-
-<div class="tile card slider-card" style="background: #2A2925; border: 1px solid #3A3832; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-  <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #1C1B18">
-    <img src="images/drone-demo-day.jpg" alt="Live drone flight demo with engineer" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
-  </div>
-  <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px">
-    <span style="font-size: 12px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">DRONES</span>
-    <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">Live flight demo</span>
-    <span style="color: #CFCBC0; font-size: 14px">Upcoming Demo · Weekend Session</span>
-  </div>
-</div>
-
-<div class="tile card slider-card" style="background: #2A2925; border: 1px solid #3A3832; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-  <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #1C1B18">
-    <img src="images/robotics-demo-day.jpg" alt="Meet a working robot and teardown demo" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
-  </div>
-  <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px">
-    <span style="font-size: 12px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">ROBOTICS</span>
-    <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">Meet a working robot</span>
-    <span style="color: #CFCBC0; font-size: 14px">Upcoming Demo · Weekend Session</span>
-  </div>
-</div>
-
-<div class="tile card slider-card" style="background: #2A2925; border: 1px solid #3A3832; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
-  <div style="aspect-ratio: 16 / 10; overflow: hidden; background: #1C1B18">
-    <img src="images/ai-app-demo-day.jpg" alt="Build a cool AI app with software engineer" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
-  </div>
-  <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px">
-    <span style="font-size: 12px; font-weight: 800; color: #F5B82E; letter-spacing: 0.06em">AI</span>
-    <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 21px">Build a cool AI app</span>
-    <span style="color: #CFCBC0; font-size: 14px">Upcoming Demo · Weekend Session</span>
-  </div>
-</div>
-
-</div>
-<button type="button" class="slider-arrow slider-arrow-right dark" onclick="slideCarousel('industry-slider', 1)" aria-label="Next demo">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-</button>
-</div>
-
-<div id="partner" style="border-top: 1px solid #3A3832; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span style="font-size: 13px; color: #8E8A7F; font-weight: 700">PARTNERS</span><span style="color: #7A766D; font-size: 14px; font-style: italic">Partner announcements coming soon</span></div>
-<a href="#enquiry" style="color: #F5B82E; font-weight: 700; padding: 6px 0; font-size: 14px">Build drones or robots? Demo at Good Soil Makers &rarr;</a>
-</div>
-</div>
-</section>
-
-<!-- SHOP SHOWCASE -->
-<section id="kits" class="mobile-tight-section" style="background: #F2F5EF">
-<div style="max-width: 1280px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 22px">
-  <div style="background: #FFFFFF; border: 1px solid #ECEAE3; border-radius: 28px; padding: clamp(18px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.03)">
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-        <div class="desktop-only-block" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #FFF4D6; color: #8A4B2A; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px">
-          Good Soil Makers Kits &middot; Curated All-Brand Directory
-        </div>
-        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(24px, 3.5vw, 40px); letter-spacing: -0.03em; line-height: 1.08">
-          Vetted STEM &amp; Robotics Kits.
-        </h2>
-        <p style="margin: 0; font-size: clamp(13.5px, 1.8vw, 15.5px); color: #4A4740; line-height: 1.5; max-width: 58ch">
-          <strong>389 STEM, robotics &amp; drone kits</strong> across 14 Indian brands.<span class="desktop-only-inline"> For now, clicking any kit explicitly redirects you to the main vendor website while we set up Good Soil Makers direct checkout.</span>
-        </p>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <a href="shop.html" style="background: #1F6B44; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 999px; font-size: 13.5px; box-shadow: 0 4px 14px rgba(31,107,68,0.25); white-space: nowrap">Browse All 389 Kits &rarr;</a>
-        <a class="desktop-only-block" href="classes.html#book" style="background: #FFFFFF; color: #1C1B18; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 999px; font-size: 13.5px; border: 1.5px solid #1C1B18; white-space: nowrap">Book a class &rarr;</a>
-      </div>
-    </div>
-
-    <!-- EXPLICIT REDIRECT STRIP -->
-    <div style="background: #FFFBEB; border: 1px solid #F5D061; border-radius: 14px; padding: 9px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: #55524A">
-      <span style="background: #F5B82E; color: #1C1B18; font-weight: 800; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase">↗ Partner Redirect</span>
-      <span>Buys open the <strong>official brand website</strong>.<span class="desktop-only-inline"> Direct Good Soil Makers warehouse shipping is coming soon.</span></span>
-    </div>
-
-    <!-- FEATURED KIT PREVIEW GRID (4 KITS, 2-col on mobile) -->
-    <div id="home-kits-preview">
-      <!-- Populated cleanly from kits_data.js -->
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- WORKSHOP ENQUIRY FORM -->
-<section id="enquiry" class="mobile-compact" style="background: #FFFFFF">
-<div style="max-width: 1280px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B44">Enquire Now</div>
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.05">Questions? Let's connect.</h2>
-<p style="margin: 0; font-size: 16px; color: #4A4740; line-height: 1.6">Drop your details below or chat directly on WhatsApp. We reply within 24 hours.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
-<a href="https://wa.me/918050312758?text=Hi%20Good%20Soil%20Makers%2C%20I%27d%20like%20to%20know%20more%20about%20your%20workshops" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 999px; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.584-1.212A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.684-6.05-1.854l-.422-.3-2.956.782.814-2.888-.328-.468A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>WhatsApp us</a>
-<a href="mailto:info@goodsoilmakers.com" style="display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #1C1B18; color: #1C1B18; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 999px; font-size: 14px">✉ info@goodsoilmakers.com</a>
-</div>
-</div>
-<div style="flex: 1 1 420px; background: #F8FAF7; border: 1.5px solid #E1E8DE; border-radius: 26px; padding: clamp(24px, 3.5vw, 38px)">
-<form id="workshop-enquiry-form" onsubmit="handleWorkshopEnquiry(event)" style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 5px">
-<label style="font-weight: 700; font-size: 13px; color: #1C1B18">Parent / Contact Name *</label>
-<input type="text" name="name" required placeholder="Full name" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 14px; font: 15px 'DM Sans', sans-serif; background: #FFFFFF">
-</div>
-<div style="display: flex; flex-direction: column; gap: 5px">
-<label style="font-weight: 700; font-size: 13px; color: #1C1B18">WhatsApp / Phone *</label>
-<input type="tel" name="phone" required placeholder="+91 98765 43210" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 14px; font: 15px 'DM Sans', sans-serif; background: #FFFFFF">
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 5px">
-<label style="font-weight: 700; font-size: 13px; color: #1C1B18">Email</label>
-<input type="email" name="email" placeholder="you@example.com" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 14px; font: 15px 'DM Sans', sans-serif; background: #FFFFFF">
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 5px">
-<label style="font-weight: 700; font-size: 13px; color: #1C1B18">Student Age Group</label>
-<select name="age" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 12px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; color: #1C1B18; cursor: pointer">
-<option value="">Select age group</option>
-<option value="junior">Junior (7 – 10 yrs)</option>
-<option value="senior">Senior (10 – 14+ yrs)</option>
-<option value="both">Both / Not sure</option>
-</select>
-</div>
-<div style="display: flex; flex-direction: column; gap: 5px">
-<label style="font-weight: 700; font-size: 13px; color: #1C1B18">I am a…</label>
-<select name="role" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 12px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; color: #1C1B18; cursor: pointer">
-<option value="">Select</option>
-<option value="parent">Parent</option>
-<option value="school">School / Institution</option>
-<option value="educator">Educator / Tutor</option>
-<option value="other">Other</option>
-</select>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 5px">
-<label style="font-weight: 700; font-size: 13px; color: #1C1B18">What are you interested in?</label>
-<select name="interest" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 0 12px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; color: #1C1B18; cursor: pointer">
-<option value="">Select</option>
-<option value="weekend-classes">Weekend Batch Classes</option>
-<option value="holiday-camp">Holiday Camps</option>
-<option value="school-workshop">School Workshop / Assembly</option>
-<option value="curriculum">Curriculum / Teaching Material</option>
-<option value="industry-day">Industry Day / Demo Visit</option>
-<option value="other">Something else</option>
-</select>
-</div>
-<div style="display: flex; flex-direction: column; gap: 5px">
-<label style="font-weight: 700; font-size: 13px; color: #1C1B18">Message (optional)</label>
-<textarea name="message" rows="2" placeholder="Anything specific you'd like to know…" style="border-radius: 12px; border: 1.5px solid #DAD7CE; padding: 12px 14px; font: 14px 'DM Sans', sans-serif; background: #FFFFFF; resize: vertical"></textarea>
-</div>
-<button type="submit" style="min-height: 48px; border-radius: 999px; border: 0; background: #1F6B44; color: #FFFFFF; font: 800 15px 'DM Sans', sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(31,107,68,0.25); transition: transform 0.15s ease" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Submit Enquiry &rarr;</button>
-<p style="margin: 0; font-size: 13px; color: #8E8A7F; text-align: center">We'll respond via WhatsApp or email within 24 hours.</p>
-</form>
-<div id="enquiry-success" style="display: none; background: #1F6B44; color: #FFFFFF; padding: 24px 22px; border-radius: 20px; text-align: center;">
-  <div style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">🎉 Enquiry Logged!</div>
-  <p style="margin: 0 0 16px; font-size: 14px; color: #DCEBE2; line-height: 1.5;">We saved your details and prepared your WhatsApp message.</p>
-  <a id="enquiry-wa-link" href="#" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 14px; padding: 12px 24px; border-radius: 999px; box-shadow: 0 4px 14px rgba(37,211,102,0.4);">
-    <span>💬 Open in WhatsApp &rarr;</span>
-  </a>
-</div>
-</div>
-</div>
-</section>
-
-<!-- CURRICULUM CTA -->
-<section style="max-width: 1280px; margin: 0 auto; padding: 72px 24px">
-<div style="background: #1F6B44; color: #FFFFFF; border-radius: 32px; padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 12px">
-<h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -0.03em; line-height: 1.05">Educators &amp; Parents: Download our curriculum.</h2>
-<p style="margin: 0; font-size: 16px; color: #DCEBE2; line-height: 1.55">Visual slide decks, kit manifests, and lesson plans for ages 7 to 14+.</p>
-</div>
-<a href="curriculum.html" style="background: #F5B82E; color: #1C1B18; text-decoration: none; font-weight: 800; padding: 15px 28px; border-radius: 999px; font-size: 15px; white-space: nowrap">Download modules</a>
-</div>
-</section>
-
-<!-- FOOTER -->
-<footer style="background: #1C1B18; color: #E8E5DC">
-<div style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 36px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between">
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px; color: #FFFFFF; letter-spacing: -0.03em">Good Soil Makers</span>
-<p style="margin: 0; color: #B8B4A9; font-size: 15px; line-height: 1.6; max-width: 36ch">Hands-on STEM, arts &amp; skills education. Planted by the team behind 10+ years of aeromodelling workshops.</p>
-<form style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
-<label for="nl" style="width: 100%; font-size: 13px; font-weight: 700; color: #FFFFFF">Get new camp dates first</label>
-<input id="nl" type="email" placeholder="Parent's email" style="flex: 1 1 180px; min-height: 46px; border-radius: 999px; border: 1px solid #55524A; background: #2A2925; color: #FFFFFF; padding: 0 16px; font: 14px 'DM Sans', sans-serif">
-<button type="submit" style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0; background: #F5B82E; color: #1C1B18; font: 700 14px 'DM Sans', sans-serif; cursor: pointer">Subscribe</button>
-</form>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px; font-size: 14px">
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700; color: #FFFFFF">Learn</span><a href="classes.html" style="color: #B8B4A9; text-decoration: none">Weekend classes</a><a href="classes.html" style="color: #B8B4A9; text-decoration: none">Holiday camps</a><a href="curriculum.html" style="color: #B8B4A9; text-decoration: none">Curriculum</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700; color: #FFFFFF">Shop</span><a href="shop.html" style="color: #B8B4A9; text-decoration: none">All kits</a><a href="shop.html" style="color: #B8B4A9; text-decoration: none">Class kits</a><a href="shop.html" style="color: #B8B4A9; text-decoration: none">Gift a kit</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700; color: #FFFFFF">Say hello</span><span style="color: #B8B4A9">+91 80503 12758</span><span style="color: #B8B4A9">info@goodsoilmakers.com</span><span style="color: #B8B4A9">New Delhi, India</span></div>
-</div>
-</div>
-<div style="border-top: 1px solid #3A3832; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8E8A7F"><span>&copy; 2026 Good Soil Makers. All rights reserved.</span><span>Instagram &bull; YouTube &bull; WhatsApp</span></div>
-</div>
-</footer>
-</main>
-
-
-</div>
-
-<script src="kits_data.js?v=1"></script>
-<script src="goodsoil.js?v=9"></script>
-<script>
-(function () {
-  function esc(str) {
-    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-  function shortVendor(v) {
-    if (v === 'Pludo (Robocraze)') return 'Robocraze';
-    if (v === 'Butterfly Edufields') return 'Butterfly Edu';
-    if (v === 'Mechatron Robotics') return 'Mechatron';
-    return v || 'Vendor';
-  }
-  window.renderHomepageKitPreview = function () {
-    const grid = document.getElementById('home-kits-preview');
-    const kits = window.GOOD_SOIL_KITS || [];
-    if (!grid || !kits.length) return;
-    const picks = kits.slice(0, 4);
-    grid.innerHTML = picks.map(kit => `
+  <script src="kits_data.js?v=1"></script>
+  <script src="goodsoil.js?v=10"></script>
+  <script>
+    (function () {
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function shortVendor(v) {
+        if (v === 'Pludo (Robocraze)') return 'Robocraze';
+        if (v === 'Butterfly Edufields') return 'Butterfly Edu';
+        if (v === 'Mechatron Robotics') return 'Mechatron';
+        return v || 'Vendor';
+      }
+      window.renderHomepageKitPreview = function () {
+        const grid = document.getElementById('home-kits-preview');
+        const kits = window.GOOD_SOIL_KITS || [];
+        if (!grid || !kits.length) return;
+        const picks = kits.slice(0, 4);
+        grid.innerHTML = picks.map(kit => `
       <div class="gs-kit-card" style="background: #F8FAF7; border: 1px solid #E4E8DF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
         <div class="gs-kit-thumb" style="aspect-ratio: 4 / 3; border-radius: 14px; background: #FFFFFF; border: 1px solid #ECEAE3; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 8px; position: relative;">
           <img src="${esc(kit.img)}" alt="${esc(kit.title)}" loading="lazy" onerror="this.onerror=null;this.src='images/stem-kits.jpg';" style="width: 100%; height: 100%; object-fit: contain;">
@@ -1076,9 +1743,10 @@
         <div class="gs-kit-redirect-meta" style="font-size: 10.5px; color: #6B675E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">&rarr; ${esc(kit.domain)}</div>
       </div>
     `).join('');
-  };
-  document.addEventListener('DOMContentLoaded', window.renderHomepageKitPreview);
-})();
-</script>
+      };
+      document.addEventListener('DOMContentLoaded', window.renderHomepageKitPreview);
+    })();
+  </script>
 </body>
+
 </html>

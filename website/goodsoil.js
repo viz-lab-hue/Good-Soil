@@ -1409,6 +1409,10 @@
             z-index: 1000 !important;
             width: 100% !important;
             max-width: 100vw !important;
+            background: rgba(255, 255, 255, 0.96) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            box-shadow: 0 4px 16px rgba(28, 27, 24, 0.06) !important;
           }
           header nav {
             padding: 10px 12px !important;
@@ -1630,9 +1634,9 @@
           input, select, textarea {
             font-size: 16px !important;
           }
-          /* Safe body padding for sticky bottom navigation bar */
+          /* Remove unused bottom safe padding now that mobile bar sits under header */
           body {
-            padding-bottom: calc(68px + env(safe-area-inset-bottom, 10px)) !important;
+            padding-bottom: 0 !important;
           }
 
           /* Native Bottom-Sheet styling for Cart Drawer */
@@ -1716,26 +1720,19 @@
             background: #F5B82E !important;
           }
 
-          /* Mobile Bottom App Navigation Bar */
+          /* Mobile Top Sub-Header Navigation Bar (directly below header bar) */
           #goodsoil-bottom-bar {
             display: block !important;
-            position: fixed !important;
-            bottom: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            z-index: 9990 !important;
-            background: rgba(255, 255, 255, 0.96) !important;
-            backdrop-filter: blur(14px) !important;
-            -webkit-backdrop-filter: blur(14px) !important;
-            border-top: 1px solid #E5E2D9 !important;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.07) !important;
-            padding-bottom: env(safe-area-inset-bottom, 6px) !important;
+            position: relative !important;
+            width: 100% !important;
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-top: 1px solid #ECEAE3 !important;
           }
           #goodsoil-bottom-bar-inner {
             display: flex !important;
             align-items: center !important;
             justify-content: space-around !important;
-            height: 58px !important;
+            height: 52px !important;
             max-width: 520px !important;
             margin: 0 auto !important;
             padding: 0 4px !important;
@@ -1745,20 +1742,22 @@
             flex-direction: column !important;
             align-items: center !important;
             justify-content: center !important;
-            gap: 3px !important;
+            gap: 2px !important;
             text-decoration: none !important;
             color: #6E6A60 !important;
-            font-size: 11px !important;
+            font-size: 10.5px !important;
             font-weight: 700 !important;
             font-family: 'DM Sans', sans-serif !important;
-            padding: 6px 8px !important;
-            border-radius: 12px !important;
+            padding: 4px 6px !important;
+            border-radius: 10px !important;
             transition: color 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
             position: relative !important;
             flex: 1 !important;
             max-width: 76px !important;
           }
           .bottom-tab svg {
+            width: 19px !important;
+            height: 19px !important;
             transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease, fill 0.2s ease !important;
           }
           .bottom-tab.active {
@@ -2018,7 +2017,7 @@
 
 
   // ─────────────────────────────────────────────────────────────
-  // 5c. STICKY MOBILE BOTTOM NAVIGATION BAR
+  // 5c. STICKY MOBILE SUB-HEADER NAVIGATION BAR
   // ─────────────────────────────────────────────────────────────
   function injectMobileBottomBar() {
     if (document.getElementById('goodsoil-bottom-bar')) return;
@@ -2031,7 +2030,7 @@
 
     const bar = document.createElement('nav');
     bar.id = 'goodsoil-bottom-bar';
-    bar.setAttribute('aria-label', 'Mobile bottom navigation');
+    bar.setAttribute('aria-label', 'Mobile quick navigation');
     bar.innerHTML = `
       <div id="goodsoil-bottom-bar-inner">
         <a href="index.html" class="bottom-tab ${isHome ? 'active' : ''}">
@@ -2079,7 +2078,12 @@
         </a>
       </div>
     `;
-    document.body.appendChild(bar);
+    const headerEl = document.querySelector('header');
+    if (headerEl) {
+      headerEl.appendChild(bar);
+    } else {
+      document.body.prepend(bar);
+    }
   }
 
   // ─────────────────────────────────────────────────────────────
