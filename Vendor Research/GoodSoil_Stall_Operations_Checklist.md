@@ -25,7 +25,7 @@
 | **4** | **Academy Demo** | Autonomous Rover & Radar Arena | RoboRover 4WD (`WEB-RBC-4WD-01`) + Ultrasonic Radar (`WEB-KGU-RAD-01`) | Robocraze / KitsGuru | 1 Live Unit |
 
 ### C. Collateral & Lead Capture Essentials
-- [ ] **2× Acrylic Standees:** 1 with QR Code to WhatsApp (`wa.me/918050312758`), 1 with "Founding Cohort · Max 8 Kids/Batch"
+- [ ] **2× Acrylic Standees:** 1 with QR Code to WhatsApp (`wa.me/919187032123`), 1 with "Founding Cohort · Max 8 Kids/Batch"
 - [ ] **100× Physical STEM Passports / Syllabi:** High-grade cardstock 1-pagers
 - [ ] **Glow/Branded Stickers:** "I Built & Flew a Good Soil Plane Today" (Instant visual pride for kids)
 - [ ] **Target Ring / Hula-Hoop on Stand:** Placed 3 meters in front of stall for glider landing trials
