@@ -1890,6 +1890,257 @@
           background: #F2F5EF;
           color: #1F6B44;
         }
+
+        /* ─── GOOD SOIL BLUEPRINT STUDIO (ONE BOARD · MANY BUILDS) ─── */
+        .gsm-bp-section {
+          scroll-margin-top: 84px;
+          background-color: #FBF9F5;
+          background-image:
+            linear-gradient(to right, rgba(28, 27, 24, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(28, 27, 24, 0.045) 1px, transparent 1px);
+          background-size: 26px 26px;
+          border-top: 1px solid #E5E0D5;
+          border-bottom: 1px solid #E5E0D5;
+        }
+        .gsm-bp-section .slider-container {
+          position: relative;
+          width: 100%;
+        }
+        .gsm-bp-section .slider-track {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 20px;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .gsm-bp-section .slider-track::-webkit-scrollbar {
+          display: none;
+        }
+        .gsm-bp-section .slider-arrow {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 8;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.96);
+          border: 1.5px solid #1C1B18;
+          color: #1C1B18;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 2px 3px 0 #1C1B18;
+          transition: all 0.2s ease;
+          padding: 0;
+        }
+        .gsm-bp-section .slider-arrow svg {
+          width: 20px;
+          height: 20px;
+          pointer-events: none;
+        }
+        .gsm-bp-section .slider-arrow:hover {
+          background: #F5B82E;
+          transform: translateY(-50%) scale(1.06);
+        }
+        .gsm-bp-section .slider-arrow-left { left: -14px; }
+        .gsm-bp-section .slider-arrow-right { right: -14px; }
+        .gsm-bp-jump-strip {
+          display: flex;
+          flex-wrap: nowrap;
+          gap: 8px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          padding: 4px 2px 6px;
+        }
+        .gsm-bp-jump-strip::-webkit-scrollbar { display: none; }
+        .gsm-bp-jump-pill {
+          flex: 0 0 auto;
+          min-height: 36px;
+          padding: 0 14px;
+          border-radius: 999px;
+          border: 1.5px solid #1C1B18;
+          background: #FFFFFF;
+          color: #1C1B18;
+          font: 700 12.5px 'DM Sans', sans-serif;
+          cursor: pointer;
+          white-space: nowrap;
+          box-shadow: 2px 2px 0 #1C1B18;
+          transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
+        }
+        .gsm-bp-jump-pill:hover {
+          background: #FFF4D6;
+          transform: translate(-1px, -1px);
+        }
+        .gsm-bp-jump-pill.active {
+          background: #1C1B18;
+          color: #F5B82E;
+        }
+        .gsm-bp-card {
+          flex: 0 0 392px;
+          scroll-snap-align: start;
+          min-width: 0;
+          background-color: #FAF7F0;
+          background-image:
+            linear-gradient(to right, rgba(28, 27, 24, 0.035) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(28, 27, 24, 0.035) 1px, transparent 1px);
+          background-size: 20px 20px;
+          border: 2px solid #1C1B18;
+          border-radius: 24px;
+          padding: 20px 18px 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          box-shadow: 0 10px 24px rgba(28, 27, 24, 0.07);
+        }
+        .gsm-bp-pill {
+          display: inline-flex;
+          align-items: center;
+          background: #F5B82E;
+          color: #1C1B18;
+          border: 1.5px solid #1C1B18;
+          box-shadow: 2px 2px 0 #1C1B18;
+          padding: 3px 10px;
+          font: 800 11px 'DM Sans', sans-serif;
+          letter-spacing: 0.05em;
+          text-transform: uppercase;
+        }
+        .gsm-bp-num {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: #1F6B44;
+          color: #FFFFFF;
+          border: 2px solid #1C1B18;
+          box-shadow: 2px 2px 0 #1C1B18;
+          font: 800 15px 'Bricolage Grotesque', sans-serif;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .gsm-bp-mat {
+          position: relative;
+          background: #C85A32;
+          background-image:
+            linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+          background-size: 16px 16px;
+          border-radius: 14px;
+          padding: 7px;
+          transform: rotate(-0.8deg);
+          margin: 4px 2px;
+        }
+        .gsm-bp-tape-l, .gsm-bp-tape-r {
+          position: absolute;
+          top: -6px;
+          width: 44px;
+          height: 13px;
+          background: rgba(245, 184, 46, 0.9);
+          border: 1px solid rgba(28, 27, 24, 0.25);
+          z-index: 3;
+          pointer-events: none;
+        }
+        .gsm-bp-tape-l { left: 16px; transform: rotate(-6deg); }
+        .gsm-bp-tape-r { right: 16px; transform: rotate(5deg); }
+        .gsm-bp-board {
+          background: #181714;
+          border-radius: 10px;
+          padding: 8px;
+          transform: rotate(0.8deg);
+          border: 1.5px solid #2C2A24;
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+        }
+        .gsm-bp-board svg {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        .gsm-bp-steps {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .gsm-bp-step {
+          display: flex;
+          align-items: flex-start;
+          gap: 6px;
+          font-size: 11.5px;
+          font-weight: 700;
+          line-height: 1.3;
+          color: #1C1B18;
+        }
+        .gsm-bp-step-dot {
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          background: #1F6B44;
+          color: #FFFFFF;
+          font-size: 10.5px;
+          font-weight: 800;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 1px;
+        }
+        .gsm-bp-tag {
+          font-size: 11px;
+          font-weight: 700;
+          background: #1F6B44;
+          color: #FFFFFF;
+          padding: 4px 9px;
+          border-radius: 6px;
+          white-space: nowrap;
+        }
+        .gsm-bp-chip-link {
+          background: #FFFFFF;
+          color: #1C1B18;
+          border: 1.5px solid #1C1B18;
+          box-shadow: 2px 2px 0 #1C1B18;
+          padding: 5px 8px;
+          font: 800 10.5px 'DM Sans', sans-serif;
+          text-transform: uppercase;
+          cursor: pointer;
+          text-align: center;
+          transition: transform 0.12s ease, background 0.15s ease;
+        }
+        .gsm-bp-chip-link:hover {
+          background: #F5B82E;
+          transform: translate(-1px, -1px);
+        }
+        .gsm-bp-chip-link.accent {
+          background: #F5B82E;
+        }
+        .gsm-bp-organ-btn {
+          border: 1px solid #DAD7CE;
+          background: #FFFFFF;
+          color: #1C1B18;
+          border-radius: 999px;
+          padding: 4px 10px;
+          font: 700 11px 'DM Sans', sans-serif;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+        .gsm-bp-organ-btn.active {
+          background: #1F6B44;
+          color: #FFFFFF;
+          border-color: #1F6B44;
+        }
+        @media (max-width: 768px) {
+          .gsm-bp-card {
+            flex: 0 0 calc(100vw - 44px) !important;
+            max-width: calc(100vw - 44px) !important;
+            padding: 16px 14px !important;
+          }
+          .gsm-bp-steps {
+            grid-template-columns: 1fr !important;
+            gap: 5px !important;
+          }
+        }
       `;
       document.head.appendChild(style);
     }
@@ -2099,7 +2350,7 @@
   // 5d. CAROUSEL DOTS CONTROLLER (Swipe indicators on mobile)
   // ─────────────────────────────────────────────────────────────
   function initCarouselDots() {
-    const tracks = ['reels-slider', 'tracks-slider', 'moments-slider', 'industry-slider', 'batches-slider', 'modules-grid'];
+    const tracks = ['reels-slider', 'tracks-slider', 'moments-slider', 'industry-slider', 'batches-slider', 'modules-grid', 'blueprint-slider'];
     tracks.forEach(trackId => {
       const track = document.getElementById(trackId);
       if (!track) return;
@@ -2194,6 +2445,7 @@
     injectAuthModalHTML();
     injectMobileNav();
     injectMobileBottomBar();
+    if (typeof window.initMakerBlueprints === 'function') window.initMakerBlueprints();
     initCarouselDots();
     initGalleryFilters();
     ensureNavAuthBtn();
@@ -2553,6 +2805,7 @@
     }
 
     // Common initializations across all pages
+    if (typeof window.initMakerBlueprints === 'function') window.initMakerBlueprints();
     if (typeof initCarouselDots === 'function') initCarouselDots();
     if (typeof initGalleryFilters === 'function') initGalleryFilters();
     if (typeof updateNavCartBadges === 'function') updateNavCartBadges();
@@ -2783,6 +3036,579 @@
     wireUniversalTriggers();
     updateActiveNavState();
   });
+
+  // ─────────────────────────────────────────────────────────────
+  // 7. INTERACTIVE ARDUINO BOARD ANATOMY & PROJECT BLUEPRINTS
+  // ─────────────────────────────────────────────────────────────
+  const ANATOMY_ORGANS = {
+    power: {
+      label: '1 · Power & Protection',
+      text: '7–12V battery feeds high current straight to the motors while the 5V regulator & diode protect the Arduino brain.'
+    },
+    brain: {
+      label: '2 · Arduino Brain (ATmega328P)',
+      text: '16 MHz microcontroller reads sensor inputs thousands of times per second and runs student Block or C++ logic.'
+    },
+    driver: {
+      label: '3 · Dual Motor Driver',
+      text: 'L298N / TB6612 H-Bridge translates tiny 5V logic signals into forward, reverse, and PWM speed control for DC gearmotors.'
+    },
+    sensors: {
+      label: '4 · Sensor Header (A0–A5 · D2–D13)',
+      text: 'Plug-and-play pins accept ultrasonic sonar, IR arrays, flame sensors, LDR light cells, soil probes, or servos.'
+    }
+  };
+
+  let bpPatCounter = 0;
+  function bpSvgWrap(inner, showLegend = true) {
+    const patId = `gsmBpGrid_${++bpPatCounter}`;
+    return `<svg viewBox="0 0 340 206" xmlns="http://www.w3.org/2000/svg" style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">
+      <defs>
+        <pattern id="${patId}" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="340" height="206" rx="8" fill="#181714"/>
+      <rect x="0" y="0" width="340" height="206" rx="8" fill="url(#${patId})"/>
+      ${inner}
+      ${showLegend ? `
+        <line x1="20" y1="191" x2="34" y2="191" stroke="#F06A3E" stroke-width="2.2"/>
+        <text x="40" y="194" fill="#B8B4A9" font-size="8.5" font-weight="700">POWER</text>
+        <line x1="100" y1="191" x2="114" y2="191" stroke="#B4F042" stroke-width="2.2"/>
+        <text x="120" y="194" fill="#B8B4A9" font-size="8.5" font-weight="700">SIGNAL</text>
+        <line x1="184" y1="191" x2="198" y2="191" stroke="#FAF7F0" stroke-width="2.2"/>
+        <text x="204" y="194" fill="#B8B4A9" font-size="8.5" font-weight="700">MOTOR / ACTUATOR</text>
+      ` : ''}
+    </svg>`;
+  }
+
+  function bpNode(x, y, w, h, title, sub, stroke = '#7A766D', fill = '#22201C', titleCol = '#FAF7F0', subCol = '#A6A195') {
+    const cx = x + w / 2;
+    const cy1 = sub ? y + h * 0.44 : y + h * 0.56;
+    const cy2 = y + h * 0.76;
+    return `<g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.35"/>
+      <text x="${cx}" y="${cy1}" text-anchor="middle" fill="${titleCol}" font-size="9.5" font-weight="800">${title}</text>
+      ${sub ? `<text x="${cx}" y="${cy2}" text-anchor="middle" fill="${subCol}" font-size="7.5" font-weight="600">${sub}</text>` : ''}
+    </g>`;
+  }
+
+  function bpStandardProjectSvg(spec) {
+    const hub = `
+      <rect x="116" y="79" width="108" height="62" rx="7" fill="#1F1E1A" stroke="#FAF7F0" stroke-width="1.4"/>
+      <rect x="124" y="86" width="92" height="21" rx="4" fill="#252420" stroke="#7A766D" stroke-width="1"/>
+      <text x="170" y="100" text-anchor="middle" fill="#FAF7F0" font-size="9.5" font-weight="800">${spec.brainLabel || 'ARDUINO BRAIN'}</text>
+      <rect x="124" y="111" width="92" height="19" rx="4" fill="#332119" stroke="#F06A3E" stroke-width="1.1"/>
+      <text x="170" y="124" text-anchor="middle" fill="#F99B78" font-size="8.5" font-weight="800">${spec.driverLabel || 'MOTOR DRIVER'}</text>
+      <text x="170" y="138" text-anchor="middle" fill="#8E8A7F" font-size="7">GOOD SOIL CORE</text>
+      <path d="M 80 42 L 106 42 L 106 94 L 116 94" fill="none" stroke="#F06A3E" stroke-width="1.8"/>
+      ${bpNode(16, 26, 64, 30, spec.pwrTitle || '7-12 V', spec.pwrSub || 'BATTERY', '#F06A3E', '#2D1D16', '#F99B78')}
+      <line x1="116" y1="112" x2="72" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
+      <line x1="224" y1="112" x2="268" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
+      ${bpNode(12, 95, 60, 34, spec.leftTitle || 'MOTOR L', spec.leftSub || 'CHASSIS', '#8E8A7F')}
+      ${bpNode(268, 95, 60, 34, spec.rightTitle || 'MOTOR R', spec.rightSub || 'CHASSIS', '#8E8A7F')}
+    `;
+    return bpSvgWrap(hub + spec.extraSvg);
+  }
+
+  const BLUEPRINT_PROJECTS = [
+    {
+      id: 'line-follower',
+      badge: '01',
+      eyebrow: 'PROJECT 01',
+      level: 'BEGINNER → PRO',
+      title: 'LINE FOLLOWER ROBOT',
+      desc: 'Reads high-contrast paths using infrared emitters and steers smoothly.',
+      steps: ['Mount IR bar up front', 'Calibrate black vs white', 'Tune steering loop'],
+      tags: ['Analog sensing', 'PID control', 'PWM drive'],
+      svg: bpStandardProjectSvg({
+        extraSvg: `
+          ${bpNode(110, 16, 120, 34, '8-CH IR SENSOR ARRAY', 'O  O  O  O  O  O  O  O', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
+          <path d="M130 50 L142 79 M146 50 L153 79 M162 50 L164 79 M178 50 L176 79 M194 50 L187 79 M210 50 L198 79" stroke="#B4F042" stroke-width="1.4"/>
+          <path d="M138 141 L138 154 M202 141 L202 154" stroke="#B4F042" stroke-width="1.4"/>
+          <circle cx="138" cy="164" r="10" fill="#22201C" stroke="#7A766D" stroke-width="1.1"/>
+          <text x="138" y="167" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">L</text>
+          <circle cx="202" cy="164" r="10" fill="#22201C" stroke="#7A766D" stroke-width="1.1"/>
+          <text x="202" y="167" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">R</text>
+          <text x="170" y="167" text-anchor="middle" fill="#A6A195" font-size="7">CALIBRATE</text>
+          <path d="M 266 164 Q 284 146 300 160 T 326 154" fill="none" stroke="#FAF7F0" stroke-width="3" stroke-linecap="round"/>
+          <text x="296" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">THE TRACK</text>
+        `
+      })
+    },
+    {
+      id: 'obstacle-bot',
+      badge: '02',
+      eyebrow: 'PROJECT 02',
+      level: 'BEGINNER FRIENDLY',
+      title: 'OBSTACLE AVOIDER ROVER',
+      desc: 'Fires ultrasonic sound pings to map nearby walls and steer around them.',
+      steps: ['Mount sonar at front', 'Time ultrasonic echo', 'Turn clear at 15 cm'],
+      tags: ['Distance sensing', 'Pulse timing', 'Reactive logic'],
+      reel: ['videos/reel-2.mp4', 'Learn Robotics & Arduino', 'Arduino Uno circuits, breadboard LEDs & ultrasonic rover builds', 'images/reel-2-thumb.jpg'],
+      svg: bpStandardProjectSvg({
+        extraSvg: `
+          <path d="M 152 16 Q 170 6 188 16" fill="none" stroke="#B4F042" stroke-width="1.5"/>
+          <path d="M 158 21 Q 170 14 182 21" fill="none" stroke="#B4F042" stroke-width="1.5"/>
+          <rect x="132" y="25" width="76" height="28" rx="5" fill="#22201C" stroke="#B4F042" stroke-width="1.35"/>
+          <circle cx="150" cy="39" r="8" fill="#181714" stroke="#B4F042" stroke-width="1.2"/>
+          <circle cx="190" cy="39" r="8" fill="#181714" stroke="#B4F042" stroke-width="1.2"/>
+          <text x="216" y="42" text-anchor="start" fill="#A6A195" font-size="8" font-weight="700">HC-SR04</text>
+          <line x1="146" y1="53" x2="152" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
+          <line x1="162" y1="53" x2="164" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="184" y1="53" x2="178" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="194" y1="53" x2="188" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="170" y1="141" x2="170" y2="155" stroke="#B4F042" stroke-width="1.5"/>
+          <circle cx="170" cy="160" r="6" fill="#F06A3E"/>
+          <text x="170" y="176" text-anchor="middle" fill="#A6A195" font-size="7.5">ALERT LED</text>
+          <rect x="262" y="148" width="22" height="14" rx="3" fill="#22201C" stroke="#FAF7F0" stroke-width="1.1"/>
+          <path d="M 290 150 Q 296 155 290 160 M 295 147 Q 303 155 295 163" fill="none" stroke="#B4F042" stroke-width="1.3"/>
+          <rect x="310" y="142" width="5" height="24" rx="1" fill="#FAF7F0"/>
+          <text x="292" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">15 CM → TURN</text>
+        `
+      })
+    },
+    {
+      id: 'fire-bot',
+      badge: '03',
+      eyebrow: 'PROJECT 03',
+      level: 'SENSORS + SAFETY',
+      title: 'FIRE EXTINGUISHING BOT',
+      desc: 'Spots open flame infrared rays, aims a servo nozzle, and sprays mist.',
+      steps: ['Wire IR flame sensor', 'Mount pump + servo arm', 'Code aim & spray loop'],
+      tags: ['IR flame spectrum', 'Relay switching', 'Autonomous aim'],
+      reel: ['videos/reel-6.mp4', 'Fire Extinguishing Robot', 'Autonomous Arduino flame-sensing rover with water pump extinguisher', 'images/reel-6-thumb.jpg'],
+      svg: bpStandardProjectSvg({
+        extraSvg: `
+          ${bpNode(115, 22, 110, 30, 'IR FLAME SENSOR', '760–1100 nm DETECTOR', '#F5B82E', '#242016', '#FDE68A', '#F5B82E')}
+          <line x1="142" y1="52" x2="148" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
+          <line x1="170" y1="52" x2="170" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="196" y1="52" x2="192" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="170" y1="141" x2="170" y2="152" stroke="#FAF7F0" stroke-width="1.6"/>
+          ${bpNode(118, 152, 104, 24, '5V PUMP + SERVO', 'RELAY WATER NOZZLE', '#60A5FA', '#182230', '#BFDBFE', '#93C5FD')}
+          <path d="M 278 164 C 276 154 282 146 286 142 C 288 150 293 156 290 164 Z" fill="#F06A3E"/>
+          <path d="M 300 156 Q 312 148 324 152 M 300 159 Q 313 158 325 162" fill="none" stroke="#60A5FA" stroke-width="1.4" stroke-dasharray="2 2"/>
+          <text x="298" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">FLAME → SPRAY</text>
+        `
+      })
+    },
+    {
+      id: 'soil-monitor',
+      badge: '04',
+      eyebrow: 'PROJECT 04',
+      level: 'ECO & AGRI-STEM',
+      title: 'SMART SOIL & NIGHT AUTO',
+      desc: 'Reads pot moisture or ambient darkness to trigger water pumps or lamps.',
+      steps: ['Probe soil or LDR sensor', 'Set analog threshold', 'Trigger pump / lamp relay'],
+      tags: ['Voltage dividers', 'Threshold logic', 'Agri-tech automation'],
+      svg: bpSvgWrap(`
+        <rect x="116" y="79" width="108" height="62" rx="7" fill="#1F1E1A" stroke="#FAF7F0" stroke-width="1.4"/>
+        <text x="170" y="106" text-anchor="middle" fill="#FAF7F0" font-size="10" font-weight="800">ARDUINO BRAIN</text>
+        <text x="170" y="121" text-anchor="middle" fill="#F5B82E" font-size="8" font-weight="700">ANALOG A0 / A1</text>
+        <text x="170" y="134" text-anchor="middle" fill="#8E8A7F" font-size="7">IF DRY &lt; 30% → RELAY</text>
+        <path d="M 80 42 L 106 42 L 106 94 L 116 94" fill="none" stroke="#F06A3E" stroke-width="1.8"/>
+        ${bpNode(16, 26, 64, 30, '5-9 V', 'USB / CELL', '#F06A3E', '#2D1D16', '#F99B78')}
+        ${bpNode(115, 22, 110, 32, 'SOIL PROBE + LDR', 'MOISTURE & DUSK', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
+        <line x1="150" y1="54" x2="154" y2="79" stroke="#B4F042" stroke-width="1.6"/>
+        <line x1="190" y1="54" x2="186" y2="79" stroke="#B4F042" stroke-width="1.6"/>
+        <line x1="116" y1="112" x2="78" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
+        <line x1="224" y1="112" x2="262" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
+        ${bpNode(12, 94, 66, 36, 'WATER PUMP', 'DUSK RELAY', '#60A5FA', '#182230', '#BFDBFE')}
+        ${bpNode(262, 94, 66, 36, 'GLOW LAMP', 'ALERT BUZZER', '#F5B82E', '#252014', '#FDE68A')}
+        <rect x="272" y="148" width="44" height="16" rx="4" fill="#22201C" stroke="#7A766D"/>
+        <rect x="275" y="151" width="16" height="10" rx="2" fill="#B4F042"/>
+        <text x="294" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">DRY &lt; 30% → ON</text>
+      `)
+    },
+    {
+      id: 'rc-tank',
+      badge: '05',
+      eyebrow: 'PROJECT 05',
+      level: 'PURE FUN',
+      title: 'WIRELESS RC CHAIN TANK',
+      desc: 'Steer metal crawler tracks remotely via RF PCB or Bluetooth phone pad.',
+      steps: ['Wire RF / HC-05 link', 'Pair wireless controller', 'Map tank steer speed'],
+      tags: ['Serial packets', 'Wireless RF / BT', 'Track steering'],
+      reel: ['videos/reel-5.mp4', 'Mini RC Chain Tank', 'Metal-track micro tank driven by custom wireless PCB remote', 'images/reel-5-thumb.jpg'],
+      svg: bpStandardProjectSvg({
+        leftTitle: 'TRACK L',
+        leftSub: 'GEARBOX',
+        rightTitle: 'TRACK R',
+        rightSub: 'GEARBOX',
+        extraSvg: `
+          ${bpNode(128, 22, 84, 30, 'RF / HC-05 LINK', '2.4G / SERIAL RX', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
+          <path d="M 218 26 Q 228 37 218 48 M 225 22 Q 238 37 225 52" fill="none" stroke="#B4F042" stroke-width="1.4"/>
+          ${bpNode(260, 20, 44, 42, 'REMOTE', 'PCB PAD', '#7A766D')}
+          <line x1="146" y1="52" x2="152" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
+          <line x1="168" y1="52" x2="168" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="192" y1="52" x2="188" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="170" y1="141" x2="170" y2="154" stroke="#B4F042" stroke-width="1.5"/>
+          <circle cx="170" cy="160" r="6" fill="#F06A3E"/>
+          <text x="170" y="176" text-anchor="middle" fill="#A6A195" font-size="7.5">LINKED</text>
+          <path d="M 288 144 h 10 v 8 h 8 v 10 h -8 v 8 h -10 v -8 h -8 v -10 h 8 z" fill="none" stroke="#8E8A7F" stroke-width="1.4"/>
+          <text x="293" y="179" text-anchor="middle" fill="#8E8A7F" font-size="7">D-PAD CTRL</text>
+        `
+      })
+    },
+    {
+      id: 'soccer-bot',
+      badge: '06',
+      eyebrow: 'PROJECT 06',
+      level: 'CODING + COMPETITION',
+      title: 'BLOCK-CODED SOCCER BOT',
+      desc: 'Snap a micro-servo gripper onto your bot and write blocks to dribble & shoot.',
+      steps: ['Snap P0090 servo head', 'Code trigger blocks', 'Drive, grip & kick'],
+      tags: ['MicroBlocks / C++', 'Servo PWM', 'Competition bot'],
+      reel: ['videos/reel-4.mp4', 'Football Shooting MicroBot', 'Snap-on servo gripper kicker programmed with MicroBlocks', 'images/reel-4-thumb.jpg'],
+      svg: bpStandardProjectSvg({
+        brainLabel: 'MICROBLOCKS BRAIN',
+        extraSvg: `
+          ${bpNode(118, 22, 104, 30, 'MICRO SERVO P0090', 'GRIPPER + KICKER', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
+          <line x1="148" y1="52" x2="152" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
+          <line x1="172" y1="52" x2="172" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          <line x1="192" y1="52" x2="188" y2="79" stroke="#FAF7F0" stroke-width="1.5"/>
+          <circle cx="142" cy="160" r="8" fill="#22201C" stroke="#B4F042" stroke-width="1.1"/>
+          <text x="142" y="163" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">A</text>
+          <circle cx="198" cy="160" r="8" fill="#22201C" stroke="#B4F042" stroke-width="1.1"/>
+          <text x="198" y="163" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">B</text>
+          <line x1="142" y1="141" x2="142" y2="152" stroke="#B4F042" stroke-width="1.4"/>
+          <line x1="198" y1="141" x2="198" y2="152" stroke="#B4F042" stroke-width="1.4"/>
+          <text x="170" y="176" text-anchor="middle" fill="#A6A195" font-size="7">ONBOARD BTNS</text>
+          <circle cx="282" cy="156" r="8" fill="#FAF7F0"/>
+          <path d="M 294 156 L 314 150 M 310 147 L 315 150 L 311 154" stroke="#B4F042" stroke-width="1.6" fill="none"/>
+          <rect x="318" y="143" width="6" height="22" fill="none" stroke="#FAF7F0" stroke-width="1.4"/>
+          <text x="298" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">KICK → GOAL</text>
+        `
+      })
+    }
+  ];
+
+  function buildCoverCardHTML() {
+    const chips = [
+      { label: 'Line Follower', target: 2 },
+      { label: 'Obstacle Rover', target: 3, accent: true },
+      { label: 'Fire Extinguisher', target: 4, accent: true },
+      { label: 'Soil Monitor', target: 5 },
+      { label: 'RC Chain Tank', target: 6 },
+      { label: 'Soccer Servo Bot', target: 7, accent: true },
+      { label: 'Night Lamp Auto', target: 5 },
+      { label: '+ Start Building', target: 8 }
+    ];
+    return `
+      <div class="gsm-bp-card" data-bp-index="0">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span class="gsm-bp-pill">ROBOT CONTROLLER BRAIN</span>
+          <span class="gsm-bp-num">ALL</span>
+        </div>
+        <div>
+          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 27px; line-height: 1.02; letter-spacing: -0.02em; color: #1C1B18;">ONE BOARD.</h3>
+          <div style="display: inline-block; margin-top: 4px; background: #C85A32; color: #FFFFFF; border: 2px solid #1C1B18; box-shadow: 3px 3px 0 #1C1B18; padding: 2px 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.05;">20+ REAL BUILDS</div>
+        </div>
+        <div class="gsm-bp-mat" style="margin-top: 2px;">
+          <span class="gsm-bp-tape-l"></span>
+          <span class="gsm-bp-tape-r"></span>
+          <div class="gsm-bp-board" style="padding: 10px;">
+            <svg viewBox="0 0 340 164" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="gsmCoverGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.7"/>
+                </pattern>
+              </defs>
+              <rect width="340" height="164" rx="6" fill="#181714"/>
+              <rect width="340" height="164" rx="6" fill="url(#gsmCoverGrid)"/>
+              <!-- Magnifier Ring -->
+              <circle cx="170" cy="80" r="64" fill="rgba(255,255,255,0.03)" stroke="#D4CFC4" stroke-width="4.5"/>
+              <circle cx="170" cy="80" r="60" fill="none" stroke="#1C1B18" stroke-width="1.5"/>
+              <line x1="215" y1="125" x2="255" y2="162" stroke="#D4CFC4" stroke-width="9" stroke-linecap="round"/>
+              <!-- Carrier Board PCB -->
+              <rect x="122" y="38" width="96" height="84" rx="7" fill="#1F6B44" stroke="#F5B82E" stroke-width="1.4"/>
+              <!-- Screw Terminals -->
+              <rect x="115" y="46" width="12" height="18" rx="2" fill="#22C55E" stroke="#1C1B18"/>
+              <rect x="115" y="92" width="12" height="18" rx="2" fill="#22C55E" stroke="#1C1B18"/>
+              <rect x="213" y="92" width="12" height="18" rx="2" fill="#22C55E" stroke="#1C1B18"/>
+              <!-- Arduino Nano Module -->
+              <rect x="134" y="45" width="72" height="28" rx="4" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1"/>
+              <rect x="158" y="51" width="16" height="16" rx="2" fill="#181714"/>
+              <rect x="196" y="53" width="12" height="12" rx="2" fill="#D4CFC4"/>
+              <text x="170" y="69" text-anchor="middle" fill="#FFFFFF" font-size="6.5" font-weight="800" font-family="monospace">ARDUINO BRAIN</text>
+              <!-- Motor Driver Module -->
+              <rect x="136" y="82" width="54" height="30" rx="4" fill="#B91C1C" stroke="#FCA5A5" stroke-width="1"/>
+              <rect x="154" y="90" width="18" height="14" rx="2" fill="#181714"/>
+              <text x="163" y="109" text-anchor="middle" fill="#FFFFFF" font-size="6" font-weight="800" font-family="monospace">MOTOR DRIVER</text>
+              <!-- Status LED Glow -->
+              <circle cx="201" cy="90" r="4" fill="#F5B82E"/>
+              <circle cx="201" cy="90" r="9" fill="#F5B82E" opacity="0.25"/>
+              <circle cx="144" cy="116" r="4" fill="#D4CFC4"/>
+            </svg>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 2px;">
+          ${chips.map(c => `<button type="button" class="gsm-bp-chip-link ${c.accent ? 'accent' : ''}" onclick="jumpBlueprintCard(${c.target})">${c.label} &rarr;</button>`).join('')}
+        </div>
+        <div style="margin-top: auto; padding-top: 4px; font-size: 12px; font-weight: 700; color: #55524A; display: flex; justify-content: space-between; align-items: center;">
+          <span>Tap any build chip to jump</span>
+          <button type="button" onclick="slideCarousel('blueprint-slider', 1)" style="background: #1C1B18; color: #F5B82E; border: 0; border-radius: 999px; padding: 5px 12px; font: 800 11.5px 'DM Sans', sans-serif; cursor: pointer;">Swipe Next &rarr;</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildAnatomyCardHTML() {
+    const svg = bpSvgWrap(`
+      ${bpNode(16, 16, 70, 32, 'BATTERY', '7–12 V PACK', '#7A766D')}
+      ${bpNode(96, 16, 62, 32, 'SWITCH', 'ON / OFF', '#7A766D')}
+      ${bpNode(168, 16, 68, 32, 'DIODE', 'SAFE POLARITY', '#7A766D')}
+      ${bpNode(246, 16, 78, 32, '5 V REG', 'CLEAN OUTPUT', '#F06A3E', '#2D1D16', '#F99B78')}
+      <line x1="86" y1="32" x2="96" y2="32" stroke="#FAF7F0" stroke-width="1.3"/>
+      <line x1="158" y1="32" x2="168" y2="32" stroke="#FAF7F0" stroke-width="1.3"/>
+      <line x1="236" y1="32" x2="246" y2="32" stroke="#FAF7F0" stroke-width="1.3"/>
+      <path d="M 46 48 L 46 130" stroke="#F06A3E" stroke-width="1.7"/>
+      <text x="54" y="92" fill="#F06A3E" font-size="8" font-weight="800">VM</text>
+      <path d="M 284 48 L 284 90 L 236 90" fill="none" stroke="#F06A3E" stroke-width="1.7"/>
+      <text x="292" y="75" fill="#F06A3E" font-size="8" font-weight="800">5 V</text>
+      ${bpNode(104, 72, 132, 36, 'ARDUINO BRAIN', 'ATmega328P · 16 MHz', '#F06A3E', '#2D1D16', '#FAF7F0', '#F99B78')}
+      <path d="M 122 108 L 122 120 L 68 120 L 68 130" fill="none" stroke="#B4F042" stroke-width="1.5"/>
+      <text x="94" y="116" text-anchor="middle" fill="#B4F042" font-size="7.5" font-weight="700">PWM + DIR</text>
+      <line x1="170" y1="108" x2="170" y2="130" stroke="#B4F042" stroke-width="1.5"/>
+      <text x="199" y="122" fill="#B4F042" font-size="7.5" font-weight="700">SIGNAL BUS</text>
+      <path d="M 220 108 L 220 120 L 278 120 L 278 130" fill="none" stroke="#B4F042" stroke-width="1.5"/>
+      ${bpNode(16, 130, 102, 32, 'MOTOR DRIVER', 'L298N / TB6612', '#F06A3E', '#2D1D16', '#F99B78')}
+      ${bpNode(124, 130, 96, 32, 'A0–A5 · D2–D13', '5V + GND PINS', '#7A766D')}
+      ${bpNode(228, 130, 96, 32, 'USB + I/O BUS', 'BLOCKS / C++ / RF', '#7A766D')}
+      ${bpNode(16, 169, 48, 25, 'MTR L', '', '#8E8A7F')}
+      ${bpNode(70, 169, 48, 25, 'MTR R', '', '#8E8A7F')}
+      ${bpNode(124, 169, 96, 25, 'IR · SONAR · FLAME', '', '#B4F042', '#1C2217', '#D9F99D')}
+      ${bpNode(228, 169, 96, 25, 'LED · SERVO · PUMP', '', '#8E8A7F')}
+    `, false);
+
+    return `
+      <div class="gsm-bp-card" data-bp-index="1">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="gsm-bp-pill">THE ANATOMY</span>
+            <span style="font-size: 11px; font-weight: 800; color: #55524A; letter-spacing: 0.04em;">CLASS 03 · 5 ROBOT ORGANS</span>
+          </div>
+          <span class="gsm-bp-num">00</span>
+        </div>
+        <div>
+          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 25px; line-height: 1.05; letter-spacing: -0.02em; color: #1C1B18;">INSIDE <span style="background: #F5B82E; padding: 0 6px;">THE BOARD.</span></h3>
+        </div>
+        <div class="gsm-bp-mat">
+          <span class="gsm-bp-tape-l"></span>
+          <span class="gsm-bp-tape-r"></span>
+          <div class="gsm-bp-board">${svg}</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+          ${Object.keys(ANATOMY_ORGANS).map((k, idx) => `
+            <button type="button" class="gsm-bp-organ-btn ${idx === 0 ? 'active' : ''}" onclick="selectAnatomyOrgan('${k}', this)">${k.charAt(0).toUpperCase() + k.slice(1)}</button>
+          `).join('')}
+        </div>
+        <div id="gsm-anatomy-readout" style="background: #FFFFFF; border: 1.5px solid #1C1B18; border-radius: 12px; padding: 9px 11px; font-size: 12px; line-height: 1.4; color: #3A3832;">
+          <strong style="color: #1F6B44;">${ANATOMY_ORGANS.power.label}:</strong> ${ANATOMY_ORGANS.power.text}
+        </div>
+        <div style="margin-top: auto; font-size: 12.5px; font-weight: 800; color: #1C1B18; text-align: center;">
+          Same hardware. Swap parts + code = <span style="background: #F5B82E; padding: 1px 6px; border: 1px solid #1C1B18;">new robot</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildProjectCardHTML(p, cardIdx) {
+    const reelBtn = p.reel ? `
+      <button type="button" onclick="openVideoModal('${p.reel[0]}', '${p.reel[1].replace(/'/g, "\\'")}', '${p.reel[2].replace(/'/g, "\\'")}', true, '${p.reel[3]}')"
+        style="margin-top: 2px; min-height: 36px; width: 100%; border-radius: 999px; border: 1.5px solid #1C1B18; background: #F5B82E; color: #1C1B18; font: 800 12.5px 'DM Sans', sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 2px 2px 0 #1C1B18;">
+        <span>&#9654; Watch Real Build Reel</span>
+      </button>
+    ` : '';
+
+    return `
+      <div class="gsm-bp-card" data-bp-index="${cardIdx}">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="gsm-bp-pill">${p.eyebrow}</span>
+            <span style="font-size: 11px; font-weight: 800; color: #55524A; letter-spacing: 0.04em;">${p.level}</span>
+          </div>
+          <span class="gsm-bp-num">${p.badge}</span>
+        </div>
+        <div>
+          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -0.02em; color: #1C1B18;">${p.title}</h3>
+          <p style="margin: 4px 0 0; font-size: 12.5px; color: #4A4740; line-height: 1.4;">${p.desc}</p>
+        </div>
+        <div class="gsm-bp-mat">
+          <span class="gsm-bp-tape-l"></span>
+          <span class="gsm-bp-tape-r"></span>
+          <div class="gsm-bp-board">${p.svg}</div>
+        </div>
+        <div class="gsm-bp-steps">
+          ${p.steps.map((s, idx) => `
+            <div class="gsm-bp-step">
+              <span class="gsm-bp-step-dot">${idx + 1}</span>
+              <span>${s}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: auto; padding-top: 2px;">
+          <span class="gsm-bp-pill" style="font-size: 10px; padding: 2px 7px;">YOU LEARN</span>
+          ${p.tags.map(t => `<span class="gsm-bp-tag">${t}</span>`).join('')}
+        </div>
+        ${reelBtn}
+      </div>
+    `;
+  }
+
+  function buildStartBuildingCardHTML(cardIdx) {
+    return `
+      <div class="gsm-bp-card" data-bp-index="${cardIdx}">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span class="gsm-bp-pill">YOUR TURN</span>
+          <span class="gsm-bp-num" style="background: #C85A32;">GO</span>
+        </div>
+        <div>
+          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em; color: #1C1B18;">START <span style="background: #F5B82E; padding: 0 6px;">BUILDING.</span></h3>
+          <p style="margin: 4px 0 0; font-size: 12.5px; color: #4A4740; line-height: 1.4;">Build with mentors at our Delhi NCR lab or start with a take-home robotics kit.</p>
+        </div>
+        <div class="gsm-bp-mat">
+          <span class="gsm-bp-tape-l"></span>
+          <span class="gsm-bp-tape-r"></span>
+          <div style="position: relative; border-radius: 10px; overflow: hidden; height: 126px; background: #181714; transform: rotate(0.8deg);">
+            <img src="images/stem-kit-robot-rover.jpg" alt="Good Soil Makers Robotics Build" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9;">
+            <span style="position: absolute; top: 8px; left: 8px; background: #F5B82E; color: #1C1B18; border: 1.5px solid #1C1B18; padding: 2px 8px; font-size: 10px; font-weight: 800;">AGES 7–14+ TRACK</span>
+            <span style="position: absolute; bottom: 8px; right: 8px; background: #1F6B44; color: #FFFFFF; border: 1.5px solid #1C1B18; padding: 2px 8px; font-size: 10px; font-weight: 800;">HANDS-ON LAB</span>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+          <div style="background: #FFFFFF; border: 1.5px solid #1C1B18; box-shadow: 2px 2px 0 #1C1B18; padding: 10px; display: flex; flex-direction: column; gap: 4px;">
+            <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px;">STUDIO LABS</strong>
+            <span style="font-size: 10.5px; font-weight: 800; color: #1F6B44;">MENTOR + TOOLS</span>
+            <span style="font-size: 11px; color: #55524A; line-height: 1.35;">All sensors, boards &amp; soldering gear included in weekend classes.</span>
+          </div>
+          <div style="background: #FFFFFF; border: 1.5px solid #1C1B18; box-shadow: 2px 2px 0 #1C1B18; padding: 10px; display: flex; flex-direction: column; gap: 4px;">
+            <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px;">MAKER KITS</strong>
+            <span style="font-size: 10.5px; font-weight: 800; color: #8A4B2A;">UNBOX + WIRE</span>
+            <span style="font-size: 11px; color: #55524A; line-height: 1.35;">Curated Arduino &amp; rover kits your child keeps building with at home.</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: auto;">
+          <a href="classes.html#book" style="min-height: 40px; width: 100%; border-radius: 999px; background: #1C1B18; color: #F5B82E; text-decoration: none; font: 800 13px 'DM Sans', sans-serif; display: inline-flex; align-items: center; justify-content: center;">Book a Trial Lab Class &rarr;</a>
+          <a href="shop.html" style="min-height: 36px; width: 100%; border-radius: 999px; border: 1.5px solid #1C1B18; background: #FFFFFF; color: #1C1B18; text-decoration: none; font: 700 12.5px 'DM Sans', sans-serif; display: inline-flex; align-items: center; justify-content: center;">Browse 380+ STEM Kits &rarr;</a>
+        </div>
+      </div>
+    `;
+  }
+
+  window.selectAnatomyOrgan = function (key, btn) {
+    const info = ANATOMY_ORGANS[key];
+    if (!info) return;
+    const box = document.getElementById('gsm-anatomy-readout');
+    if (box) {
+      box.innerHTML = `<strong style="color: #1F6B44;">${info.label}:</strong> ${info.text}`;
+    }
+    const btns = btn ? btn.parentElement.querySelectorAll('.gsm-bp-organ-btn') : [];
+    btns.forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  };
+
+  window.jumpBlueprintCard = function (idx) {
+    const slider = document.getElementById('blueprint-slider');
+    if (!slider) return;
+    const card = slider.querySelector(`[data-bp-index="${idx}"]`);
+    if (card) {
+      const targetLeft = Math.max(0, card.offsetLeft - 8);
+      slider.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+    const studio = document.getElementById('gsm-blueprint-studio');
+    if (studio) {
+      studio.querySelectorAll('.gsm-bp-jump-pill').forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+      });
+    }
+  };
+
+  window.initMakerBlueprints = function () {
+    const mount = document.getElementById('gsm-blueprint-studio');
+    if (!mount) return;
+    if (mount.dataset.gsmBpInit === '1') return;
+    mount.dataset.gsmBpInit = '1';
+    mount.classList.add('gsm-bp-section');
+
+    const navLabels = [
+      '00 · One Board',
+      'Anatomy',
+      '01 · Line Follower',
+      '02 · Obstacle Bot',
+      '03 · Fire Extinguisher',
+      '04 · Soil & Night',
+      '05 · RC Tank',
+      '06 · Soccer Bot',
+      'Start Building'
+    ];
+
+    const p = (window.location.pathname || '').toLowerCase();
+    const ctxHref = p.includes('curriculum') ? 'shop.html' : (p.includes('shop') ? 'classes.html#book' : 'curriculum.html');
+    const ctxText = p.includes('curriculum') ? 'Explore Builder Kits &rarr;' : (p.includes('shop') ? 'Book a Studio Trial &rarr;' : 'Full 25-Class Syllabus &rarr;');
+
+    const cardsHtml = [
+      buildCoverCardHTML(),
+      buildAnatomyCardHTML(),
+      ...BLUEPRINT_PROJECTS.map((p, i) => buildProjectCardHTML(p, i + 2)),
+      buildStartBuildingCardHTML(BLUEPRINT_PROJECTS.length + 2)
+    ].join('');
+
+    mount.innerHTML = `
+      <div class="mobile-compact" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 68px; display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="gsm-bp-pill">BLUEPRINT SERIES · CURRICULUM &amp; KITS</span>
+              <span style="font-size: 12.5px; font-weight: 700; color: #8A4B2A;">Swipe or tap any build schematic</span>
+            </div>
+            <h2 class="mobile-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.04; color: #1C1B18;">
+              One Arduino Brain. Twenty+ Real Builds.
+            </h2>
+            <p style="margin: 0; font-size: 15.5px; color: #4A4740; line-height: 1.5;">
+              See the exact hardware anatomy and wiring schematics behind our robotics &amp; electronics classes — swap a sensor and upload new logic to build a completely new machine.
+            </p>
+          </div>
+          <a href="${ctxHref}" style="font-weight: 800; font-size: 14px; color: #1F6B44; text-decoration: none; white-space: nowrap;">${ctxText}</a>
+        </div>
+
+        <div class="gsm-bp-jump-strip" role="tablist" aria-label="Blueprint slides">
+          ${navLabels.map((lbl, idx) => `<button type="button" role="tab" class="gsm-bp-jump-pill ${idx === 0 ? 'active' : ''}" onclick="jumpBlueprintCard(${idx})">${lbl}</button>`).join('')}
+        </div>
+
+        <div class="slider-container">
+          <button type="button" class="slider-arrow slider-arrow-left" onclick="slideCarousel('blueprint-slider', -1)" aria-label="Previous blueprint" style="top: 50%;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <div id="blueprint-slider" class="slider-track" style="padding: 10px 4px 18px;">
+            ${cardsHtml}
+          </div>
+
+          <button type="button" class="slider-arrow slider-arrow-right" onclick="slideCarousel('blueprint-slider', 1)" aria-label="Next blueprint" style="top: 50%;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+
+    const slider = document.getElementById('blueprint-slider');
+    if (slider) {
+      let scrollTimer;
+      slider.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const first = slider.querySelector('.gsm-bp-card');
+          if (!first) return;
+          const step = first.getBoundingClientRect().width + 20;
+          const activeIdx = Math.min(navLabels.length - 1, Math.max(0, Math.round(slider.scrollLeft / step)));
+          mount.querySelectorAll('.gsm-bp-jump-pill').forEach((p, i) => {
+            p.classList.toggle('active', i === activeIdx);
+          });
+        }, 60);
+      }, { passive: true });
+    }
+  };
 
   window.GoodSoilRouter = {
     navigateTo,
