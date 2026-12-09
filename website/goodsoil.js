@@ -99,15 +99,37 @@
           id: item.id || ('kit_' + Date.now()),
           name: item.name,
           price: Number(item.price) || 0,
-          img: item.img || 'images/kits/diy_engineering_drone_kit.png',
+          img: item.img || 'images/stem-kits.jpg',
           cat: item.cat || 'STEM Kit',
           age: item.age || 'All ages',
+          vendor: item.vendor || '',
+          domain: item.domain || '',
+          link: item.link || '',
           qty: 1
         });
       }
       saveStoredCart(items);
       showToast('🛒 Added "' + item.name + '" to your cart!');
       openCartDrawer();
+    },
+    addKitById: function (kitId) {
+      const kits = window.GOOD_SOIL_KITS || [];
+      const kit = kits.find(k => k.id === kitId);
+      if (!kit) {
+        showToast('Loading kit catalog, please try again...');
+        return;
+      }
+      this.addItem({
+        id: kit.id,
+        name: kit.title,
+        price: Number(kit.price) || 0,
+        img: kit.img || 'images/stem-kits.jpg',
+        cat: kit.cat || 'STEM Kit',
+        age: kit.age || 'All ages',
+        vendor: kit.vendor || '',
+        domain: kit.domain || '',
+        link: kit.link || ''
+      });
     },
     updateQty: function (id, delta) {
       let items = getStoredCart();
@@ -597,9 +619,132 @@
   }
 
   // ─────────────────────────────────────────────────────────────
-  // 2. ACCESSIBLE CART DRAWER COMPONENT
+  // 2. ACCESSIBLE CART DRAWER, PERSISTENT COUPONS & BREAKING NEWS
   // ─────────────────────────────────────────────────────────────
-  let discountPercent = 0;
+  const COUPON_KEY = 'goodsoil_active_coupon_v1';
+  const BUY_INTENT_KEY = 'goodsoil_buy_intent_v1';
+  const CART_PHONE_KEY = 'goodsoil_last_phone_v1';
+
+  const GSM_COUPONS = {
+    GOODSOIL10: { code: 'GOODSOIL10', pct: 10, mode: 'now', label: '10% Instant Off Active' },
+    NEWYEAR15: { code: 'NEWYEAR15', pct: 15, mode: 'wait', label: '15% New Year Pass Reserved' }
+  };
+
+  function getSavedCouponCode() {
+    try {
+      const c = (localStorage.getItem(COUPON_KEY) || '').toUpperCase();
+      return GSM_COUPONS[c] ? c : '';
+    } catch (e) { return ''; }
+  }
+
+  function getSavedBuyIntent() {
+    try {
+      const v = localStorage.getItem(BUY_INTENT_KEY);
+      return v === 'wait' ? 'wait' : 'now';
+    } catch (e) { return 'now'; }
+  }
+
+  let activeCouponCode = getSavedCouponCode();
+  let discountPercent = activeCouponCode ? GSM_COUPONS[activeCouponCode].pct : 0;
+  let cartBuyIntent = getSavedBuyIntent();
+
+  function setStoredCoupon(code, notifyToast = false) {
+    const clean = (code || '').trim().toUpperCase();
+    if (!clean) {
+      activeCouponCode = '';
+      discountPercent = 0;
+      try { localStorage.removeItem(COUPON_KEY); } catch (e) { }
+    } else if (GSM_COUPONS[clean]) {
+      activeCouponCode = clean;
+      discountPercent = GSM_COUPONS[clean].pct;
+      if (clean === 'NEWYEAR15') cartBuyIntent = 'wait';
+      else if (clean === 'GOODSOIL10' && cartBuyIntent === 'wait') cartBuyIntent = 'now';
+      try {
+        localStorage.setItem(COUPON_KEY, clean);
+        localStorage.setItem(BUY_INTENT_KEY, cartBuyIntent);
+      } catch (e) { }
+      if (notifyToast) {
+        showToast(clean === 'NEWYEAR15'
+          ? '🎉 NEWYEAR15 (15% New Year Offer) reserved across your browsing & cart!'
+          : '🎟️ GOODSOIL10 (10% OFF) activated across browsing & checkout!');
+      }
+    } else {
+      return false;
+    }
+    updateCouponUI();
+    if (isCartDrawerOpen()) renderCartDrawer();
+    return true;
+  }
+
+  window.activateSiteCoupon = function (code, openCartIfItems = false) {
+    setStoredCoupon(code, true);
+    if (openCartIfItems && GoodSoilCart.getCount() > 0) {
+      openCartDrawer();
+    }
+  };
+
+  window.setBuyIntent = function (intent) {
+    cartBuyIntent = intent === 'wait' ? 'wait' : 'now';
+    try { localStorage.setItem(BUY_INTENT_KEY, cartBuyIntent); } catch (e) { }
+    if (cartBuyIntent === 'wait' && (!activeCouponCode || activeCouponCode === 'GOODSOIL10')) {
+      setStoredCoupon('NEWYEAR15', false);
+    } else if (cartBuyIntent === 'now' && activeCouponCode === 'NEWYEAR15') {
+      setStoredCoupon('GOODSOIL10', false);
+    }
+    renderCartDrawer();
+  };
+
+  function updateCouponUI() {
+    const bnStatus = document.getElementById('gsm-bn-active-pill');
+    const c = activeCouponCode ? GSM_COUPONS[activeCouponCode] : null;
+    if (bnStatus) {
+      if (c) {
+        bnStatus.textContent = '✓ ' + c.code + ' (' + c.pct + '% Off)';
+        bnStatus.style.background = '#1F6B44';
+        bnStatus.style.color = '#FFFFFF';
+      } else {
+        bnStatus.textContent = 'Use GOODSOIL10 (10%)';
+        bnStatus.style.background = '#F5B82E';
+        bnStatus.style.color = '#1C1B18';
+      }
+    }
+    const shopBadge = document.getElementById('gsm-shop-coupon-pill');
+    if (shopBadge) {
+      shopBadge.textContent = c
+        ? ('✓ Coupon ' + c.code + ' Active (' + c.pct + '% Off)')
+        : '🎉 New Year 15% Coming Soon · Use GOODSOIL10 Now';
+    }
+  }
+
+  function injectBreakingNewsBanner() {
+    if (document.getElementById('gsm-breaking-news')) {
+      updateCouponUI();
+      return;
+    }
+    const bar = document.createElement('div');
+    bar.id = 'gsm-breaking-news';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'New Year Discount Breaking News and Coupons');
+    bar.innerHTML = `
+      <div class="gsm-bn-inner">
+        <span class="gsm-bn-tag"><span class="gsm-bn-dot"></span>BREAKING NEWS</span>
+        <div class="gsm-bn-marquee-wrap">
+          <div class="gsm-bn-marquee-track">
+            <span>🎉 NEW YEAR DISCOUNT COMING SOON &mdash; Lock in <strong>15% OFF</strong> STEM Kits &amp; Batches with code <strong class="gsm-bn-code">NEWYEAR15</strong> &nbsp;&bull;&nbsp; Buying today? Use <strong class="gsm-bn-code">GOODSOIL10</strong> for <strong>10% OFF</strong> immediately or wait for the New Year drop on WhatsApp!</span>
+            <span aria-hidden="true">🎉 NEW YEAR DISCOUNT COMING SOON &mdash; Lock in <strong>15% OFF</strong> STEM Kits &amp; Batches with code <strong class="gsm-bn-code">NEWYEAR15</strong> &nbsp;&bull;&nbsp; Buying today? Use <strong class="gsm-bn-code">GOODSOIL10</strong> for <strong>10% OFF</strong> immediately or wait for the New Year drop on WhatsApp!</span>
+          </div>
+        </div>
+        <div class="gsm-bn-actions">
+          <button type="button" id="gsm-bn-active-pill" class="gsm-bn-btn" onclick="activateSiteCoupon(localStorage.getItem('goodsoil_active_coupon_v1') === 'GOODSOIL10' ? 'NEWYEAR15' : 'GOODSOIL10', true)">Use GOODSOIL10 (10%)</button>
+        </div>
+      </div>
+    `;
+    const body = document.body;
+    if (body) {
+      body.insertBefore(bar, body.firstChild);
+    }
+    updateCouponUI();
+  }
 
   function injectCartDrawerHTML() {
     if (document.getElementById('cart-drawer-container')) return;
@@ -610,73 +755,86 @@
         <div id="cart-backdrop" onclick="closeCartDrawer()" style="position: absolute; inset: 0; background: rgba(28,27,24,0.65); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.3s ease;"></div>
         
         <!-- Drawer Dialog -->
-        <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading" style="position: absolute; top: 0; right: 0; bottom: 0; width: 100%; max-width: 440px; background: #FFFFFF; box-shadow: -10px 0 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1); font-family: 'DM Sans', sans-serif;">
+        <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading" style="position: absolute; top: 0; right: 0; bottom: 0; width: 100%; max-width: 450px; background: #FFFFFF; box-shadow: -10px 0 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1); font-family: 'DM Sans', sans-serif;">
           <div class="mobile-sheet-handle" style="width: 42px; height: 5px; background: #DAD7CE; border-radius: 999px; margin: 10px auto 4px; display: none;"></div>
           <!-- Header -->
-          <div style="padding: 20px 24px; border-bottom: 1px solid #ECEAE3; display: flex; align-items: center; justify-content: space-between; background: #FAF9F5;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6B44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 10.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
-              <h2 id="cart-heading" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; color: #1C1B18;">Your Kit Cart</h2>
-              <span id="cart-drawer-badge" style="background: #F5B82E; color: #1C1B18; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 999px;">0</span>
+          <div class="gsm-cart-sec" style="padding: 16px 20px; border-bottom: 1px solid #ECEAE3; display: flex; align-items: center; justify-content: space-between; background: #FAF9F5; flex-shrink: 0; min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M5 7h14l-1.5 10.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
+              <h2 id="cart-heading" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; color: #1C1B18;">Your Kit Cart</h2>
+              <span id="cart-drawer-badge" style="background: #F5B82E; color: #1C1B18; font-weight: 800; font-size: 12.5px; padding: 2px 9px; border-radius: 999px;">0</span>
             </div>
-            <button type="button" id="cart-close-btn" onclick="closeCartDrawer()" aria-label="Close shopping cart" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid #DAD7CE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1C1B18; font-size: 20px; transition: all 0.15s;">
+            <button type="button" id="cart-close-btn" onclick="closeCartDrawer()" aria-label="Close shopping cart" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #DAD7CE; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1C1B18; font-size: 20px; flex-shrink: 0; transition: all 0.15s;">
               &times;
             </button>
           </div>
 
-          <!-- Free Shipping Notice -->
-          <div id="cart-shipping-banner" style="background: #E7EDE3; color: #174F33; font-size: 13px; font-weight: 700; padding: 10px 24px; display: flex; align-items: center; gap: 8px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-            <span id="shipping-banner-text">Free shipping on all orders across India!</span>
+          <!-- New Year Sale Alert Notice -->
+          <div id="cart-shipping-banner" class="gsm-cart-sec" style="background: #E7EDE3; color: #174F33; font-size: 12px; font-weight: 700; padding: 8px 20px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-width: 0;">
+            <span style="flex-shrink: 0;">🎉</span>
+            <span id="shipping-banner-text" style="min-width: 0; line-height: 1.3;">New Year 15% Discount coming soon &middot; Use GOODSOIL10 for 10% OFF now!</span>
           </div>
 
           <!-- Auth Status Banner -->
-          <div id="cart-auth-banner"></div>
+          <div id="cart-auth-banner" style="flex-shrink: 0; min-width: 0;"></div>
 
           <!-- Items List Container -->
-          <div id="cart-items-list" style="flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div id="cart-items-list" class="gsm-cart-sec" style="flex: 1 1 auto; min-height: 100px; overflow-y: auto; overflow-x: hidden; padding: 14px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0;">
             <!-- Rendered by renderCartDrawer() -->
           </div>
 
           <!-- Footer Checkout / Total Area -->
-          <div id="cart-footer" style="padding: 20px 24px; border-top: 1px solid #ECEAE3; background: #FAF9F5; display: flex; flex-direction: column; gap: 14px;">
+          <div id="cart-footer" class="gsm-cart-sec" style="padding: 14px 20px 18px; border-top: 1px solid #ECEAE3; background: #FAF9F5; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; max-height: 62vh; overflow-y: auto; overflow-x: hidden; min-width: 0;">
             
-            <!-- Promo Code Row -->
-            <div style="display: flex; gap: 8px;">
-              <input type="text" id="promo-input" placeholder="Promo code (try: GOODSOIL10)" aria-label="Promo Code" style="flex: 1; min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #DAD7CE; font: 14px 'DM Sans', sans-serif;">
-              <button type="button" onclick="applyPromoCode()" style="min-height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #1C1B18; color: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer;">Apply</button>
+            <!-- Coupon Code Row -->
+            <div style="display: flex; flex-direction: column; gap: 5px; width: 100%; min-width: 0;">
+              <div style="display: flex; gap: 6px; width: 100%; min-width: 0;">
+                <input type="text" id="promo-input" placeholder="Code: GOODSOIL10 / NEWYEAR15" aria-label="Promo Code" style="flex: 1 1 0%; width: 0; min-width: 0; min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid #DAD7CE; font: 13px 'DM Sans', sans-serif; background: #FFFFFF; text-transform: uppercase;">
+                <button type="button" onclick="applyPromoCode()" style="flex-shrink: 0; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 0; background: #1C1B18; color: #FFFFFF; font-weight: 700; font-size: 12.5px; cursor: pointer;">Apply</button>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 5px; width: 100%; min-width: 0;">
+                <button type="button" onclick="activateSiteCoupon('GOODSOIL10')" style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid #C5DFD0; background: #EBF5EF; color: #1F6B44; cursor: pointer;">+ GOODSOIL10 (10%)</button>
+                <button type="button" onclick="activateSiteCoupon('NEWYEAR15')" style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid #EADBBA; background: #FFF4D6; color: #8A4B2A; cursor: pointer;">🎉 NEWYEAR15 (15% Soon)</button>
+              </div>
+              <div id="promo-status" style="font-size: 11.5px; font-weight: 700; display: none; line-height: 1.3;"></div>
             </div>
-            <div id="promo-status" style="font-size: 12px; font-weight: 700; display: none;"></div>
 
             <!-- Pricing Breakdown -->
-            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #55524A;">
-              <div style="display: flex; justify-content: space-between;">
+            <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #55524A; width: 100%; min-width: 0;">
+              <div style="display: flex; justify-content: space-between; gap: 8px;">
                 <span>Subtotal</span>
-                <span id="cart-subtotal-val" style="font-weight: 700; color: #1C1B18;">₹0</span>
+                <span id="cart-subtotal-val" style="font-weight: 700; color: #1C1B18; flex-shrink: 0;">₹0</span>
               </div>
-              <div id="cart-discount-row" style="display: none; justify-content: space-between; color: #1F6B44; font-weight: 700;">
-                <span>Discount (10%)</span>
-                <span id="cart-discount-val">-₹0</span>
+              <div id="cart-discount-row" style="display: none; justify-content: space-between; gap: 8px; color: #1F6B44; font-weight: 700;">
+                <span id="cart-discount-label">Discount</span>
+                <span id="cart-discount-val" style="flex-shrink: 0;">-₹0</span>
               </div>
-              <div style="display: flex; justify-content: space-between;">
-                <span>Shipping</span>
-                <span style="color: #1F6B44; font-weight: 700;">FREE</span>
+              <div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #ECEAE3; padding-top: 6px; font-size: 15.5px; font-weight: 800; color: #1C1B18;">
+                <span id="cart-total-label">Total Estimate</span>
+                <span id="cart-total-val" style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; color: #1F6B44; flex-shrink: 0;">₹0</span>
               </div>
-              <div style="display: flex; justify-content: space-between; border-top: 1px solid #ECEAE3; padding-top: 8px; font-size: 18px; font-weight: 800; color: #1C1B18;">
-                <span>Total Amount</span>
-                <span id="cart-total-val" style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; color: #1F6B44;">₹0</span>
+            </div>
+
+            <!-- Buying Choice (Buy Now vs Wait for New Year Discount) + Contact Capture -->
+            <div id="cart-intent-box" style="background: #FFFFFF; border: 1.5px solid #E2E0D8; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 7px; width: 100%; min-width: 0;">
+              <div style="font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #8A4B2A;">Proceed on WhatsApp:</div>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; min-width: 0;">
+                <button type="button" id="btn-intent-now" onclick="setBuyIntent('now')" style="min-height: 36px; padding: 4px 6px; border-radius: 9px; border: 1.5px solid #1F6B44; background: #1F6B44; color: #FFFFFF; font: 800 11.5px 'DM Sans', sans-serif; cursor: pointer; line-height: 1.15;">⚡ Buy Now</button>
+                <button type="button" id="btn-intent-wait" onclick="setBuyIntent('wait')" style="min-height: 36px; padding: 4px 6px; border-radius: 9px; border: 1.5px solid #DAD7CE; background: #FAF9F5; color: #1C1B18; font: 800 11.5px 'DM Sans', sans-serif; cursor: pointer; line-height: 1.15;">🎉 Wait for Discount</button>
               </div>
+              <input type="tel" id="cart-contact-phone" required placeholder="WhatsApp / Contact No. * (+91 98...)" aria-label="Contact Phone Number" style="width: 100%; min-width: 0; min-height: 38px; border-radius: 9px; border: 1.5px solid #DAD7CE; padding: 0 10px; font: 13.5px 'DM Sans', sans-serif; background: #FAF9F5; color: #1C1B18; box-sizing: border-box;">
+              <input type="text" id="cart-contact-msg" placeholder="Message (child's age, city, or question)" aria-label="Message for Good Soil Makers" style="width: 100%; min-width: 0; min-height: 36px; border-radius: 9px; border: 1px solid #DAD7CE; padding: 0 10px; font: 13px 'DM Sans', sans-serif; background: #FAF9F5; color: #1C1B18; box-sizing: border-box;">
             </div>
 
             <!-- Order via WhatsApp Action Button -->
-            <button type="button" id="btn-checkout-whatsapp" onclick="checkoutViaWhatsApp()" style="min-height: 50px; border-radius: 999px; border: 0; background: #25D366; color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 4px 14px rgba(37,211,102,0.35); transition: transform 0.15s ease;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.16c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.12.11-3.23-.76-2.69-1.11-4.43-3.85-4.57-4.03-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 1-2.28.24-.24.52-.3.7-.3.17 0 .35 0 .5.01.16.01.37-.06.58.44.22.52.75 1.83.82 1.97.07.14.11.31.02.49-.09.18-.14.29-.27.45-.14.16-.29.35-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.21 1.36.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.17 1.38z"/></svg>
-              <span>Order via WhatsApp &rarr;</span>
+            <button type="button" id="btn-checkout-whatsapp" onclick="checkoutViaWhatsApp()" style="width: 100%; min-height: 44px; border-radius: 999px; border: 0; background: #25D366; color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; box-shadow: 0 4px 14px rgba(37,211,102,0.35); transition: transform 0.15s ease;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink: 0;"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.16c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.12.11-3.23-.76-2.69-1.11-4.43-3.85-4.57-4.03-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 1-2.28.24-.24.52-.3.7-.3.17 0 .35 0 .5.01.16.01.37-.06.58.44.22.52.75 1.83.82 1.97.07.14.11.31.02.49-.09.18-.14.29-.27.45-.14.16-.29.35-.41.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.21 1.36.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.17 1.38z"/></svg>
+              <span id="btn-checkout-wa-label">Buy Now via WhatsApp &rarr;</span>
             </button>
 
             <!-- Institutional Invoice / Clear Cart options -->
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
-              <a href="classes.html#book" onclick="closeCartDrawer()" style="color: #55524A; text-decoration: underline; font-weight: 500;">Need school invoice / quote?</a>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; width: 100%;">
+              <a href="classes.html#book" onclick="closeCartDrawer()" style="color: #55524A; text-decoration: underline; font-weight: 500;">Need school quote?</a>
               <button type="button" onclick="GoodSoilCart.clearCart()" style="background: none; border: 0; color: #8A4B2A; cursor: pointer; font-weight: 700; text-decoration: underline;">Clear cart</button>
             </div>
           </div>
@@ -805,32 +963,53 @@
     if (footer) footer.style.display = 'flex';
 
     list.innerHTML = items.map(item => `
-      <div style="display: flex; gap: 14px; padding: 14px; border-radius: 18px; border: 1px solid #ECEAE3; background: #FFFFFF; align-items: center;">
-        <div style="width: 72px; height: 72px; border-radius: 12px; overflow: hidden; background: #F2F5EF; flex-shrink: 0; position: relative;">
-          <img src="${item.img}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;">
+      <div style="display: flex; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid #ECEAE3; background: #FFFFFF; align-items: center;">
+        <div style="width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: #F2F5EF; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center;">
+          <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='images/stem-kits.jpg';" style="width: 100%; height: 100%; object-fit: contain;">
         </div>
-        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
-          <span style="font-size: 11px; font-weight: 800; color: #8A4B2A; letter-spacing: 0.04em;">${(item.cat || 'STEM').toUpperCase()}</span>
-          <span style="font-weight: 700; font-size: 15px; color: #1C1B18; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.name}</span>
-          <span style="font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; color: #1F6B44;">₹${item.price.toLocaleString('en-IN')}</span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 10.5px; font-weight: 800; color: #8A4B2A; letter-spacing: 0.04em;">${escapeHtml((item.vendor || item.cat || 'STEM').toUpperCase())}</span>
+          <span style="font-weight: 700; font-size: 14px; color: #1C1B18; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.name)}</span>
+          <span style="font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; color: #1F6B44;">₹${Number(item.price || 0).toLocaleString('en-IN')}</span>
         </div>
-        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
-          <button type="button" onclick="GoodSoilCart.removeItem('${item.id}')" aria-label="Remove ${item.name} from cart" style="border: 0; background: none; color: #8E8A7F; cursor: pointer; font-size: 14px; padding: 2px;">
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+          <button type="button" onclick="GoodSoilCart.removeItem('${escapeHtml(item.id)}')" aria-label="Remove ${escapeHtml(item.name)} from cart" style="border: 0; background: none; color: #8E8A7F; cursor: pointer; font-size: 15px; padding: 2px;">
             &times;
           </button>
           <div style="display: flex; align-items: center; border: 1px solid #DAD7CE; border-radius: 999px; background: #FAF9F5; overflow: hidden;">
-            <button type="button" onclick="GoodSoilCart.updateQty('${item.id}', -1)" aria-label="Decrease quantity" style="width: 28px; height: 28px; border: 0; background: none; cursor: pointer; font-weight: 700; color: #1C1B18;">-</button>
-            <span style="min-width: 22px; text-align: center; font-size: 13px; font-weight: 700;">${item.qty}</span>
-            <button type="button" onclick="GoodSoilCart.updateQty('${item.id}', 1)" aria-label="Increase quantity" style="width: 28px; height: 28px; border: 0; background: none; cursor: pointer; font-weight: 700; color: #1C1B18;">+</button>
+            <button type="button" onclick="GoodSoilCart.updateQty('${escapeHtml(item.id)}', -1)" aria-label="Decrease quantity" style="width: 26px; height: 26px; border: 0; background: none; cursor: pointer; font-weight: 700; color: #1C1B18;">-</button>
+            <span style="min-width: 20px; text-align: center; font-size: 12.5px; font-weight: 700;">${item.qty}</span>
+            <button type="button" onclick="GoodSoilCart.updateQty('${escapeHtml(item.id)}', 1)" aria-label="Increase quantity" style="width: 26px; height: 26px; border: 0; background: none; cursor: pointer; font-weight: 700; color: #1C1B18;">+</button>
           </div>
         </div>
       </div>
     `).join('');
 
+    // Sync Coupon UI & Input
+    const promoInput = document.getElementById('promo-input');
+    const promoStatus = document.getElementById('promo-status');
+    const couponInfo = activeCouponCode ? GSM_COUPONS[activeCouponCode] : null;
+    if (promoInput && activeCouponCode && promoInput.value.trim().toUpperCase() !== activeCouponCode) {
+      promoInput.value = activeCouponCode;
+    }
+    if (promoStatus) {
+      if (couponInfo) {
+        promoStatus.style.display = 'block';
+        promoStatus.style.color = couponInfo.mode === 'wait' ? '#8A4B2A' : '#1F6B44';
+        promoStatus.textContent = couponInfo.mode === 'wait'
+          ? '🎉 NEWYEAR15 (15% New Year Pass) reserved — get notified before stock runs out!'
+          : '✓ GOODSOIL10 applied — 10% instant discount unlocked!';
+      } else {
+        promoStatus.style.display = 'none';
+      }
+    }
+
     // Update pricing
     const subtotalEl = document.getElementById('cart-subtotal-val');
     const discountRow = document.getElementById('cart-discount-row');
+    const discountLabel = document.getElementById('cart-discount-label');
     const discountEl = document.getElementById('cart-discount-val');
+    const totalLabel = document.getElementById('cart-total-label');
     const totalEl = document.getElementById('cart-total-val');
 
     if (subtotalEl) subtotalEl.textContent = '₹' + subtotal.toLocaleString('en-IN');
@@ -839,13 +1018,54 @@
     if (discountPercent > 0) {
       discountAmount = Math.round(subtotal * (discountPercent / 100));
       if (discountRow) discountRow.style.display = 'flex';
+      if (discountLabel) {
+        discountLabel.textContent = activeCouponCode === 'NEWYEAR15'
+          ? 'New Year Pass (15% Est.)'
+          : 'Coupon GOODSOIL10 (10%)';
+      }
       if (discountEl) discountEl.textContent = '-₹' + discountAmount.toLocaleString('en-IN');
     } else {
       if (discountRow) discountRow.style.display = 'none';
     }
 
     const finalTotal = Math.max(0, subtotal - discountAmount);
+    if (totalLabel) totalLabel.textContent = cartBuyIntent === 'wait' ? 'Est. New Year Total' : 'Total Estimate';
     if (totalEl) totalEl.textContent = '₹' + finalTotal.toLocaleString('en-IN');
+
+    // Sync Intent Toggle + Phone Pre-fill + CTA label
+    const btnNow = document.getElementById('btn-intent-now');
+    const btnWait = document.getElementById('btn-intent-wait');
+    const waLabel = document.getElementById('btn-checkout-wa-label');
+    if (btnNow && btnWait) {
+      if (cartBuyIntent === 'wait') {
+        btnNow.style.background = '#FAF9F5';
+        btnNow.style.color = '#1C1B18';
+        btnNow.style.borderColor = '#DAD7CE';
+        btnWait.style.background = '#F5B82E';
+        btnWait.style.color = '#1C1B18';
+        btnWait.style.borderColor = '#1C1B18';
+      } else {
+        btnNow.style.background = '#1F6B44';
+        btnNow.style.color = '#FFFFFF';
+        btnNow.style.borderColor = '#1F6B44';
+        btnWait.style.background = '#FAF9F5';
+        btnWait.style.color = '#1C1B18';
+        btnWait.style.borderColor = '#DAD7CE';
+      }
+    }
+    if (waLabel) {
+      waLabel.textContent = cartBuyIntent === 'wait'
+        ? 'Reserve New Year Discount on WhatsApp →'
+        : 'Buy Now via WhatsApp →';
+    }
+    const phoneInput = document.getElementById('cart-contact-phone');
+    if (phoneInput && !phoneInput.value) {
+      const u = GoodSoilAuth.getUser();
+      let savedPhone = '';
+      try { savedPhone = localStorage.getItem(CART_PHONE_KEY) || ''; } catch (e) { }
+      const prefill = (u && u.phone) ? u.phone : savedPhone;
+      if (prefill) phoneInput.value = prefill;
+    }
   }
 
   function applyPromoCode() {
@@ -854,20 +1074,16 @@
     if (!input || !status) return;
 
     const code = input.value.trim().toUpperCase();
-    if (code === 'GOODSOIL10') {
-      discountPercent = 10;
-      status.style.display = 'block';
-      status.style.color = '#1F6B44';
-      status.textContent = '✓ 10% discount applied!';
-      renderCartDrawer();
-    } else if (code === '') {
-      discountPercent = 0;
-      status.style.display = 'none';
-      renderCartDrawer();
+    if (!code) {
+      setStoredCoupon('', false);
+      return;
+    }
+    if (GSM_COUPONS[code]) {
+      setStoredCoupon(code, true);
     } else {
       status.style.display = 'block';
       status.style.color = '#C85A32';
-      status.textContent = 'Invalid promo code. Use GOODSOIL10';
+      status.textContent = 'Invalid code. Try GOODSOIL10 (10% now) or NEWYEAR15 (15% New Year)!';
     }
   }
   window.applyPromoCode = applyPromoCode;
@@ -876,47 +1092,80 @@
     const items = GoodSoilCart.getItems();
     if (items.length === 0) return;
 
+    const phoneEl = document.getElementById('cart-contact-phone');
+    const msgEl = document.getElementById('cart-contact-msg');
+    const contactPhone = (phoneEl?.value || '').trim();
+    const customerNote = (msgEl?.value || '').trim();
+
+    if (!contactPhone || contactPhone.replace(/\D/g, '').length < 7) {
+      showToast('📱 Please enter your WhatsApp / Contact number first');
+      if (phoneEl) {
+        phoneEl.style.borderColor = '#C85A32';
+        phoneEl.focus();
+      }
+      return;
+    }
+    if (phoneEl) phoneEl.style.borderColor = '#DAD7CE';
+    try { localStorage.setItem(CART_PHONE_KEY, contactPhone); } catch (e) { }
+
     const user = GoodSoilAuth.getUser();
     const subtotal = GoodSoilCart.getTotal();
     const discountAmount = Math.round(subtotal * (discountPercent / 100));
-    const total = subtotal - discountAmount;
+    const total = Math.max(0, subtotal - discountAmount);
+    const intentLabel = cartBuyIntent === 'wait'
+      ? 'WAIT FOR NEW YEAR DISCOUNT (15% Drop Alert)'
+      : 'BUY NOW (Order / Availability Check)';
 
-    let text = "Hello Good Soil Makers! 🌱 I would like to order the following kits from your catalogue:\n\n";
-    if (user) {
-      text += `*Customer:* ${user.name} (${user.phone || user.email})\n\n`;
+    let text = cartBuyIntent === 'wait'
+      ? "Hi Good Soil Makers! 🎉 Please put me on the *New Year Discount* waitlist & notify me when it drops for these kits:\n\n"
+      : "Hi Good Soil Makers! ⚡ I'm interested in *buying these kits now*:\n\n";
+
+    text += `*Preference:* ${intentLabel}\n`;
+    text += `*Contact No:* ${contactPhone}\n`;
+    if (user && user.name) {
+      text += `*Name:* ${user.name}\n`;
     }
+    if (customerNote) {
+      text += `*Message:* ${customerNote}\n`;
+    }
+    text += "\n*Selected Kits:*\n";
     items.forEach((item, idx) => {
-      text += `${idx + 1}. *${item.name}* (x${item.qty}) — ₹${(item.price * item.qty).toLocaleString('en-IN')}\n`;
+      const vTag = item.vendor ? ` (${item.vendor})` : '';
+      text += `${idx + 1}. *${item.name}*${vTag} x${item.qty} — ₹${(Number(item.price || 0) * item.qty).toLocaleString('en-IN')}\n`;
     });
 
-    if (discountPercent > 0) {
-      text += `\n*Promo Discount (10%):* -₹${discountAmount.toLocaleString('en-IN')}`;
+    if (discountPercent > 0 && activeCouponCode) {
+      text += `\n*Coupon (${activeCouponCode} · ${discountPercent}%):* -₹${discountAmount.toLocaleString('en-IN')}`;
     }
-    text += `\n*Total Amount:* ₹${total.toLocaleString('en-IN')}\n\nPlease confirm availability and delivery details. Thank you!`;
+    text += `\n*${cartBuyIntent === 'wait' ? 'Est. Discounted Total' : 'Total Amount'}:* ₹${total.toLocaleString('en-IN')}\n\nThank you!`;
 
-    // Save order in auth history!
+    // Save order / waitlist entry in auth history
     GoodSoilAuth.saveOrder({
       items: items.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
       total: total,
-      method: 'WhatsApp Order'
+      method: cartBuyIntent === 'wait' ? 'New Year Waitlist (WhatsApp)' : 'Buy Now (WhatsApp)'
     });
 
-    // Auto-sync order enquiry to Google Sheet
+    // Auto-sync order / waitlist lead to Google Sheet
     sendLeadToBackend({
-      type: 'Kit Order',
-      name: user ? user.name : 'Store Customer',
-      phone: user ? (user.phone || '') : '',
+      type: cartBuyIntent === 'wait' ? 'New Year Discount Waitlist' : 'Kit Order — Buy Now',
+      name: user ? user.name : 'Store Visitor',
+      phone: contactPhone,
       email: user ? (user.email || '') : '',
       format: items.map(i => `${i.name} (x${i.qty})`).join(', '),
-      details: `Subtotal: ₹${subtotal} | Total: ₹${total} | Method: WhatsApp Checkout`
+      details: `Intent: ${intentLabel} | Coupon: ${activeCouponCode || 'None'} (${discountPercent}%) | Subtotal: ₹${subtotal} | Total: ₹${total} | Msg: ${customerNote || 'N/A'}`
     });
 
     const encoded = encodeURIComponent(text);
     const waUrl = `https://wa.me/919187032123?text=${encoded}`;
 
-    GoodSoilCart.clearCart();
+    if (cartBuyIntent === 'now') {
+      GoodSoilCart.clearCart();
+      showToast('⚡ Opening WhatsApp with your order & contact details!');
+    } else {
+      showToast('🎉 New Year discount alert requested on WhatsApp! Cart kept saved.');
+    }
     closeCartDrawer();
-    showToast('🎉 Order initiated via WhatsApp! Saved to your Good Soil Makers account.');
 
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile) {
@@ -1656,11 +1905,21 @@
             right: 0 !important;
             width: 100% !important;
             max-width: 100% !important;
-            max-height: 88vh !important;
+            max-height: 90vh !important;
+            overflow-x: hidden !important;
+            box-sizing: border-box !important;
             border-radius: 26px 26px 0 0 !important;
             transform: translateY(100%);
             box-shadow: 0 -12px 40px rgba(0,0,0,0.3) !important;
             padding-bottom: env(safe-area-inset-bottom, 16px) !important;
+          }
+          #cart-auth-banner > div {
+            padding: 8px 14px !important;
+            font-size: 12px !important;
+          }
+          .gsm-cart-sec {
+            padding-left: 14px !important;
+            padding-right: 14px !important;
           }
           #cart-drawer.gs-sheet-open {
             transform: translateY(0) !important;
@@ -2130,7 +2389,149 @@
           color: #FFFFFF;
           border-color: #1F6B44;
         }
+        /* ─── BREAKING NEWS BAR + KIT ADD-TO-CART BUTTONS ─── */
+        #gsm-breaking-news {
+          background: #1C1B18;
+          color: #FFFFFF;
+          border-bottom: 2px solid #F5B82E;
+          font-family: 'DM Sans', sans-serif;
+          position: relative;
+          z-index: 12;
+          width: 100% !important;
+          max-width: 100% !important;
+          overflow: hidden !important;
+          box-sizing: border-box !important;
+        }
+        .gsm-bn-inner {
+          max-width: 1280px;
+          width: 100%;
+          margin: 0 auto;
+          padding: 7px 18px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          box-sizing: border-box;
+        }
+        .gsm-bn-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #DC2626;
+          color: #FFFFFF;
+          font-size: 10.5px;
+          font-weight: 800;
+          letter-spacing: 0.06em;
+          padding: 3px 9px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .gsm-bn-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          animation: gsmBnPulse 1.2s ease-in-out infinite;
+        }
+        @keyframes gsmBnPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.45; transform: scale(0.8); }
+        }
+        .gsm-bn-marquee-wrap {
+          flex: 1 1 0% !important;
+          width: 0 !important;
+          min-width: 0 !important;
+          overflow: hidden !important;
+          font-size: 13px;
+          line-height: 1.3;
+        }
+        .gsm-bn-marquee-track {
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          white-space: nowrap !important;
+          width: max-content !important;
+          max-width: none !important;
+          gap: 48px;
+          animation: gsmBnScroll 26s linear infinite;
+        }
+        #gsm-breaking-news:hover .gsm-bn-marquee-track {
+          animation-play-state: paused;
+        }
+        @keyframes gsmBnScroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .gsm-bn-code {
+          background: rgba(245, 184, 46, 0.2);
+          color: #F5B82E;
+          border: 1px dashed #F5B82E;
+          padding: 0 5px;
+          border-radius: 4px;
+          font-family: ui-monospace, monospace;
+        }
+        .gsm-bn-actions {
+          flex-shrink: 0;
+        }
+        .gsm-bn-btn {
+          border: 0;
+          background: #F5B82E;
+          color: #1C1B18;
+          font: 800 11.5px 'DM Sans', sans-serif;
+          padding: 5px 12px;
+          border-radius: 999px;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .gsm-bn-btn:hover { transform: scale(1.03); filter: brightness(1.05); }
+        .kit-cart-btn {
+          min-height: 40px;
+          padding: 0 14px;
+          border-radius: 999px;
+          border: 0;
+          background: #1F6B44;
+          color: #FFFFFF;
+          font: 800 13px 'DM Sans', sans-serif;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          white-space: nowrap;
+          transition: background 0.18s ease, transform 0.15s ease;
+        }
+        .kit-cart-btn:hover {
+          background: #174F33;
+          transform: translateY(-1px);
+        }
+        .kit-ext-link-sub {
+          font-size: 11px;
+          font-weight: 700;
+          color: #1C1B18 !important;
+          text-decoration: underline !important;
+          white-space: nowrap;
+        }
         @media (max-width: 768px) {
+          .gsm-bn-inner { padding: 6px 12px; gap: 8px; }
+          .gsm-bn-btn { padding: 4px 9px; font-size: 10.5px; }
+          .gs-kit-card .kit-cart-btn {
+            width: 100% !important;
+            min-height: 34px !important;
+            padding: 0 8px !important;
+            font-size: 11.5px !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .gsm-bp-section, .gsm-bp-section > div {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            overflow-x: hidden !important;
+          }
+          .gsm-bp-jump-strip {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+          }
           .gsm-bp-card {
             flex: 0 0 calc(100vw - 44px) !important;
             max-width: calc(100vw - 44px) !important;
@@ -2441,6 +2842,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    injectBreakingNewsBanner();
     injectCartDrawerHTML();
     injectAuthModalHTML();
     injectMobileNav();
@@ -2451,6 +2853,7 @@
     ensureNavAuthBtn();
     updateNavCartBadges();
     updateAuthUI();
+    updateCouponUI();
 
     window.addEventListener('goodsoil:authchange', () => {
       updateAuthUI();
@@ -2805,12 +3208,14 @@
     }
 
     // Common initializations across all pages
+    injectBreakingNewsBanner();
     if (typeof window.initMakerBlueprints === 'function') window.initMakerBlueprints();
     if (typeof initCarouselDots === 'function') initCarouselDots();
     if (typeof initGalleryFilters === 'function') initGalleryFilters();
     if (typeof updateNavCartBadges === 'function') updateNavCartBadges();
     if (typeof ensureNavAuthBtn === 'function') ensureNavAuthBtn();
     if (typeof updateAuthUI === 'function') updateAuthUI();
+    updateCouponUI();
     wireUniversalTriggers();
   }
 

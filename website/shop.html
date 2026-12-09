@@ -248,9 +248,15 @@
       <!-- SHOP HERO -->
       <section class="mobile-tight-section"
         style="max-width: 1280px; margin: 0 auto; padding: 36px 24px 16px; display: flex; flex-direction: column; gap: 10px">
-        <div class="desktop-only-block"
-          style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #FFF4D6; color: #8A4B2A; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px">
-          All-Kits STEM Store &middot; Vetted Indian Makers
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <div class="desktop-only-block"
+            style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; background: #FFF4D6; color: #8A4B2A; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px">
+            All-Kits STEM Store &middot; Vetted Indian Makers
+          </div>
+          <button type="button" id="gsm-shop-coupon-pill" onclick="activateSiteCoupon('GOODSOIL10', true)"
+            style="display: inline-flex; align-items: center; gap: 6px; background: #1C1B18; color: #F5B82E; border: 0; font: 800 12px 'DM Sans', sans-serif; padding: 6px 14px; border-radius: 999px; cursor: pointer;">
+            🎉 New Year 15% Coming Soon &middot; Use GOODSOIL10 Now
+          </button>
         </div>
         <h1
           style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 4.5vw, 52px); line-height: 1.05; letter-spacing: -0.03em">
@@ -499,7 +505,7 @@
 
   <!-- Curated Kits Dataset + Good Soil Core -->
   <script src="kits_data.js?v=1"></script>
-  <script src="goodsoil.js?v=13"></script>
+  <script src="goodsoil.js?v=14"></script>
 
   <script>
     (function () {
@@ -615,13 +621,15 @@
                 ${kit.wasPrice ? `<span class="gs-kit-was" style="font-size: 12px; color: #8E8A7F; text-decoration: line-through;">${escHtml(kit.wasPrice)}</span>` : ''}
               </div>
             </div>
-            <a href="${escHtml(kit.link)}" target="_blank" rel="noopener noreferrer" class="kit-ext-btn" title="Opens ${escHtml(kit.domain)} in a new tab">
-              Buy on ${escHtml(vShort)} &nearr;
-            </a>
+            <button type="button" class="kit-cart-btn" onclick="GoodSoilCart.addKitById('${escHtml(kit.id)}')">
+              + Add to Cart
+            </button>
           </div>
           <div class="gs-kit-redirect-meta" style="font-size: 11px; color: #6B675E; display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">&rarr; ${escHtml(kit.domain)}</span>
-            <button type="button" onclick="openKitDetailModal('${escHtml(kit.id)}')" style="border: 0; background: none; color: #1F6B44; font-weight: 700; font-size: 11px; cursor: pointer; padding: 0; text-decoration: underline; flex-shrink: 0;">Info</button>
+            <a href="${escHtml(kit.link)}" target="_blank" rel="noopener noreferrer" class="kit-ext-link-sub" title="Opens ${escHtml(kit.domain)} in a new tab">
+              Buy on ${escHtml(vShort)} &nearr;
+            </a>
+            <button type="button" onclick="openKitDetailModal('${escHtml(kit.id)}')" style="border: 0; background: none; color: #1F6B44; font-weight: 700; font-size: 11px; cursor: pointer; padding: 0; text-decoration: underline; flex-shrink: 0;">Details</button>
           </div>
         </div>
       </article>
@@ -751,9 +759,14 @@
           <div style="font-size: 10.5px; color: #8E8A7F; font-weight: 700; text-transform: uppercase;">Vendor Retail Price</div>
           <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; color: #1F6B44;">${escHtml(kit.priceText)}</div>
         </div>
-        <a href="${escHtml(kit.link)}" target="_blank" rel="noopener noreferrer" style="min-height: 44px; padding: 0 22px; border-radius: 999px; background: #1F6B44; color: #FFFFFF; font: 700 14.5px 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 8px;">
-          Continue to ${escHtml(shortVendorName(kit.vendor))} &nearr;
-        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <button type="button" onclick="GoodSoilCart.addKitById('${escHtml(kit.id)}'); closeKitDetailModal();" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #1F6B44; color: #FFFFFF; font: 800 14px 'DM Sans', sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            + Add to Cart
+          </button>
+          <a href="${escHtml(kit.link)}" target="_blank" rel="noopener noreferrer" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #1C1B18; background: #FFFFFF; color: #1C1B18; font: 700 13.5px 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: 6px;">
+            Vendor Site &nearr;
+          </a>
+        </div>
       </div>
     `;
         modal.style.display = 'flex';
