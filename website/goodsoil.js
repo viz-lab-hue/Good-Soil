@@ -695,25 +695,7 @@
   };
 
   function updateCouponUI() {
-    const bnStatus = document.getElementById('gsm-bn-active-pill');
-    const c = activeCouponCode ? GSM_COUPONS[activeCouponCode] : null;
-    if (bnStatus) {
-      if (c) {
-        bnStatus.textContent = '✓ ' + c.code + ' (' + c.pct + '% Off)';
-        bnStatus.style.background = '#1F6B44';
-        bnStatus.style.color = '#FFFFFF';
-      } else {
-        bnStatus.textContent = 'Use GOODSOIL10 (10%)';
-        bnStatus.style.background = '#F5B82E';
-        bnStatus.style.color = '#1C1B18';
-      }
-    }
-    const shopBadge = document.getElementById('gsm-shop-coupon-pill');
-    if (shopBadge) {
-      shopBadge.textContent = c
-        ? ('✓ Coupon ' + c.code + ' Active (' + c.pct + '% Off)')
-        : '🎉 New Year 15% Coming Soon · Use GOODSOIL10 Now';
-    }
+    // Coupon state syncs cleanly inside cart drawer & checkout via activeCouponCode
   }
 
   function injectBreakingNewsBanner() {
@@ -1603,18 +1585,41 @@
           grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
           gap: 20px;
         }
-        #home-kits-preview {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-          gap: 16px;
-        }
         .gs-cat-scroll {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
           align-items: center;
         }
+        .format-btn {
+          min-height: 40px; padding: 0 18px; border-radius: 999px;
+          border: 1px solid #E2E0D8; font: 700 14px 'DM Sans', sans-serif;
+          cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+        }
+        .format-btn.active { background: #1C1B18; color: #FFFFFF; border-color: #1C1B18; box-shadow: 0 4px 12px rgba(28,27,24,0.16); }
+        .format-btn.inactive { background: #FFFFFF; color: #1C1B18; }
+        .format-btn.inactive:hover { background: #F2F5EF; border-color: #1F6B44; }
+        .age-tab {
+          min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0;
+          font: 700 15px 'DM Sans', sans-serif; cursor: pointer; transition: all 0.2s ease;
+        }
+        .age-tab.active { background: #1C1B18; color: #FFFFFF; box-shadow: 0 4px 14px rgba(28,27,24,0.18); }
+        .age-tab.inactive { background: transparent; color: #1C1B18; }
+        .age-tab.inactive:hover { background: #E7EDE3; }
+        .shop-input, .shop-select {
+          min-height: 44px; border-radius: 999px; border: 1.5px solid #DAD7CE;
+          background: #FFFFFF; color: #1C1B18; font: 500 14px 'DM Sans', sans-serif;
+          padding: 0 18px; outline: none; max-width: 100%;
+        }
+        .shop-input:focus, .shop-select:focus { border-color: #1F6B44; box-shadow: 0 0 0 3px rgba(31,107,68,0.12); }
         .slider-container { position: relative; width: 100%; }
+        .slider-track {
+          display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+          scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 10px 4px 24px;
+          scrollbar-width: none;
+        }
+        .slider-track::-webkit-scrollbar { display: none; }
+        .slider-card { flex: 0 0 340px; scroll-snap-align: start; }
         .slider-arrow {
           position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
           width: 44px; height: 44px; border-radius: 50%;
@@ -1799,17 +1804,25 @@
             flex: 0 0 164px !important;
             max-width: 164px !important;
           }
-          /* Mobile 2-Column Compact Kit Shop & Preview Grids */
-          #live-kit-grid, #home-kits-preview {
+          /* Mobile 2-Column Compact Kit Shop Grid */
+          #live-kit-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             gap: 10px !important;
             width: 100% !important;
             min-width: 0 !important;
           }
-          #live-kit-grid > *, #home-kits-preview > * {
+          #live-kit-grid > * {
             min-width: 0 !important;
             max-width: 100% !important;
           }
+          #shop-hero-section { padding: 10px 14px 4px !important; gap: 6px !important; }
+          #shop-hero-section h1 { font-size: 20px !important; }
+          .shop-hero-sub, .shop-partner-box { display: none !important; }
+          .shop-mobile-bar-actions { display: flex !important; align-items: center; gap: 6px; flex-wrap: nowrap; }
+          .shop-controls-card { padding: 8px 10px !important; gap: 7px !important; border-radius: 16px !important; }
+          .shop-controls-extra { display: none !important; }
+          .shop-controls-extra.open { display: grid !important; }
+          #shop-live-sec { padding: 4px 14px 48px !important; gap: 10px !important; }
           .gs-kit-card {
             padding: 10px !important;
             border-radius: 16px !important;
@@ -2474,21 +2487,6 @@
           border-radius: 4px;
           font-family: ui-monospace, monospace;
         }
-        .gsm-bn-actions {
-          flex-shrink: 0;
-        }
-        .gsm-bn-btn {
-          border: 0;
-          background: #F5B82E;
-          color: #1C1B18;
-          font: 800 11.5px 'DM Sans', sans-serif;
-          padding: 5px 12px;
-          border-radius: 999px;
-          cursor: pointer;
-          white-space: nowrap;
-          transition: transform 0.14s ease, filter 0.14s ease;
-        }
-        .gsm-bn-btn:hover { transform: scale(1.03); filter: brightness(1.05); }
         .kit-cart-btn {
           min-height: 40px;
           padding: 0 14px;
@@ -2520,7 +2518,6 @@
           .gsm-bn-inner { padding: 5px 10px; gap: 8px; }
           .gsm-bn-tag { padding: 2px 7px; font-size: 9.5px; }
           .gsm-bn-marquee-wrap { font-size: 12px; }
-          .gsm-bn-btn { padding: 4px 9px; font-size: 10.5px; }
           .gs-kit-card .kit-cart-btn {
             width: 100% !important;
             min-height: 34px !important;
@@ -3034,7 +3031,7 @@
     const entry = { title: doc.title, html: main.innerHTML, doc: doc };
     pageCache.set(key, entry);
     try {
-      sessionStorage.setItem('gs_pg_v2_' + key, JSON.stringify({ title: doc.title, rawHtml: rawHtml }));
+      sessionStorage.setItem('gs_pg_v17_' + key, JSON.stringify({ title: doc.title, rawHtml: rawHtml }));
     } catch (e) { }
     return entry;
   }
@@ -3042,7 +3039,7 @@
   function getCachedOrStoredPage(key) {
     if (pageCache.has(key)) return pageCache.get(key);
     try {
-      const saved = sessionStorage.getItem('gs_pg_v2_' + key);
+      const saved = sessionStorage.getItem('gs_pg_v17_' + key);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.rawHtml) {
@@ -3208,11 +3205,6 @@
       if (heroInlineVid) {
         heroInlineVid.play().catch(() => { });
       }
-      ensureKitsLoaded(() => {
-        if (typeof window.renderHomepageKitPreview === 'function') {
-          window.renderHomepageKitPreview();
-        }
-      });
     }
 
     // Common initializations across all pages
@@ -3410,6 +3402,15 @@
     });
   }
 
+  // Accessible Enter/Space activation for interactive cards with role="button" tabindex="0"
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const btnCard = e.target && e.target.closest ? e.target.closest('[role="button"][tabindex="0"]') : null;
+    if (!btnCard || btnCard.tagName === 'BUTTON' || btnCard.tagName === 'A') return;
+    e.preventDefault();
+    btnCard.click();
+  });
+
   // Intercept internal link clicks document-wide for instantaneous, flicker-free transitions
   document.addEventListener('click', function (e) {
     const link = e.target.closest('a');
@@ -3558,7 +3559,6 @@
       desc: 'Fires ultrasonic sound pings to map nearby walls and steer around them.',
       steps: ['Mount sonar at front', 'Time ultrasonic echo', 'Turn clear at 15 cm'],
       tags: ['Distance sensing', 'Pulse timing', 'Reactive logic'],
-      reel: ['videos/reel-2.mp4', 'Learn Robotics & Arduino', 'Arduino Uno circuits, breadboard LEDs & ultrasonic rover builds', 'images/reel-2-thumb.jpg'],
       svg: bpStandardProjectSvg({
         extraSvg: `
           <path d="M 152 16 Q 170 6 188 16" fill="none" stroke="#4ADE80" stroke-width="1.5"/>
@@ -3590,7 +3590,6 @@
       desc: 'Spots open flame infrared rays, aims a servo nozzle, and sprays mist.',
       steps: ['Wire IR flame sensor', 'Mount pump + servo arm', 'Code aim & spray loop'],
       tags: ['IR flame spectrum', 'Relay switching', 'Autonomous aim'],
-      reel: ['videos/reel-6.mp4', 'Fire Extinguishing Robot', 'Autonomous Arduino flame-sensing rover with water pump extinguisher', 'images/reel-6-thumb.jpg'],
       svg: bpStandardProjectSvg({
         extraSvg: `
           ${bpNode(115, 22, 110, 30, 'IR FLAME SENSOR', '760–1100 nm DETECTOR', '#F5B82E', '#2A2413', '#FDE047', '#F5B82E')}
@@ -3642,7 +3641,6 @@
       desc: 'Steer metal crawler tracks remotely via RF PCB or Bluetooth phone pad.',
       steps: ['Wire RF / HC-05 link', 'Pair wireless controller', 'Map tank steer speed'],
       tags: ['Serial packets', 'Wireless RF / BT', 'Track steering'],
-      reel: ['videos/reel-5.mp4', 'Mini RC Chain Tank', 'Metal-track micro tank driven by custom wireless PCB remote', 'images/reel-5-thumb.jpg'],
       svg: bpStandardProjectSvg({
         leftTitle: 'TRACK L',
         leftSub: 'GEARBOX',
@@ -3672,7 +3670,6 @@
       desc: 'Snap a micro-servo gripper onto your bot and write blocks to dribble & shoot.',
       steps: ['Snap P0090 servo head', 'Code trigger blocks', 'Drive, grip & kick'],
       tags: ['MicroBlocks / C++', 'Servo PWM', 'Competition bot'],
-      reel: ['videos/reel-4.mp4', 'Football Shooting MicroBot', 'Snap-on servo gripper kicker programmed with MicroBlocks', 'images/reel-4-thumb.jpg'],
       svg: bpStandardProjectSvg({
         brainLabel: 'MICROBLOCKS BRAIN',
         extraSvg: `
