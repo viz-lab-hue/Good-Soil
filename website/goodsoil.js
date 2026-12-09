@@ -727,15 +727,12 @@
     bar.setAttribute('aria-label', 'New Year Discount Breaking News and Coupons');
     bar.innerHTML = `
       <div class="gsm-bn-inner">
-        <span class="gsm-bn-tag"><span class="gsm-bn-dot"></span>BREAKING NEWS</span>
+        <span class="gsm-bn-tag"><span class="gsm-bn-dot"></span><span class="gsm-bn-tag-txt">BREAKING NEWS</span></span>
         <div class="gsm-bn-marquee-wrap">
           <div class="gsm-bn-marquee-track">
-            <span>🎉 NEW YEAR DISCOUNT COMING SOON &mdash; Lock in <strong>15% OFF</strong> STEM Kits &amp; Batches with code <strong class="gsm-bn-code">NEWYEAR15</strong> &nbsp;&bull;&nbsp; Buying today? Use <strong class="gsm-bn-code">GOODSOIL10</strong> for <strong>10% OFF</strong> immediately or wait for the New Year drop on WhatsApp!</span>
-            <span aria-hidden="true">🎉 NEW YEAR DISCOUNT COMING SOON &mdash; Lock in <strong>15% OFF</strong> STEM Kits &amp; Batches with code <strong class="gsm-bn-code">NEWYEAR15</strong> &nbsp;&bull;&nbsp; Buying today? Use <strong class="gsm-bn-code">GOODSOIL10</strong> for <strong>10% OFF</strong> immediately or wait for the New Year drop on WhatsApp!</span>
+            <span>🎉 NEW YEAR DISCOUNT COMING SOON &mdash; <strong>15% OFF</strong> STEM Kits &amp; Batches with code <strong class="gsm-bn-code">NEWYEAR15</strong> &nbsp;&bull;&nbsp; Buying today? Use <strong class="gsm-bn-code">GOODSOIL10</strong> inside Cart for <strong>10% OFF</strong> or reserve New Year pricing via WhatsApp!</span>
+            <span aria-hidden="true">🎉 NEW YEAR DISCOUNT COMING SOON &mdash; <strong>15% OFF</strong> STEM Kits &amp; Batches with code <strong class="gsm-bn-code">NEWYEAR15</strong> &nbsp;&bull;&nbsp; Buying today? Use <strong class="gsm-bn-code">GOODSOIL10</strong> inside Cart for <strong>10% OFF</strong> or reserve New Year pricing via WhatsApp!</span>
           </div>
-        </div>
-        <div class="gsm-bn-actions">
-          <button type="button" id="gsm-bn-active-pill" class="gsm-bn-btn" onclick="activateSiteCoupon(localStorage.getItem('goodsoil_active_coupon_v1') === 'GOODSOIL10' ? 'NEWYEAR15' : 'GOODSOIL10', true)">Use GOODSOIL10 (10%)</button>
         </div>
       </div>
     `;
@@ -1266,7 +1263,7 @@
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#1C1B18"><path d="M8 5.5v13l11-6.5Z"></path></svg>
           </div>
           <div style="position: absolute; bottom: 18px; left: 16px; right: 16px; text-align: center; font-size: 12px; color: #DCEBE2;">
-            Recorded on phone during workshop · Raw file in editing
+            Workshop session preview
           </div>
         </div>
       `;
@@ -1276,7 +1273,7 @@
           <img src="${escapeHtml(poster)}" alt="${escapeHtml(t)}" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.88;">
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);"></div>
           <div style="position: absolute; top: 16px; left: 16px; background: #F5B82E; color: #1C1B18; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 999px;">
-            RECORDED LIVE IN WORKSHOP
+            WORKSHOP HIGHLIGHT
           </div>
           <div style="width: 68px; height: 68px; border-radius: 50%; background: #F5B82E; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(245,184,46,0.3); z-index: 2;">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#1C1B18"><path d="M8 5.5v13l11-6.5Z"></path></svg>
@@ -1289,7 +1286,7 @@
       <div style="position: relative; width: 100%; max-width: ${maxWidth}; background: #1C1B18; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.5); border: 1px solid #3A3832; max-height: 94vh; display: flex; flex-direction: column;">
         <div style="padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2A2925; background: #252420;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="width: 10px; height: 10px; border-radius: 50%; background: #E03E3E; display: inline-block;"></span>
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #F5B82E; display: inline-block;"></span>
             <span style="color: #FFFFFF; font-weight: 700; font-size: 14px; font-family: 'Bricolage Grotesque', sans-serif;">${escapeHtml(t)}</span>
           </div>
           <button type="button" onclick="closeVideoModal()" aria-label="Close video player" style="background: none; border: 0; color: #FFFFFF; font-size: 26px; cursor: pointer; padding: 0 6px; line-height: 1;">&times;</button>
@@ -1775,23 +1772,32 @@
             width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
-            overflow: hidden !important;
+            overflow-x: clip !important;
+            overflow-y: visible !important;
           }
           .slider-track {
             min-width: 0 !important;
             max-width: 100% !important;
+            padding: 10px 6px 18px !important;
+            gap: 14px !important;
+            scroll-padding-left: 6px !important;
           }
-          .slider-arrow { width: 36px !important; height: 36px !important; }
-          .slider-arrow svg { width: 17px !important; height: 17px !important; }
+          .slider-arrow { width: 34px !important; height: 34px !important; }
+          .slider-arrow svg { width: 16px !important; height: 16px !important; }
           .slider-arrow-left {
-            left: 6px !important;
+            left: 2px !important;
           }
           .slider-arrow-right {
-            right: 6px !important;
+            right: 2px !important;
           }
           .slider-card {
-            flex: 0 0 calc(100vw - 44px) !important;
-            max-width: calc(100vw - 44px) !important;
+            flex: 0 0 calc(100% - 12px) !important;
+            max-width: calc(100% - 12px) !important;
+            box-sizing: border-box !important;
+          }
+          #reels-slider .reel-card {
+            flex: 0 0 164px !important;
+            max-width: 164px !important;
           }
           /* Mobile 2-Column Compact Kit Shop & Preview Grids */
           #live-kit-grid, #home-kits-preview {
@@ -2283,11 +2289,12 @@
         }
         .gsm-bp-mat {
           position: relative;
-          background: #C85A32;
+          background: #1F6B44;
           background-image:
-            linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+            linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px);
           background-size: 16px 16px;
+          border: 1.5px solid #1C1B18;
           border-radius: 14px;
           padding: 7px;
           transform: rotate(-0.8deg);
@@ -2445,6 +2452,7 @@
           font-size: 13px;
           line-height: 1.3;
         }
+        .gsm-bp-marquee-noop {}
         .gsm-bn-marquee-track {
           display: flex !important;
           flex-wrap: nowrap !important;
@@ -2453,9 +2461,6 @@
           max-width: none !important;
           gap: 48px;
           animation: gsmBnScroll 26s linear infinite;
-        }
-        #gsm-breaking-news:hover .gsm-bn-marquee-track {
-          animation-play-state: paused;
         }
         @keyframes gsmBnScroll {
           from { transform: translateX(0); }
@@ -2512,7 +2517,9 @@
           white-space: nowrap;
         }
         @media (max-width: 768px) {
-          .gsm-bn-inner { padding: 6px 12px; gap: 8px; }
+          .gsm-bn-inner { padding: 5px 10px; gap: 8px; }
+          .gsm-bn-tag { padding: 2px 7px; font-size: 9.5px; }
+          .gsm-bn-marquee-wrap { font-size: 12px; }
           .gsm-bn-btn { padding: 4px 9px; font-size: 10.5px; }
           .gs-kit-card .kit-cart-btn {
             width: 100% !important;
@@ -2525,7 +2532,7 @@
           .gsm-bp-section, .gsm-bp-section > div {
             max-width: 100% !important;
             min-width: 0 !important;
-            overflow-x: hidden !important;
+            overflow-x: clip !important;
           }
           .gsm-bp-jump-strip {
             width: 100% !important;
@@ -2533,8 +2540,9 @@
             min-width: 0 !important;
           }
           .gsm-bp-card {
-            flex: 0 0 calc(100vw - 44px) !important;
-            max-width: calc(100vw - 44px) !important;
+            flex: 0 0 calc(100% - 12px) !important;
+            max-width: calc(100% - 12px) !important;
+            box-sizing: border-box !important;
             padding: 16px 14px !important;
           }
           .gsm-bp-steps {
@@ -3477,9 +3485,9 @@
       <rect x="0" y="0" width="340" height="206" rx="8" fill="url(#${patId})"/>
       ${inner}
       ${showLegend ? `
-        <line x1="20" y1="191" x2="34" y2="191" stroke="#F06A3E" stroke-width="2.2"/>
+        <line x1="20" y1="191" x2="34" y2="191" stroke="#F5B82E" stroke-width="2.2"/>
         <text x="40" y="194" fill="#B8B4A9" font-size="8.5" font-weight="700">POWER</text>
-        <line x1="100" y1="191" x2="114" y2="191" stroke="#B4F042" stroke-width="2.2"/>
+        <line x1="100" y1="191" x2="114" y2="191" stroke="#4ADE80" stroke-width="2.2"/>
         <text x="120" y="194" fill="#B8B4A9" font-size="8.5" font-weight="700">SIGNAL</text>
         <line x1="184" y1="191" x2="198" y2="191" stroke="#FAF7F0" stroke-width="2.2"/>
         <text x="204" y="194" fill="#B8B4A9" font-size="8.5" font-weight="700">MOTOR / ACTUATOR</text>
@@ -3500,14 +3508,14 @@
 
   function bpStandardProjectSvg(spec) {
     const hub = `
-      <rect x="116" y="79" width="108" height="62" rx="7" fill="#1F1E1A" stroke="#FAF7F0" stroke-width="1.4"/>
-      <rect x="124" y="86" width="92" height="21" rx="4" fill="#252420" stroke="#7A766D" stroke-width="1"/>
-      <text x="170" y="100" text-anchor="middle" fill="#FAF7F0" font-size="9.5" font-weight="800">${spec.brainLabel || 'ARDUINO BRAIN'}</text>
-      <rect x="124" y="111" width="92" height="19" rx="4" fill="#332119" stroke="#F06A3E" stroke-width="1.1"/>
-      <text x="170" y="124" text-anchor="middle" fill="#F99B78" font-size="8.5" font-weight="800">${spec.driverLabel || 'MOTOR DRIVER'}</text>
-      <text x="170" y="138" text-anchor="middle" fill="#8E8A7F" font-size="7">GOOD SOIL CORE</text>
-      <path d="M 80 42 L 106 42 L 106 94 L 116 94" fill="none" stroke="#F06A3E" stroke-width="1.8"/>
-      ${bpNode(16, 26, 64, 30, spec.pwrTitle || '7-12 V', spec.pwrSub || 'BATTERY', '#F06A3E', '#2D1D16', '#F99B78')}
+      <rect x="116" y="79" width="108" height="62" rx="7" fill="#18211B" stroke="#4ADE80" stroke-width="1.4"/>
+      <rect x="124" y="86" width="92" height="21" rx="4" fill="#1F6B44" stroke="#86EFAC" stroke-width="1"/>
+      <text x="170" y="100" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">${spec.brainLabel || 'ARDUINO BRAIN'}</text>
+      <rect x="124" y="111" width="92" height="19" rx="4" fill="#2A2413" stroke="#F5B82E" stroke-width="1.1"/>
+      <text x="170" y="124" text-anchor="middle" fill="#FDE047" font-size="8.5" font-weight="800">${spec.driverLabel || 'MOTOR DRIVER'}</text>
+      <text x="170" y="138" text-anchor="middle" fill="#86EFAC" font-size="7">GOOD SOIL CORE</text>
+      <path d="M 80 42 L 106 42 L 106 94 L 116 94" fill="none" stroke="#F5B82E" stroke-width="1.8"/>
+      ${bpNode(16, 26, 64, 30, spec.pwrTitle || '7-12 V', spec.pwrSub || 'BATTERY', '#F5B82E', '#2A2413', '#FDE047')}
       <line x1="116" y1="112" x2="72" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
       <line x1="224" y1="112" x2="268" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
       ${bpNode(12, 95, 60, 34, spec.leftTitle || 'MOTOR L', spec.leftSub || 'CHASSIS', '#8E8A7F')}
@@ -3528,15 +3536,15 @@
       tags: ['Analog sensing', 'PID control', 'PWM drive'],
       svg: bpStandardProjectSvg({
         extraSvg: `
-          ${bpNode(110, 16, 120, 34, '8-CH IR SENSOR ARRAY', 'O  O  O  O  O  O  O  O', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
-          <path d="M130 50 L142 79 M146 50 L153 79 M162 50 L164 79 M178 50 L176 79 M194 50 L187 79 M210 50 L198 79" stroke="#B4F042" stroke-width="1.4"/>
-          <path d="M138 141 L138 154 M202 141 L202 154" stroke="#B4F042" stroke-width="1.4"/>
+          ${bpNode(110, 16, 120, 34, '8-CH IR SENSOR ARRAY', 'O  O  O  O  O  O  O  O', '#4ADE80', '#16281E', '#D9F99D', '#4ADE80')}
+          <path d="M130 50 L142 79 M146 50 L153 79 M162 50 L164 79 M178 50 L176 79 M194 50 L187 79 M210 50 L198 79" stroke="#4ADE80" stroke-width="1.4"/>
+          <path d="M138 141 L138 154 M202 141 L202 154" stroke="#4ADE80" stroke-width="1.4"/>
           <circle cx="138" cy="164" r="10" fill="#22201C" stroke="#7A766D" stroke-width="1.1"/>
           <text x="138" y="167" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">L</text>
           <circle cx="202" cy="164" r="10" fill="#22201C" stroke="#7A766D" stroke-width="1.1"/>
           <text x="202" y="167" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">R</text>
           <text x="170" y="167" text-anchor="middle" fill="#A6A195" font-size="7">CALIBRATE</text>
-          <path d="M 266 164 Q 284 146 300 160 T 326 154" fill="none" stroke="#FAF7F0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 266 164 Q 284 146 300 160 T 326 154" fill="none" stroke="#F5B82E" stroke-width="3" stroke-linecap="round"/>
           <text x="296" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">THE TRACK</text>
         `
       })
@@ -3553,22 +3561,22 @@
       reel: ['videos/reel-2.mp4', 'Learn Robotics & Arduino', 'Arduino Uno circuits, breadboard LEDs & ultrasonic rover builds', 'images/reel-2-thumb.jpg'],
       svg: bpStandardProjectSvg({
         extraSvg: `
-          <path d="M 152 16 Q 170 6 188 16" fill="none" stroke="#B4F042" stroke-width="1.5"/>
-          <path d="M 158 21 Q 170 14 182 21" fill="none" stroke="#B4F042" stroke-width="1.5"/>
-          <rect x="132" y="25" width="76" height="28" rx="5" fill="#22201C" stroke="#B4F042" stroke-width="1.35"/>
-          <circle cx="150" cy="39" r="8" fill="#181714" stroke="#B4F042" stroke-width="1.2"/>
-          <circle cx="190" cy="39" r="8" fill="#181714" stroke="#B4F042" stroke-width="1.2"/>
-          <text x="216" y="42" text-anchor="start" fill="#A6A195" font-size="8" font-weight="700">HC-SR04</text>
-          <line x1="146" y1="53" x2="152" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
-          <line x1="162" y1="53" x2="164" y2="79" stroke="#B4F042" stroke-width="1.5"/>
-          <line x1="184" y1="53" x2="178" y2="79" stroke="#B4F042" stroke-width="1.5"/>
-          <line x1="194" y1="53" x2="188" y2="79" stroke="#B4F042" stroke-width="1.5"/>
-          <line x1="170" y1="141" x2="170" y2="155" stroke="#B4F042" stroke-width="1.5"/>
-          <circle cx="170" cy="160" r="6" fill="#F06A3E"/>
+          <path d="M 152 16 Q 170 6 188 16" fill="none" stroke="#4ADE80" stroke-width="1.5"/>
+          <path d="M 158 21 Q 170 14 182 21" fill="none" stroke="#4ADE80" stroke-width="1.5"/>
+          <rect x="132" y="25" width="76" height="28" rx="5" fill="#16281E" stroke="#4ADE80" stroke-width="1.35"/>
+          <circle cx="150" cy="39" r="8" fill="#181714" stroke="#4ADE80" stroke-width="1.2"/>
+          <circle cx="190" cy="39" r="8" fill="#181714" stroke="#4ADE80" stroke-width="1.2"/>
+          <text x="216" y="42" text-anchor="start" fill="#86EFAC" font-size="8" font-weight="700">HC-SR04</text>
+          <line x1="146" y1="53" x2="152" y2="79" stroke="#F5B82E" stroke-width="1.5"/>
+          <line x1="162" y1="53" x2="164" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
+          <line x1="184" y1="53" x2="178" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
+          <line x1="194" y1="53" x2="188" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
+          <line x1="170" y1="141" x2="170" y2="155" stroke="#4ADE80" stroke-width="1.5"/>
+          <circle cx="170" cy="160" r="6" fill="#F5B82E"/>
           <text x="170" y="176" text-anchor="middle" fill="#A6A195" font-size="7.5">ALERT LED</text>
           <rect x="262" y="148" width="22" height="14" rx="3" fill="#22201C" stroke="#FAF7F0" stroke-width="1.1"/>
-          <path d="M 290 150 Q 296 155 290 160 M 295 147 Q 303 155 295 163" fill="none" stroke="#B4F042" stroke-width="1.3"/>
-          <rect x="310" y="142" width="5" height="24" rx="1" fill="#FAF7F0"/>
+          <path d="M 290 150 Q 296 155 290 160 M 295 147 Q 303 155 295 163" fill="none" stroke="#4ADE80" stroke-width="1.3"/>
+          <rect x="310" y="142" width="5" height="24" rx="1" fill="#F5B82E"/>
           <text x="292" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">15 CM → TURN</text>
         `
       })
@@ -3585,14 +3593,14 @@
       reel: ['videos/reel-6.mp4', 'Fire Extinguishing Robot', 'Autonomous Arduino flame-sensing rover with water pump extinguisher', 'images/reel-6-thumb.jpg'],
       svg: bpStandardProjectSvg({
         extraSvg: `
-          ${bpNode(115, 22, 110, 30, 'IR FLAME SENSOR', '760–1100 nm DETECTOR', '#F5B82E', '#242016', '#FDE68A', '#F5B82E')}
-          <line x1="142" y1="52" x2="148" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
-          <line x1="170" y1="52" x2="170" y2="79" stroke="#B4F042" stroke-width="1.5"/>
-          <line x1="196" y1="52" x2="192" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          ${bpNode(115, 22, 110, 30, 'IR FLAME SENSOR', '760–1100 nm DETECTOR', '#F5B82E', '#2A2413', '#FDE047', '#F5B82E')}
+          <line x1="142" y1="52" x2="148" y2="79" stroke="#F5B82E" stroke-width="1.5"/>
+          <line x1="170" y1="52" x2="170" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
+          <line x1="196" y1="52" x2="192" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
           <line x1="170" y1="141" x2="170" y2="152" stroke="#FAF7F0" stroke-width="1.6"/>
-          ${bpNode(118, 152, 104, 24, '5V PUMP + SERVO', 'RELAY WATER NOZZLE', '#60A5FA', '#182230', '#BFDBFE', '#93C5FD')}
-          <path d="M 278 164 C 276 154 282 146 286 142 C 288 150 293 156 290 164 Z" fill="#F06A3E"/>
-          <path d="M 300 156 Q 312 148 324 152 M 300 159 Q 313 158 325 162" fill="none" stroke="#60A5FA" stroke-width="1.4" stroke-dasharray="2 2"/>
+          ${bpNode(118, 152, 104, 24, '5V PUMP + SERVO', 'RELAY WATER NOZZLE', '#4ADE80', '#16281E', '#D9F99D', '#86EFAC')}
+          <path d="M 278 164 C 276 154 282 146 286 142 C 288 150 293 156 290 164 Z" fill="#F5B82E"/>
+          <path d="M 300 156 Q 312 148 324 152 M 300 159 Q 313 158 325 162" fill="none" stroke="#4ADE80" stroke-width="1.4" stroke-dasharray="2 2"/>
           <text x="298" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">FLAME → SPRAY</text>
         `
       })
@@ -3607,21 +3615,21 @@
       steps: ['Probe soil or LDR sensor', 'Set analog threshold', 'Trigger pump / lamp relay'],
       tags: ['Voltage dividers', 'Threshold logic', 'Agri-tech automation'],
       svg: bpSvgWrap(`
-        <rect x="116" y="79" width="108" height="62" rx="7" fill="#1F1E1A" stroke="#FAF7F0" stroke-width="1.4"/>
-        <text x="170" y="106" text-anchor="middle" fill="#FAF7F0" font-size="10" font-weight="800">ARDUINO BRAIN</text>
+        <rect x="116" y="79" width="108" height="62" rx="7" fill="#18211B" stroke="#4ADE80" stroke-width="1.4"/>
+        <text x="170" y="106" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">ARDUINO BRAIN</text>
         <text x="170" y="121" text-anchor="middle" fill="#F5B82E" font-size="8" font-weight="700">ANALOG A0 / A1</text>
-        <text x="170" y="134" text-anchor="middle" fill="#8E8A7F" font-size="7">IF DRY &lt; 30% → RELAY</text>
-        <path d="M 80 42 L 106 42 L 106 94 L 116 94" fill="none" stroke="#F06A3E" stroke-width="1.8"/>
-        ${bpNode(16, 26, 64, 30, '5-9 V', 'USB / CELL', '#F06A3E', '#2D1D16', '#F99B78')}
-        ${bpNode(115, 22, 110, 32, 'SOIL PROBE + LDR', 'MOISTURE & DUSK', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
-        <line x1="150" y1="54" x2="154" y2="79" stroke="#B4F042" stroke-width="1.6"/>
-        <line x1="190" y1="54" x2="186" y2="79" stroke="#B4F042" stroke-width="1.6"/>
+        <text x="170" y="134" text-anchor="middle" fill="#86EFAC" font-size="7">IF DRY &lt; 30% → RELAY</text>
+        <path d="M 80 42 L 106 42 L 106 94 L 116 94" fill="none" stroke="#F5B82E" stroke-width="1.8"/>
+        ${bpNode(16, 26, 64, 30, '5-9 V', 'USB / CELL', '#F5B82E', '#2A2413', '#FDE047')}
+        ${bpNode(115, 22, 110, 32, 'SOIL PROBE + LDR', 'MOISTURE & DUSK', '#4ADE80', '#16281E', '#D9F99D', '#4ADE80')}
+        <line x1="150" y1="54" x2="154" y2="79" stroke="#4ADE80" stroke-width="1.6"/>
+        <line x1="190" y1="54" x2="186" y2="79" stroke="#4ADE80" stroke-width="1.6"/>
         <line x1="116" y1="112" x2="78" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
         <line x1="224" y1="112" x2="262" y2="112" stroke="#FAF7F0" stroke-width="1.8"/>
-        ${bpNode(12, 94, 66, 36, 'WATER PUMP', 'DUSK RELAY', '#60A5FA', '#182230', '#BFDBFE')}
-        ${bpNode(262, 94, 66, 36, 'GLOW LAMP', 'ALERT BUZZER', '#F5B82E', '#252014', '#FDE68A')}
+        ${bpNode(12, 94, 66, 36, 'WATER PUMP', 'DUSK RELAY', '#4ADE80', '#16281E', '#D9F99D')}
+        ${bpNode(262, 94, 66, 36, 'GLOW LAMP', 'ALERT BUZZER', '#F5B82E', '#2A2413', '#FDE047')}
         <rect x="272" y="148" width="44" height="16" rx="4" fill="#22201C" stroke="#7A766D"/>
-        <rect x="275" y="151" width="16" height="10" rx="2" fill="#B4F042"/>
+        <rect x="275" y="151" width="16" height="10" rx="2" fill="#4ADE80"/>
         <text x="294" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">DRY &lt; 30% → ON</text>
       `)
     },
@@ -3641,16 +3649,16 @@
         rightTitle: 'TRACK R',
         rightSub: 'GEARBOX',
         extraSvg: `
-          ${bpNode(128, 22, 84, 30, 'RF / HC-05 LINK', '2.4G / SERIAL RX', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
-          <path d="M 218 26 Q 228 37 218 48 M 225 22 Q 238 37 225 52" fill="none" stroke="#B4F042" stroke-width="1.4"/>
-          ${bpNode(260, 20, 44, 42, 'REMOTE', 'PCB PAD', '#7A766D')}
-          <line x1="146" y1="52" x2="152" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
-          <line x1="168" y1="52" x2="168" y2="79" stroke="#B4F042" stroke-width="1.5"/>
-          <line x1="192" y1="52" x2="188" y2="79" stroke="#B4F042" stroke-width="1.5"/>
-          <line x1="170" y1="141" x2="170" y2="154" stroke="#B4F042" stroke-width="1.5"/>
-          <circle cx="170" cy="160" r="6" fill="#F06A3E"/>
+          ${bpNode(128, 22, 84, 30, 'RF / HC-05 LINK', '2.4G / SERIAL RX', '#4ADE80', '#16281E', '#D9F99D', '#4ADE80')}
+          <path d="M 218 26 Q 228 37 218 48 M 225 22 Q 238 37 225 52" fill="none" stroke="#4ADE80" stroke-width="1.4"/>
+          ${bpNode(260, 20, 44, 42, 'REMOTE', 'PCB PAD', '#F5B82E', '#2A2413', '#FDE047')}
+          <line x1="146" y1="52" x2="152" y2="79" stroke="#F5B82E" stroke-width="1.5"/>
+          <line x1="168" y1="52" x2="168" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
+          <line x1="192" y1="52" x2="188" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
+          <line x1="170" y1="141" x2="170" y2="154" stroke="#4ADE80" stroke-width="1.5"/>
+          <circle cx="170" cy="160" r="6" fill="#F5B82E"/>
           <text x="170" y="176" text-anchor="middle" fill="#A6A195" font-size="7.5">LINKED</text>
-          <path d="M 288 144 h 10 v 8 h 8 v 10 h -8 v 8 h -10 v -8 h -8 v -10 h 8 z" fill="none" stroke="#8E8A7F" stroke-width="1.4"/>
+          <path d="M 288 144 h 10 v 8 h 8 v 10 h -8 v 8 h -10 v -8 h -8 v -10 h 8 z" fill="none" stroke="#F5B82E" stroke-width="1.4"/>
           <text x="293" y="179" text-anchor="middle" fill="#8E8A7F" font-size="7">D-PAD CTRL</text>
         `
       })
@@ -3668,19 +3676,19 @@
       svg: bpStandardProjectSvg({
         brainLabel: 'MICROBLOCKS BRAIN',
         extraSvg: `
-          ${bpNode(118, 22, 104, 30, 'MICRO SERVO P0090', 'GRIPPER + KICKER', '#B4F042', '#1C2217', '#D9F99D', '#B4F042')}
-          <line x1="148" y1="52" x2="152" y2="79" stroke="#F06A3E" stroke-width="1.5"/>
-          <line x1="172" y1="52" x2="172" y2="79" stroke="#B4F042" stroke-width="1.5"/>
+          ${bpNode(118, 22, 104, 30, 'MICRO SERVO P0090', 'GRIPPER + KICKER', '#4ADE80', '#16281E', '#D9F99D', '#4ADE80')}
+          <line x1="148" y1="52" x2="152" y2="79" stroke="#F5B82E" stroke-width="1.5"/>
+          <line x1="172" y1="52" x2="172" y2="79" stroke="#4ADE80" stroke-width="1.5"/>
           <line x1="192" y1="52" x2="188" y2="79" stroke="#FAF7F0" stroke-width="1.5"/>
-          <circle cx="142" cy="160" r="8" fill="#22201C" stroke="#B4F042" stroke-width="1.1"/>
+          <circle cx="142" cy="160" r="8" fill="#16281E" stroke="#4ADE80" stroke-width="1.1"/>
           <text x="142" y="163" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">A</text>
-          <circle cx="198" cy="160" r="8" fill="#22201C" stroke="#B4F042" stroke-width="1.1"/>
+          <circle cx="198" cy="160" r="8" fill="#16281E" stroke="#4ADE80" stroke-width="1.1"/>
           <text x="198" y="163" text-anchor="middle" fill="#FAF7F0" font-size="7.5" font-weight="700">B</text>
-          <line x1="142" y1="141" x2="142" y2="152" stroke="#B4F042" stroke-width="1.4"/>
-          <line x1="198" y1="141" x2="198" y2="152" stroke="#B4F042" stroke-width="1.4"/>
+          <line x1="142" y1="141" x2="142" y2="152" stroke="#4ADE80" stroke-width="1.4"/>
+          <line x1="198" y1="141" x2="198" y2="152" stroke="#4ADE80" stroke-width="1.4"/>
           <text x="170" y="176" text-anchor="middle" fill="#A6A195" font-size="7">ONBOARD BTNS</text>
-          <circle cx="282" cy="156" r="8" fill="#FAF7F0"/>
-          <path d="M 294 156 L 314 150 M 310 147 L 315 150 L 311 154" stroke="#B4F042" stroke-width="1.6" fill="none"/>
+          <circle cx="282" cy="156" r="8" fill="#F5B82E"/>
+          <path d="M 294 156 L 314 150 M 310 147 L 315 150 L 311 154" stroke="#4ADE80" stroke-width="1.6" fill="none"/>
           <rect x="318" y="143" width="6" height="22" fill="none" stroke="#FAF7F0" stroke-width="1.4"/>
           <text x="298" y="176" text-anchor="middle" fill="#8E8A7F" font-size="7">KICK → GOAL</text>
         `
@@ -3707,7 +3715,7 @@
         </div>
         <div>
           <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 27px; line-height: 1.02; letter-spacing: -0.02em; color: #1C1B18;">ONE BOARD.</h3>
-          <div style="display: inline-block; margin-top: 4px; background: #C85A32; color: #FFFFFF; border: 2px solid #1C1B18; box-shadow: 3px 3px 0 #1C1B18; padding: 2px 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.05;">20+ REAL BUILDS</div>
+          <div style="display: inline-block; margin-top: 4px; background: #1F6B44; color: #F5B82E; border: 2px solid #1C1B18; box-shadow: 3px 3px 0 #1C1B18; padding: 2px 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.05;">20+ REAL BUILDS</div>
         </div>
         <div class="gsm-bp-mat" style="margin-top: 2px;">
           <span class="gsm-bp-tape-l"></span>
@@ -3728,18 +3736,18 @@
               <!-- Carrier Board PCB -->
               <rect x="122" y="38" width="96" height="84" rx="7" fill="#1F6B44" stroke="#F5B82E" stroke-width="1.4"/>
               <!-- Screw Terminals -->
-              <rect x="115" y="46" width="12" height="18" rx="2" fill="#22C55E" stroke="#1C1B18"/>
-              <rect x="115" y="92" width="12" height="18" rx="2" fill="#22C55E" stroke="#1C1B18"/>
-              <rect x="213" y="92" width="12" height="18" rx="2" fill="#22C55E" stroke="#1C1B18"/>
+              <rect x="115" y="46" width="12" height="18" rx="2" fill="#4ADE80" stroke="#1C1B18"/>
+              <rect x="115" y="92" width="12" height="18" rx="2" fill="#4ADE80" stroke="#1C1B18"/>
+              <rect x="213" y="92" width="12" height="18" rx="2" fill="#4ADE80" stroke="#1C1B18"/>
               <!-- Arduino Nano Module -->
-              <rect x="134" y="45" width="72" height="28" rx="4" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1"/>
+              <rect x="134" y="45" width="72" height="28" rx="4" fill="#143A26" stroke="#86EFAC" stroke-width="1"/>
               <rect x="158" y="51" width="16" height="16" rx="2" fill="#181714"/>
-              <rect x="196" y="53" width="12" height="12" rx="2" fill="#D4CFC4"/>
+              <rect x="196" y="53" width="12" height="12" rx="2" fill="#F5B82E"/>
               <text x="170" y="69" text-anchor="middle" fill="#FFFFFF" font-size="6.5" font-weight="800" font-family="monospace">ARDUINO BRAIN</text>
               <!-- Motor Driver Module -->
-              <rect x="136" y="82" width="54" height="30" rx="4" fill="#B91C1C" stroke="#FCA5A5" stroke-width="1"/>
+              <rect x="136" y="82" width="54" height="30" rx="4" fill="#2A2413" stroke="#F5B82E" stroke-width="1"/>
               <rect x="154" y="90" width="18" height="14" rx="2" fill="#181714"/>
-              <text x="163" y="109" text-anchor="middle" fill="#FFFFFF" font-size="6" font-weight="800" font-family="monospace">MOTOR DRIVER</text>
+              <text x="163" y="109" text-anchor="middle" fill="#FDE047" font-size="6" font-weight="800" font-family="monospace">MOTOR DRIVER</text>
               <!-- Status LED Glow -->
               <circle cx="201" cy="90" r="4" fill="#F5B82E"/>
               <circle cx="201" cy="90" r="9" fill="#F5B82E" opacity="0.25"/>
@@ -3763,26 +3771,26 @@
       ${bpNode(16, 16, 70, 32, 'BATTERY', '7–12 V PACK', '#7A766D')}
       ${bpNode(96, 16, 62, 32, 'SWITCH', 'ON / OFF', '#7A766D')}
       ${bpNode(168, 16, 68, 32, 'DIODE', 'SAFE POLARITY', '#7A766D')}
-      ${bpNode(246, 16, 78, 32, '5 V REG', 'CLEAN OUTPUT', '#F06A3E', '#2D1D16', '#F99B78')}
+      ${bpNode(246, 16, 78, 32, '5 V REG', 'CLEAN OUTPUT', '#F5B82E', '#2A2413', '#FDE047')}
       <line x1="86" y1="32" x2="96" y2="32" stroke="#FAF7F0" stroke-width="1.3"/>
       <line x1="158" y1="32" x2="168" y2="32" stroke="#FAF7F0" stroke-width="1.3"/>
       <line x1="236" y1="32" x2="246" y2="32" stroke="#FAF7F0" stroke-width="1.3"/>
-      <path d="M 46 48 L 46 130" stroke="#F06A3E" stroke-width="1.7"/>
-      <text x="54" y="92" fill="#F06A3E" font-size="8" font-weight="800">VM</text>
-      <path d="M 284 48 L 284 90 L 236 90" fill="none" stroke="#F06A3E" stroke-width="1.7"/>
-      <text x="292" y="75" fill="#F06A3E" font-size="8" font-weight="800">5 V</text>
-      ${bpNode(104, 72, 132, 36, 'ARDUINO BRAIN', 'ATmega328P · 16 MHz', '#F06A3E', '#2D1D16', '#FAF7F0', '#F99B78')}
-      <path d="M 122 108 L 122 120 L 68 120 L 68 130" fill="none" stroke="#B4F042" stroke-width="1.5"/>
-      <text x="94" y="116" text-anchor="middle" fill="#B4F042" font-size="7.5" font-weight="700">PWM + DIR</text>
-      <line x1="170" y1="108" x2="170" y2="130" stroke="#B4F042" stroke-width="1.5"/>
-      <text x="199" y="122" fill="#B4F042" font-size="7.5" font-weight="700">SIGNAL BUS</text>
-      <path d="M 220 108 L 220 120 L 278 120 L 278 130" fill="none" stroke="#B4F042" stroke-width="1.5"/>
-      ${bpNode(16, 130, 102, 32, 'MOTOR DRIVER', 'L298N / TB6612', '#F06A3E', '#2D1D16', '#F99B78')}
+      <path d="M 46 48 L 46 130" stroke="#F5B82E" stroke-width="1.7"/>
+      <text x="54" y="92" fill="#F5B82E" font-size="8" font-weight="800">VM</text>
+      <path d="M 284 48 L 284 90 L 236 90" fill="none" stroke="#F5B82E" stroke-width="1.7"/>
+      <text x="292" y="75" fill="#F5B82E" font-size="8" font-weight="800">5 V</text>
+      ${bpNode(104, 72, 132, 36, 'ARDUINO BRAIN', 'ATmega328P · 16 MHz', '#4ADE80', '#16281E', '#FFFFFF', '#FDE047')}
+      <path d="M 122 108 L 122 120 L 68 120 L 68 130" fill="none" stroke="#4ADE80" stroke-width="1.5"/>
+      <text x="94" y="116" text-anchor="middle" fill="#4ADE80" font-size="7.5" font-weight="700">PWM + DIR</text>
+      <line x1="170" y1="108" x2="170" y2="130" stroke="#4ADE80" stroke-width="1.5"/>
+      <text x="199" y="122" fill="#4ADE80" font-size="7.5" font-weight="700">SIGNAL BUS</text>
+      <path d="M 220 108 L 220 120 L 278 120 L 278 130" fill="none" stroke="#4ADE80" stroke-width="1.5"/>
+      ${bpNode(16, 130, 102, 32, 'MOTOR DRIVER', 'L298N / TB6612', '#F5B82E', '#2A2413', '#FDE047')}
       ${bpNode(124, 130, 96, 32, 'A0–A5 · D2–D13', '5V + GND PINS', '#7A766D')}
       ${bpNode(228, 130, 96, 32, 'USB + I/O BUS', 'BLOCKS / C++ / RF', '#7A766D')}
       ${bpNode(16, 169, 48, 25, 'MTR L', '', '#8E8A7F')}
       ${bpNode(70, 169, 48, 25, 'MTR R', '', '#8E8A7F')}
-      ${bpNode(124, 169, 96, 25, 'IR · SONAR · FLAME', '', '#B4F042', '#1C2217', '#D9F99D')}
+      ${bpNode(124, 169, 96, 25, 'IR · SONAR · FLAME', '', '#4ADE80', '#16281E', '#D9F99D')}
       ${bpNode(228, 169, 96, 25, 'LED · SERVO · PUMP', '', '#8E8A7F')}
     `, false);
 
@@ -3866,7 +3874,7 @@
       <div class="gsm-bp-card" data-bp-index="${cardIdx}">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
           <span class="gsm-bp-pill">YOUR TURN</span>
-          <span class="gsm-bp-num" style="background: #C85A32;">GO</span>
+          <span class="gsm-bp-num" style="background: #F5B82E; color: #1C1B18;">GO</span>
         </div>
         <div>
           <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em; color: #1C1B18;">START <span style="background: #F5B82E; padding: 0 6px;">BUILDING.</span></h3>
