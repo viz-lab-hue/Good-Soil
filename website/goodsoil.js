@@ -3827,13 +3827,6 @@
   }
 
   function buildProjectCardHTML(p, cardIdx) {
-    const reelBtn = p.reel ? `
-      <button type="button" onclick="openVideoModal('${p.reel[0]}', '${p.reel[1].replace(/'/g, "\\'")}', '${p.reel[2].replace(/'/g, "\\'")}', true, '${p.reel[3]}')"
-        style="margin-top: 2px; min-height: 36px; width: 100%; border-radius: 999px; border: 1.5px solid #1C1B18; background: #F5B82E; color: #1C1B18; font: 800 12.5px 'DM Sans', sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 2px 2px 0 #1C1B18;">
-        <span>&#9654; Watch Real Build Reel</span>
-      </button>
-    ` : '';
-
     return `
       <div class="gsm-bp-card" data-bp-index="${cardIdx}">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
@@ -3864,7 +3857,6 @@
           <span class="gsm-bp-pill" style="font-size: 10px; padding: 2px 7px;">YOU LEARN</span>
           ${p.tags.map(t => `<span class="gsm-bp-tag">${t}</span>`).join('')}
         </div>
-        ${reelBtn}
       </div>
     `;
   }
