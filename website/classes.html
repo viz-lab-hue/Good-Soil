@@ -29,16 +29,21 @@
       box-sizing: border-box;
     }
 
-    html,
-    body {
-      overflow-x: hidden !important;
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+      overflow-x: clip !important;
       width: 100% !important;
-      max-width: 100vw !important;
+      max-width: 100% !important;
       position: relative !important;
+      scroll-behavior: smooth;
     }
 
-    html {
-      scroll-behavior: smooth;
+    body {
+      overflow-x: clip !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      position: relative !important;
     }
 
     body {
@@ -140,9 +145,9 @@
 
       html,
       body {
-        overflow-x: hidden !important;
+        overflow-x: clip !important;
         width: 100% !important;
-        max-width: 100vw !important;
+        max-width: 100% !important;
       }
 
       * {
@@ -300,12 +305,10 @@
     @keyframes smoothPageEnter {
       from {
         opacity: 0.92;
-        transform: translateY(4px);
       }
 
       to {
         opacity: 1;
-        transform: translateY(0);
       }
     }
 
@@ -509,7 +512,7 @@
                 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -0.03em;">
                 Upcoming batches</h2>
               <p style="margin: 0; font-size: 16px; color: #4A4740; line-height: 1.5;">New batch dates are being
-                scheduled for Delhi NCR centres. Slide to browse upcoming cohorts and join the waitlist on WhatsApp.</p>
+                scheduled for Bangalore centres. Slide to browse upcoming cohorts and join the waitlist on WhatsApp.</p>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
               <span
@@ -544,7 +547,7 @@
                   <h3
                     style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #1C1B18;">
                     Glider &amp; Flight Lab</h3>
-                  <div style="font-size: 14px; color: #55524A; margin-top: 4px;">Weekend Cohort · New Delhi Centre</div>
+                  <div style="font-size: 14px; color: #55524A; margin-top: 4px;">Weekend Cohort · Bangalore Centre</div>
                 </div>
                 <div
                   style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #8A4B2A; background: #FFF4D6; padding: 6px 12px; border-radius: 999px; width: fit-content;">
@@ -581,7 +584,7 @@
                   <h3
                     style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #1C1B18;">
                     RoboRover Autonomous Lab</h3>
-                  <div style="font-size: 14px; color: #55524A; margin-top: 4px;">Weekend Cohort · South Delhi Centre
+                  <div style="font-size: 14px; color: #55524A; margin-top: 4px;">Weekend Cohort · South Bangalore Centre
                   </div>
                 </div>
                 <div
@@ -619,7 +622,7 @@
                   <h3
                     style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #1C1B18;">
                     Quadcopter Drone Build</h3>
-                  <div style="font-size: 14px; color: #55524A; margin-top: 4px;">Weekend Cohort · South Delhi Lab</div>
+                  <div style="font-size: 14px; color: #55524A; margin-top: 4px;">Weekend Cohort · South Bangalore Lab</div>
                 </div>
                 <div
                   style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #8A4B2A; background: #FFF4D6; padding: 6px 12px; border-radius: 999px; width: fit-content;">
@@ -829,7 +832,7 @@
               <div style="display: flex; flex-direction: column; gap: 10px"><span
                   style="font-weight: 700; color: #FFFFFF">Say hello</span><span style="color: #B8B4A9">+91 91870
                   32123</span><span style="color: #B8B4A9">info@goodsoilmakers.com</span><span
-                  style="color: #B8B4A9">New Delhi, India</span></div>
+                  style="color: #B8B4A9">Bangalore, India</span></div>
             </div>
           </div>
           <div
@@ -1085,7 +1088,7 @@ Please confirm availability and upcoming batch dates. Thank you!`;
     });
   </script>
 
-  <script src="goodsoil.js?v=17"></script>
+  <script src="goodsoil.js?v=18"></script>
 </body>
 
 </html>

@@ -1222,7 +1222,7 @@
     }
 
     const t = title || 'Good Soil Makers Hands-On Workshop Reel';
-    const c = caption || 'Filmed live on location at Good Soil Makers Centre, New Delhi';
+    const c = caption || 'Filmed live on location at Good Soil Makers Centre, Bangalore';
     const vertical = typeof isVertical === 'boolean' ? isVertical : Boolean(videoSrc && (videoSrc.includes('reel') || videoSrc.includes('vertical')));
     const poster = posterSrc || 'images/hero-workshop.jpg';
 
@@ -1493,25 +1493,20 @@
         #page-content {
           display: block;
           min-height: calc(100vh - 68px);
-          transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+          overflow-x: clip;
+          transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .gs-page-leaving {
           opacity: 0 !important;
-          transform: translateY(6px) !important;
-          will-change: opacity, transform;
-          transition: opacity 0.13s cubic-bezier(0.4, 0, 1, 1), transform 0.13s cubic-bezier(0.4, 0, 1, 1) !important;
+          transition: opacity 0.12s cubic-bezier(0.4, 0, 1, 1) !important;
         }
         .gs-page-prep-enter {
           opacity: 0 !important;
-          transform: translateY(10px) !important;
-          will-change: opacity, transform;
           transition: none !important;
         }
         .gs-page-entering {
           opacity: 1 !important;
-          transform: translateY(0) !important;
-          will-change: opacity, transform;
-          transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+          transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
         #cart-drawer.gs-sheet-open {
           transform: translateX(0) !important;
@@ -1640,9 +1635,16 @@
           box-sizing: border-box;
           -webkit-tap-highlight-color: transparent;
         }
-        html, body {
-          overflow-x: hidden !important;
-          max-width: 100vw !important;
+        html {
+          overflow-y: scroll;
+          scrollbar-gutter: stable;
+          overflow-x: clip !important;
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        body {
+          overflow-x: clip !important;
+          max-width: 100% !important;
           width: 100% !important;
         }
         @media (max-width: 768px) {
@@ -3031,7 +3033,7 @@
     const entry = { title: doc.title, html: main.innerHTML, doc: doc };
     pageCache.set(key, entry);
     try {
-      sessionStorage.setItem('gs_pg_v17_' + key, JSON.stringify({ title: doc.title, rawHtml: rawHtml }));
+      sessionStorage.setItem('gs_pg_v18_' + key, JSON.stringify({ title: doc.title, rawHtml: rawHtml }));
     } catch (e) { }
     return entry;
   }
@@ -3039,7 +3041,7 @@
   function getCachedOrStoredPage(key) {
     if (pageCache.has(key)) return pageCache.get(key);
     try {
-      const saved = sessionStorage.getItem('gs_pg_v17_' + key);
+      const saved = sessionStorage.getItem('gs_pg_v18_' + key);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.rawHtml) {
@@ -3867,7 +3869,7 @@
         </div>
         <div>
           <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em; color: #1C1B18;">START <span style="background: #F5B82E; padding: 0 6px;">BUILDING.</span></h3>
-          <p style="margin: 4px 0 0; font-size: 12.5px; color: #4A4740; line-height: 1.4;">Build with mentors at our Delhi NCR lab or start with a take-home robotics kit.</p>
+          <p style="margin: 4px 0 0; font-size: 12.5px; color: #4A4740; line-height: 1.4;">Build with mentors at our Bangalore lab or start with a take-home robotics kit.</p>
         </div>
         <div class="gsm-bp-mat">
           <span class="gsm-bp-tape-l"></span>

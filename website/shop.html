@@ -29,16 +29,21 @@
       box-sizing: border-box;
     }
 
-    html,
-    body {
-      overflow-x: hidden !important;
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+      overflow-x: clip !important;
       width: 100% !important;
-      max-width: 100vw !important;
+      max-width: 100% !important;
       position: relative !important;
+      scroll-behavior: smooth;
     }
 
-    html {
-      scroll-behavior: smooth;
+    body {
+      overflow-x: clip !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      position: relative !important;
     }
 
     body {
@@ -533,7 +538,7 @@
               <div style="display: flex; flex-direction: column; gap: 10px"><span
                   style="font-weight: 700; color: #FFFFFF">Say hello</span><span style="color: #B8B4A9">+91 91870
                   32123</span><span style="color: #B8B4A9">info@goodsoilmakers.com</span><span
-                  style="color: #B8B4A9">New Delhi, India</span></div>
+                  style="color: #B8B4A9">Bangalore, India</span></div>
             </div>
           </div>
           <div
@@ -549,7 +554,7 @@
 
   <!-- Curated Kits Dataset + Good Soil Core -->
   <script src="kits_data.js?v=1"></script>
-  <script src="goodsoil.js?v=17"></script>
+  <script src="goodsoil.js?v=18"></script>
 
   <script>
     (function () {
